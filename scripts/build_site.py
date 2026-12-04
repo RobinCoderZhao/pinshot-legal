@@ -3,6 +3,7 @@
 from pathlib import Path
 from html import escape
 import json
+import hashlib
 import migration_content
 from site_copy import COPY, LOCALES
 
@@ -11,6 +12,7 @@ PUBLIC = 'https://robincoderzhao.github.io/pinshot-legal/'
 STORE = 'https://apps.apple.com/app/id6784540498'
 WEBSITE_STORE = json.loads((ROOT/'scripts/campaign_links.json').read_text())['website']
 APP = json.loads((ROOT/'scripts/app_guide_copy.json').read_text())['languages']
+ASSET_VERSIONS = {name: hashlib.sha256((ROOT/'assets'/name).read_bytes()).hexdigest()[:12] for name in ['site.css','site.js']}
 PATHS = {
  'image':'<rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="8" cy="8" r="1.5"/><path d="m3 17 6-6 5 5 3-3 4 4"/>',
  'pin':'<path d="M20 10c0 6-8 11-8 11S4 16 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.5"/>',
@@ -52,7 +54,7 @@ def document_head(locale,section='',title=None,description=None):
 <meta property="og:type" content="website"><meta property="og:site_name" content="PinShot"><meta property="og:title" content="{escape(title,quote=True)}"><meta property="og:description" content="{escape(description,quote=True)}"><meta property="og:url" content="{PUBLIC+path}"><meta property="og:image" content="{PUBLIC}assets/images/travel-lake.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" type="image/png" href="{root}assets/images/app-icon.png"><link rel="apple-touch-icon" href="{root}assets/images/app-icon.png">
-<link rel="stylesheet" href="{root}assets/site.css"><script src="{root}assets/site.js" defer></script>
+<link rel="stylesheet" href="{root}assets/site.css?v={ASSET_VERSIONS["site.css"]}"><script src="{root}assets/site.js?v={ASSET_VERSIONS["site.js"]}" defer></script>
 <script type="application/ld+json">{json.dumps(schema,ensure_ascii=False)}</script>
 </head><body><a class="skip-link" href="#main">{escape(c['skip'])}</a>'''
 

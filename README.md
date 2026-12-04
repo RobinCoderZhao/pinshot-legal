@@ -50,7 +50,7 @@ python3 scripts/sync_app_guide_copy.py --app-root ../GPSImage --check
 python3 ../GPSImage/scripts/render_legal_markdown.py --check --site-root .
 ```
 
-The generated HTML is checked in and served directly. GitHub does not need to run Python or a build step. `.nojekyll` keeps the site as ordinary static files. The renderer never writes into `privacy/`; legal content continues to use the established product legal-document workflow.
+The generated HTML is checked in and served directly. CSS and JavaScript URLs include content hashes so updated controls do not load stale cached assets. GitHub does not need to run Python or a build step. `.nojekyll` keeps the site as ordinary static files. The renderer never writes into `privacy/`; legal content continues to use the established product legal-document workflow.
 
 Feature copy was checked against the app's current help, subscription feature gates, existing legal documents and App Store listing. The site describes recorded routes or reference-photo locations, preview and confirmation, version 1.3 GPX import, and the distinct save behavior of the normal Photos flow, existing-location tools and external-file tools. Regional prices are deferred to the App Store.
 
