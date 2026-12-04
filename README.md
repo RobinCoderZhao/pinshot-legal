@@ -1,6 +1,6 @@
 # PinShot product website and legal pages
 
-Static English and Simplified Chinese product pages for GitHub Pages. No npm packages, database, external fonts, analytics SDK, or hosted backend are required.
+Static product pages and guides in English, Simplified Chinese, Traditional Chinese, Japanese, Spanish and French for GitHub Pages. No npm packages, database, external fonts, analytics SDK, or hosted backend are required.
 
 ## Pages
 
@@ -10,10 +10,13 @@ Static English and Simplified Chinese product pages for GitHub Pages. No npm pac
 | `/zh/` | Simplified Chinese product homepage |
 | `/guide/` | English getting-started guide |
 | `/zh/guide/` | Simplified Chinese getting-started guide |
-| `/privacy/` | Existing multilingual app privacy policy, unchanged |
-| `/privacy/terms.html` | Existing multilingual terms, unchanged |
+| `/zh-hant/`, `/ja/`, `/es/`, `/fr/` | Additional localized homepages |
+| Each language path + `guide/` | Localized usage guide |
+| `/gpx-migration/`, `/zh/gpx-migration/` | Preserved English/Chinese GPX demos, videos and samples |
+| `/privacy/` | Six-language app privacy policy |
+| `/privacy/terms.html` | Six-language terms |
 
-Public URLs use the existing `https://robincoderzhao.github.io/pinshot-legal/` prefix. All navigation and asset paths work under that prefix. Legal URLs keep their existing `?lang=en` / `?lang=zh-Hans` parameters.
+Public URLs use the existing `https://robincoderzhao.github.io/pinshot-legal/` prefix. All navigation and asset paths work under that prefix. Legal URLs retain `?lang=` routing for all six locales. Home/guide navigation and `hreflang` links cover all six. The detailed GPX videos remain English/Chinese; other languages link to those editions explicitly from translated GPX instructions.
 
 ## Local preview
 
@@ -30,24 +33,31 @@ The preview binds only to `127.0.0.1`, reproduces the GitHub Pages path prefix, 
 
 ## Editing
 
-- Product copy and HTML templates: `scripts/build_site.py`.
+- Six-language product copy: `scripts/site_copy.py`.
+- HTML templates and rendering: `scripts/build_site.py`.
+- Versioned app instruction snapshot: `scripts/app_guide_copy.json`. Refresh deliberately with `python3 scripts/sync_app_guide_copy.py --app-root /path/to/GPSImage`.
+- Canonical legal HTML: the GPSImage repository’s `docs/privacy/`. Review those files and sync them byte-for-byte to `privacy/`; do not overwrite them with an older branch.
 - Shared presentation: `assets/site.css`.
 - Mobile navigation, accessible screenshot tabs and language switching: `assets/site.js`.
 - Assets: `assets/images/`.
 
-Regenerate the four product/guide pages and sitemap after changing copy:
+Regenerate the twelve product/guide pages, two GPX pages and sitemap after changing copy:
 
 ```sh
 python3 scripts/build_site.py
+python3 scripts/validate_site.py
+python3 scripts/sync_app_guide_copy.py --app-root ../GPSImage --check
+python3 ../GPSImage/scripts/render_legal_markdown.py --check --site-root .
 ```
 
 The generated HTML is checked in and served directly. GitHub does not need to run Python or a build step. `.nojekyll` keeps the site as ordinary static files. The renderer never writes into `privacy/`; legal content continues to use the established product legal-document workflow.
 
-Feature copy was checked against the app's current help, subscription feature gates, existing legal documents and App Store listing. The site describes matching PinShot logs or timestamped GPX recordings, version 1.3 GPX import, supported media, and different iOS/Mac original-media handling. Regional prices are deferred to the App Store.
+Feature copy was checked against the app's current help, subscription feature gates, existing legal documents and App Store listing. The site describes recorded routes or reference-photo locations, preview and confirmation, version 1.3 GPX import, and the distinct save behavior of the normal Photos flow, existing-location tools and external-file tools. Regional prices are deferred to the App Store.
 
 ## Assets and provenance
 
-- The app icon and six localized app screenshots come from the existing GPSImage project. Screenshots are reduced and JPEG-encoded for delivery without changing their depicted interfaces. Original screenshot files remain in the app repository.
+- The app icon and existing localized recording/map screenshots come from the GPSImage project. The old route-only tagging screenshots remain as historical assets but are no longer used. The location panel now uses a six-language HTML flow illustration explicitly labelled as an illustration, not a screenshot. Other locales identify the English or Simplified Chinese screenshot edition.
+- The existing screenshots come from the GPSImage project. Screenshots are reduced and JPEG-encoded for delivery without changing their depicted interfaces. Original screenshot files remain in the app repository.
 - `assets/images/travel-lake.jpg` is an illustrative travel image created using the built-in image-generation tool on 2026-11-11. It is labeled as AI-generated on the product pages and is not presented as a customer photo or a geotagging result.
 - The small route motif and interface icons are original inline SVG artwork, not an actual map or an app screenshot.
 
@@ -55,7 +65,17 @@ Image-generation prompt:
 
 > Use case: photorealistic-natural. Asset type: landscape photograph for the hero of PinShot, a photography/travel GPS geotagging product website. Create a premium editorial travel photograph of a quiet alpine lake at dawn, pale jagged limestone mountain peaks in the distance, a winding lakeshore footpath with a few dark evergreen trees in the foreground, clear muted turquoise water, subtle warm sunlight on the rock faces. No people, no buildings, no device, no UI, no text, no logos, no watermark. Natural believable photographic detail, soft atmospheric depth, muted sage/teal and warm stone palette. Wide landscape framing about 3:2, visually strong mountain silhouette in upper center and open calm water in lower half. Refined travel magazine photography, not oversaturated HDR. This is an illustrative travel image, not a real user photo or an actual geotagging result. Save the generated image for inclusion in the local website project.
 
-## Release status
+## Current update (2026-12-04)
+
+Canonical app legal source for this update: GPSImage commit `fdb7cb238d2a19b3af9deac55130b116eb08c8cf`.
+
+The update branch starts at `origin/main` / `7b9ec07`, retaining GPX migration pages, videos, sample files and App Store campaign links. The unpublished background-location corrections from `4416566` are integrated into the newer legal clauses rather than copying the older legal files over them.
+
+The US and China public App Store listings were checked: version 1.4.1 describes track-first/reference-photo matching and keeping originals on both platforms. The website avoids presenting the new in-development workspace layout as a released screenshot. Legal and app disclosures now distinguish original retention, Mac replacement, direct file writes, authorized reference-photo access, Apple map/iCloud services, barometer use and local record retention.
+
+Validation for this update: 16 generated/retained pages and 728 local links/assets passed the site checker. All six homepage/guide locales were checked at 390 CSS pixels; all six homepages at 1280 CSS pixels. Privacy and terms language switching passed in all six languages, with no mobile horizontal overflow. The mobile menu, Escape behavior, feature tabs, GPX player and caption/transcript links were checked. Existing videos and samples are byte-identical to the baseline. Canonical legal HTML matches the app repository, its generated Markdown and the shared native-app clauses; iOS/macOS Release builds passed. GitHub Pages settings were rechecked on 2026-12-04: source is `main` / `(root)`. The previous publication records below describe earlier releases.
+
+## Earlier publication records
 
 The owner approved publication on 2026-11-11. GitHub Pages is verified to publish main / (root). This release branch is based on origin/main at 6059a24 and preserves that live branch’s newer legal pages, rather than replacing them with the older local preview copies. App-version-dependent guide content is explicitly labeled 1.3 or later. Deployment verification is recorded after publication.
 
@@ -78,7 +98,7 @@ Post-release check 2026-11-12: iOS and macOS 1.3 (50) are Ready for Distribution
 
 ## GPX migration guides
 
-`/gpx-migration/` and `/zh/gpx-migration/` explain migration from existing timestamped GPX recordings, including Geotag Photos Pro. Its service status is attributed to the developer's announcement and dated 2026-11-12. The guides distinguish supported tracks/media from planned routes, proprietary RAW files and account/subscription transfers.
+`/gpx-migration/` and `/zh/gpx-migration/` explain migration from existing timestamped GPX recordings, including Geotag Photos Pro. Its service status is attributed to the developer's announcement and rechecked on 2026-12-04. The guides distinguish supported tracks/media from planned routes, proprietary RAW files and account/subscription transfers.
 
 The hero is a cropped capture of the real PinShot GPX import screen on an isolated test simulator. The phone screen, prerequisites, Apple Maps attribution and import control are preserved. It shows only the clearly labeled synthetic sample track. `assets/images/gpx-sample-photo.jpg` is the existing owned synthetic example, with its original EXIF capture time and no GPS.
 

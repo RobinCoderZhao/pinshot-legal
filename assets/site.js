@@ -1,4 +1,4 @@
-// All interaction stays in the browser. No analytics, storage, or remote requests.
+// All interaction stays in the browser. No analytics or tracking requests.
 const menuButton = document.querySelector('[data-menu-toggle]');
 const mobileMenu = document.querySelector('#mobile-navigation');
 if (menuButton && mobileMenu) {
@@ -18,7 +18,7 @@ if (menuButton && mobileMenu) {
       menuButton.focus();
     }
   });
-  window.matchMedia('(min-width: 851px)').addEventListener('change', event => {
+  window.matchMedia('(min-width: 1101px)').addEventListener('change', event => {
     if (event.matches) closeMenu();
   });
 }
@@ -50,11 +50,11 @@ document.querySelectorAll('[data-tabs]').forEach(tabList => {
   });
 });
 
-// Keep a section selected when switching between the two translated pages.
-document.querySelectorAll('[data-language-link]').forEach(link => {
-  link.addEventListener('click', () => {
-    const target = new URL(link.href);
-    target.hash = window.location.hash;
-    link.href = target.href;
+// Preserve the current section when choosing an equivalent translated page.
+document.querySelectorAll('[data-language-select]').forEach(select => {
+  select.addEventListener('change', () => {
+    const target = new URL(select.value, window.location.href);
+    if (!target.hash) target.hash = window.location.hash;
+    window.location.assign(target.href);
   });
 });

@@ -1,0 +1,102 @@
+#!/usr/bin/env python3
+"""Check generated pages, language routes, anchors, assets and preserved demo media."""
+from html.parser import HTMLParser
+import json
+from pathlib import Path
+from urllib.parse import urljoin, urlsplit, unquote, parse_qs
+import xml.etree.ElementTree as ET
+from site_copy import COPY, LOCALES
+
+ROOT = Path(__file__).resolve().parents[1]
+PUBLIC = "https://robincoderzhao.github.io/pinshot-legal/"
+
+
+class Page(HTMLParser):
+    def __init__(self, path):
+        super().__init__()
+        self.path = path
+        self.ids = set()
+        self.links = []
+        self.alternates = {}
+        self.language = None
+        self.h1 = 0
+        self.canonical = None
+        self.feed(path.read_text())
+
+    def handle_starttag(self, tag, attrs):
+        attrs = dict(attrs)
+        if "id" in attrs:
+            assert attrs["id"] not in self.ids, (self.path, "duplicate ID", attrs["id"])
+            self.ids.add(attrs["id"])
+        if tag == "html":
+            self.language = attrs.get("lang")
+        if tag == "h1":
+            self.h1 += 1
+        if tag == "link" and attrs.get("rel") == "alternate":
+            self.alternates[attrs["hreflang"]] = attrs["href"]
+        if tag == "link" and attrs.get("rel") == "canonical":
+            self.canonical = attrs["href"]
+        for key in ["href", "src", "poster"]:
+            if attrs.get(key):
+                self.links.append(attrs[key])
+        if tag == "option" and attrs.get("value"):
+            self.links.append(attrs["value"])
+
+
+def main():
+    expected = set()
+    for language, config in LOCALES.items():
+        for section in ["", "guide/"]:
+            expected.add(config["path"] + section + "index.html")
+    expected |= {"gpx-migration/index.html", "zh/gpx-migration/index.html", "privacy/index.html", "privacy/terms.html"}
+    pages = {path: Page(ROOT / path) for path in sorted(expected)}
+    assert set(COPY) == set(LOCALES)
+    assert all(set(copy) == set(COPY["en"]) for copy in COPY.values())
+    app = json.loads((ROOT / "scripts/app_guide_copy.json").read_text())["languages"]
+    assert set(app) == set(LOCALES)
+    assert all(set(copy) == set(app["en"]) for copy in app.values())
+    checked = 0
+    for path, page in pages.items():
+        assert page.h1 == 1, (path, "one main heading required")
+        assert page.language in LOCALES, (path, page.language)
+        if not path.startswith("privacy/"):
+            canonical_path = path.removesuffix("index.html")
+            assert page.canonical == PUBLIC + canonical_path, (path, page.canonical)
+            languages = {"en", "zh-Hans"} if "gpx-migration" in path else set(LOCALES)
+            assert set(page.alternates) == languages | {"x-default"}, path
+        for link in page.links:
+            url = urlsplit(urljoin(PUBLIC + path, link))
+            if url.scheme not in {"http", "https"} or url.netloc != urlsplit(PUBLIC).netloc:
+                continue
+            assert url.path.startswith("/pinshot-legal/"), (path, "escapes site prefix", link)
+            relative = unquote(url.path[len("/pinshot-legal/"):])
+            target = ROOT / relative
+            if target.is_dir():
+                target /= "index.html"
+            assert target.is_file(), (path, "missing target", link)
+            key = target.relative_to(ROOT).as_posix()
+            if url.fragment and target.suffix == ".html":
+                assert key in pages and unquote(url.fragment) in pages[key].ids, (path, "missing anchor", link)
+            query = parse_qs(url.query)
+            if "lang" in query:
+                assert key.startswith("privacy/") and query["lang"][0] in LOCALES, (path, link)
+            checked += 1
+    for language in ["en", "zh"]:
+        for extension in [".mp4", ".poster.jpg", ".vtt", ".srt"]:
+            assert (ROOT / f"assets/videos/pinshot-gpx-demo-{language}{extension}").is_file()
+    sitemap = ET.parse(ROOT / "sitemap.xml")
+    sitemap_urls = {node.text for node in sitemap.findall(".//{http://www.sitemaps.org/schemas/sitemap/0.9}loc")}
+    expected_urls = {PUBLIC + path.removesuffix("index.html") for path in expected}
+    assert sitemap_urls == expected_urls
+    for path in expected:
+        if path.startswith("privacy/"):
+            continue
+        content = (ROOT / path).read_text()
+        assert "app-tag-en.jpg" not in content and "app-tag-zh.jpg" not in content, path
+        for stale in ["A matching recording is essential", "尚不支持通用 GPX", "Mac Photos uses validated replacement"]:
+            assert stale not in content, (path, stale)
+    print(f"Validated {len(pages)} pages and {checked} local links/assets, six language routes and both GPX demos.")
+
+
+if __name__ == "__main__":
+    main()

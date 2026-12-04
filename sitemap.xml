@@ -1,11 +1,19 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url><loc>https://robincoderzhao.github.io/pinshot-legal/</loc></url>
-  <url><loc>https://robincoderzhao.github.io/pinshot-legal/zh/</loc></url>
   <url><loc>https://robincoderzhao.github.io/pinshot-legal/guide/</loc></url>
-  <url><loc>https://robincoderzhao.github.io/pinshot-legal/zh/guide/</loc></url>
   <url><loc>https://robincoderzhao.github.io/pinshot-legal/gpx-migration/</loc></url>
+  <url><loc>https://robincoderzhao.github.io/pinshot-legal/zh/</loc></url>
+  <url><loc>https://robincoderzhao.github.io/pinshot-legal/zh/guide/</loc></url>
   <url><loc>https://robincoderzhao.github.io/pinshot-legal/zh/gpx-migration/</loc></url>
+  <url><loc>https://robincoderzhao.github.io/pinshot-legal/zh-hant/</loc></url>
+  <url><loc>https://robincoderzhao.github.io/pinshot-legal/zh-hant/guide/</loc></url>
+  <url><loc>https://robincoderzhao.github.io/pinshot-legal/ja/</loc></url>
+  <url><loc>https://robincoderzhao.github.io/pinshot-legal/ja/guide/</loc></url>
+  <url><loc>https://robincoderzhao.github.io/pinshot-legal/es/</loc></url>
+  <url><loc>https://robincoderzhao.github.io/pinshot-legal/es/guide/</loc></url>
+  <url><loc>https://robincoderzhao.github.io/pinshot-legal/fr/</loc></url>
+  <url><loc>https://robincoderzhao.github.io/pinshot-legal/fr/guide/</loc></url>
   <url><loc>https://robincoderzhao.github.io/pinshot-legal/privacy/</loc></url>
   <url><loc>https://robincoderzhao.github.io/pinshot-legal/privacy/terms.html</loc></url>
 </urlset>
