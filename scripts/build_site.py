@@ -5,6 +5,7 @@ from html import escape
 import json
 import hashlib
 import migration_content
+from first_location import tutorial_sections
 from site_copy import COPY, LOCALES
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -107,7 +108,7 @@ def home_page(locale):
 
 def guide_page(locale):
  c=COPY[locale];a=APP[locale];root=root_for(locale,'guide/')
- sections=[]
+ sections=list(tutorial_sections(locale, WEBSITE_STORE))
  sections.append(('choose',c['workflow_title'],flow_illustration(locale)+paragraphs(c['choose_detail'])+paragraphs(a['workspace_start_review_detail'])+paragraphs(a['workspace_start_save_detail'])))
  sections.append(('source',c['sources_title'],source_cards(locale)))
  sections.append(('scan',c['scan_title'],paragraphs(c['scan_body'])+paragraphs(a['help_scanner_screenshot_skip_description'])))
