@@ -6,6 +6,7 @@ from pathlib import Path
 from urllib.parse import urljoin, urlsplit, unquote, parse_qs
 import xml.etree.ElementTree as ET
 from site_copy import COPY, LOCALES
+from field_guides import LANGUAGES, ROUTES
 
 ROOT = Path(__file__).resolve().parents[1]
 PUBLIC = "https://robincoderzhao.github.io/pinshot-legal/"
@@ -49,6 +50,8 @@ def main():
         for section in ["", "guide/"]:
             expected.add(config["path"] + section + "index.html")
     expected |= {"gpx-migration/index.html", "zh/gpx-migration/index.html", "privacy/index.html", "privacy/terms.html"}
+    practice = {LOCALES[lang]["path"] + route + "index.html" for lang in LANGUAGES for route in ROUTES}
+    expected.update(practice)
     pages = {path: Page(ROOT / path) for path in sorted(expected)}
     assert set(COPY) == set(LOCALES)
     assert all(set(copy) == set(COPY["en"]) for copy in COPY.values())
@@ -62,7 +65,7 @@ def main():
         if not path.startswith("privacy/"):
             canonical_path = path.removesuffix("index.html")
             assert page.canonical == PUBLIC + canonical_path, (path, page.canonical)
-            languages = {"en", "zh-Hans"} if "gpx-migration" in path else set(LOCALES)
+            languages = {"en", "zh-Hans"} if "gpx-migration" in path or path in practice else set(LOCALES)
             assert set(page.alternates) == languages | {"x-default"}, path
         for link in page.links:
             url = urlsplit(urljoin(PUBLIC + path, link))

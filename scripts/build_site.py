@@ -5,6 +5,7 @@ from html import escape
 import json
 import hashlib
 import migration_content
+import field_guides
 from first_location import tutorial_sections
 from site_copy import COPY, LOCALES
 
@@ -35,6 +36,9 @@ def root_for(locale,section=''):
 def relative(locale,section='',root='./'):
  # The detailed migration videos remain bilingual; other locales get their
  # translated GPX instructions and explicitly labelled links to those demos.
+ if section in field_guides.ROUTES and locale not in field_guides.LANGUAGES:
+  anchor = 'travel-photo-location' if field_guides.ROUTES[section] == 'travel' else 'gpx-camera-photo'
+  return root+LOCALES[locale]['path']+'guide/#'+anchor
  if section=='gpx-migration/' and locale not in ('en','zh-Hans'):
   return root+LOCALES[locale]['path']+'guide/#gpx'
  return root+LOCALES[locale]['path']+section
@@ -43,7 +47,8 @@ def document_head(locale,section='',title=None,description=None):
  c=COPY[locale];root=root_for(locale,section);path=LOCALES[locale]['path']+section
  title=title or (c['guide']+' — PinShot' if section else c['title'])
  description=description or (c['guide_intro'] if section else c['description'])
- alternates=[lang for lang in LOCALES if not section.startswith('gpx-migration') or lang in ('en','zh-Hans')]
+ bilingual = section == 'gpx-migration/' or section in field_guides.ROUTES
+ alternates = field_guides.LANGUAGES if bilingual else LOCALES
  links=''.join(f'<link rel="alternate" hreflang="{lang}" href="{PUBLIC+LOCALES[lang]["path"]+section}">' for lang in alternates)
  schema={'@context':'https://schema.org','@type':'SoftwareApplication','name':'PinShot','applicationCategory':'PhotographyApplication','operatingSystem':'iOS 17.0 or later; iPadOS 17.0 or later; macOS 14.0 or later','url':PUBLIC+path,'downloadUrl':STORE,'description':description}
  return f'''<!doctype html>
@@ -88,6 +93,8 @@ def flow_illustration(locale):
 def home_page(locale):
  c=COPY[locale];a=APP[locale];root=root_for(locale)
  step_data=[('image',a['unified_select'],c['choose_detail']),('pin',a['unified_preview'],a['workspace_start_review_detail']),('check',a['workspace_start_save_title'],a['workspace_start_save_detail'])]
+ practice = field_guides.lesson_links(locale)
+ practice = f'<p class="workflow-bottom">{practice}</p>' if practice else ''
  steps=''.join(f'<article class="step"><div class="step-icon">{icon(name,28)}</div><h3>{escape(title)}</h3><p>{escape(body)}</p></article>' for name,title,body in step_data)
  tabs=''.join(f'<button role="tab" id="tab-{key}" aria-controls="panel-{key}" aria-selected="{str(key=="tag").lower()}" tabindex="{0 if key=="tag" else -1}">{escape(label)}</button>' for key,label in zip(['record','tag','track'],c['tab_names']))
  panels='';image_locale='zh' if locale.startswith('zh') else 'en'
@@ -99,7 +106,7 @@ def home_page(locale):
  faqs+=f'<details><summary>{escape(c["gpx_title"])}</summary><p>{escape(c["gpx_body"])}</p><a class="text-link" href="guide/#gpx">{escape(c["gpx_link"])}</a></details>'
  return document_head(locale)+header(locale)+f'''<main id="main" class="product-page">
 <section class="hero wrap"><div class="hero-grid"><div class="hero-copy"><p class="eyebrow">{escape(c['hero_eyebrow'])}</p><h1>{c['hero_title']}</h1><p class="hero-description">{escape(c['description'])}</p><div class="hero-actions">{button(c['store'])}<a class="text-link" href="#how-it-works">{escape(c['nav'][0])}</a></div><p class="device-note">{escape(c['devices'])}</p><p class="prerequisite">{escape(c['prerequisite'])}</p></div><div class="hero-art"><div class="travel-photo"><img src="{root}assets/images/travel-lake.jpg" width="1536" height="1024" fetchpriority="high" alt="{escape(c['photo_alt'],quote=True)}"></div><span class="photo-note">{escape(c['photo_note'])}</span></div></div></section>
-<section class="section workflow wrap" id="how-it-works"><div class="section-heading"><h2>{escape(c['workflow_title'])}</h2><p>{escape(c['workflow_lead'])}</p></div><div class="steps">{steps}</div><div class="workflow-bottom"><p>{escape(c['prerequisite'])}</p><a class="text-link" href="guide/">{escape(c['guide'])}</a></div><h2 class="sources-heading">{escape(c['sources_title'])}</h2>{source_cards(locale)}</section>
+<section class="section workflow wrap" id="how-it-works"><div class="section-heading"><h2>{escape(c['workflow_title'])}</h2><p>{escape(c['workflow_lead'])}</p></div><div class="steps">{steps}</div><div class="workflow-bottom"><p>{escape(c['prerequisite'])}</p><a class="text-link" href="guide/">{escape(c['guide'])}</a></div><h2 class="sources-heading">{escape(c['sources_title'])}</h2>{source_cards(locale)}{practice}</section>
 <section class="app-section" id="the-app"><div class="wrap"><div class="section-heading"><h2>{escape(c['app_title'])}</h2><div class="tab-list" role="tablist" aria-label="{escape(c['nav'][1],quote=True)}" data-tabs>{tabs}</div></div>{panels}</div></section>
 <section class="section privacy-section wrap"><div class="privacy-art" aria-hidden="true"><div class="lock-tile">{icon('lock',66)}</div></div><div class="privacy-copy"><h2>{escape(c['privacy_title'])}</h2><p>{escape(c['privacy_body'])}</p><p>{escape(c['privacy_services'])}</p><a class="text-link" href="{root}privacy/?lang={locale}">{escape(c['privacy_link'])}</a></div></section>
 <section class="plans-section wrap" id="pro"><div class="plans-heading"><h2>{escape(c['plans_title'])}</h2></div><div class="plans-grid"><article class="plan-card"><h3>{escape(c['free_name'])}</h3><p>{escape(c['free_body'])}</p>{button(c['download'],'light')}</article><article class="plan-card pro"><h3>PinShot Pro</h3><p>{escape(c['pro_body'])}</p>{button(c['store'],'white')}</article></div><p class="plan-legal">{escape(c['plan_legal'])}</p></section>
@@ -109,6 +116,11 @@ def home_page(locale):
 def guide_page(locale):
  c=COPY[locale];a=APP[locale];root=root_for(locale,'guide/')
  sections=list(tutorial_sections(locale, WEBSITE_STORE))
+ if locale in field_guides.LANGUAGES:
+  for index, route in enumerate(field_guides.ROUTES):
+   anchor, title, body = sections[index]
+   label = '下载样片跟做' if locale == 'zh-Hans' else 'Practice with sample files'
+   sections[index] = (anchor, title, body + f'<p><a class="text-link" href="../{route}">{label} →</a></p>')
  sections.append(('choose',c['workflow_title'],flow_illustration(locale)+paragraphs(c['choose_detail'])+paragraphs(a['workspace_start_review_detail'])+paragraphs(a['workspace_start_save_detail'])))
  sections.append(('source',c['sources_title'],source_cards(locale)))
  sections.append(('scan',c['scan_title'],paragraphs(c['scan_body'])+paragraphs(a['help_scanner_screenshot_skip_description'])))
@@ -132,6 +144,15 @@ def migration_page(locale):
  root=root_for(locale,'gpx-migration/')
  return document_head(locale,'gpx-migration/',c['title'],c['description'])+header(locale,'gpx-migration/')+migration_content.content(legacy,root,WEBSITE_STORE)+footer(locale,'gpx-migration/')
 
+def practice_page(locale, route):
+ root = root_for(locale, route)
+ lesson = field_guides.LESSONS[field_guides.ROUTES[route], locale]
+ head = document_head(locale, route, lesson['title'] + ' — PinShot', lesson['description'])
+ head = head.replace('</head>', f'<link rel="stylesheet" href="{root}assets/lessons.css"><script defer src="{root}assets/lesson-source.js"></script></head>')
+ store = field_guides.campaign_page(WEBSITE_STORE, field_guides.ROUTES[route])
+ top = header(locale, route).replace(escape(WEBSITE_STORE), escape(store))
+ return head + top + field_guides.content(locale, route, root, WEBSITE_STORE) + footer(locale, route)
+
 def main():
  assert set(COPY)==set(LOCALES)==set(APP)
  assert all(set(value)==set(COPY['en']) for value in COPY.values())
@@ -141,6 +162,11 @@ def main():
    path=config['path']+section;dest=ROOT/path
    dest.mkdir(parents=True,exist_ok=True);(dest/'index.html').write_text(renderer(locale),encoding='utf-8');urls.append(path)
   if locale in ('en','zh-Hans'):
+   for route in field_guides.ROUTES:
+    page = config['path'] + route
+    (ROOT/page).mkdir(parents=True, exist_ok=True)
+    (ROOT/page/'index.html').write_text(practice_page(locale, route), encoding='utf-8')
+    urls.append(page)
    path=config['path']+'gpx-migration/';dest=ROOT/path
    dest.mkdir(parents=True,exist_ok=True);(dest/'index.html').write_text(migration_page(locale),encoding='utf-8');urls.append(path)
  urls+=['privacy/','privacy/terms.html']
