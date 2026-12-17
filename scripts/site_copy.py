@@ -13,7 +13,13 @@ def add(key,*values):
  for language,value in zip(LOCALES,values): COPY[language][key]=value
 
 add('title','PinShot — Add places to your photos','PinShot 影像轨迹 — 给照片补上拍摄地点','PinShot 影像軌跡 — 為照片加入拍攝地點','PinShot — 写真に撮影場所を','PinShot — Añade lugares a tus fotos','PinShot — Ajoutez des lieux à vos photos')
-add('description','Choose photos or videos, check suggested locations, then save copies. Use recorded routes or other photos with locations. For iPhone, iPad and Mac.','选择照片或视频，核对建议位置，再保存副本。可使用行程记录或已有位置的照片，支持 iPhone、iPad 和 Mac。','選擇照片或影片，核對建議位置，再儲存副本。可使用行程記錄或已有位置的照片，支援 iPhone、iPad 和 Mac。','写真や動画を選び、候補の位置を確認してコピーを保存。移動記録や位置情報付きの写真を使えます。iPhone、iPad、Macに対応。','Elige fotos o vídeos, revisa los lugares sugeridos y guarda copias. Usa rutas grabadas u otras fotos con ubicación. Para iPhone, iPad y Mac.','Choisissez des photos ou vidéos, vérifiez les lieux proposés et enregistrez des copies. Utilisez des trajets ou d’autres photos avec un lieu. Sur iPhone, iPad et Mac.')
+add('description',
+ 'Forgot to record a GPS track? Match camera photos and videos to nearby shots with locations, or use a recorded track. Check the map and save copies on iPhone, iPad or Mac.',
+ '旅行时没录轨迹？用拍摄时间相近的手机定位照片，也能给相机照片和视频补位置。有轨迹时优先匹配轨迹。在 iPhone、iPad 或 Mac 上核对地图，再保存副本。',
+ '旅行時忘了記錄軌跡？利用拍攝時間相近、帶有位置的手機照片，就能為相機照片和影片補上位置。有軌跡時優先比對軌跡。在 iPhone、iPad 或 Mac 上核對地圖，再儲存副本。',
+ 'GPS の記録を忘れたときは、近い時刻に撮った位置情報付きの写真から、カメラの写真や動画の撮影場所を推定できます。軌跡があれば優先して照合。iPhone、iPad、Mac で地図を確認してコピーを保存できます。',
+ '¿No grabaste la ruta? Usa fotos con ubicación tomadas a una hora cercana para localizar fotos y vídeos de tu cámara. Si hay una ruta válida, tiene prioridad. Comprueba el mapa y guarda copias en el iPhone, el iPad o el Mac.',
+ 'Pas de trace GPS ? Retrouvez le lieu de vos photos et vidéos grâce à une photo géolocalisée prise à un moment proche. Une trace disponible est prioritaire. Vérifiez la carte et enregistrez des copies sur iPhone, iPad ou Mac.')
 add('skip','Skip to content','跳到正文','跳至正文','本文へ移動','Ir al contenido','Aller au contenu')
 add('nav',['How it works','The app','Free & Pro','Questions'],['怎么使用','功能展示','免费与 Pro','常见问题'],['如何使用','功能展示','免費與 Pro','常見問題'],['使い方','機能','無料版とPro','よくある質問'],['Cómo funciona','La app','Gratis y Pro','Preguntas'],['Comment ça marche','L’app','Gratuit et Pro','Questions'])
 add('nav_label','Main navigation','主导航','主要導覽','メインナビゲーション','Navegación principal','Navigation principale')
@@ -54,9 +60,13 @@ add('pro_body','Unlimited location saves, full and date-range scans, route expor
 add('plan_legal','Prices and eligible offers are shown by the App Store. Subscriptions renew unless canceled. Lifetime is a separate one-time purchase. Only successful location saves use the free allowance.','价格和可用优惠以 App Store 显示为准。订阅会自动续订，除非取消；永久版是独立的一次性购买。免费次数只在位置保存成功后使用。','價格與可用優惠以 App Store 顯示為準。訂閱會自動續訂，除非取消；永久版是獨立的一次性購買。免費次數只在位置儲存成功後使用。','価格と利用できる特典はApp Storeに表示されます。サブスクリプションは解約するまで自動更新され、買い切りは別の一度限りの購入です。無料回数を使うのは位置の保存に成功した分だけです。','El App Store muestra precios y ofertas disponibles. Las suscripciones se renuevan salvo cancelación; la opción de por vida es una compra única independiente. Solo los guardados correctos usan el límite gratuito.','Les prix et offres disponibles sont affichés par l’App Store. Les abonnements se renouvellent sauf résiliation ; l’achat à vie est un achat unique distinct. Seuls les enregistrements réussis utilisent le quota gratuit.')
 add('faq_title','Before you start','开始前了解一下','開始前先了解','始める前に','Antes de empezar','Avant de commencer')
 add('contact','Contact the developer','联系开发者','聯絡開發者','開発者に連絡','Contactar con el desarrollador','Contacter le développeur')
-add('guide_intro','This guide covers the location-preview workflow available from 1.4.1. Button names and layout can vary by version. Choose an item, check the suggested place, then save.','本指南介绍1.4.1起提供的位置预览流程。不同版本的按钮名称和布局可能略有不同。先选择项目，核对建议地点，再保存。','本指南介紹1.4.1起提供的位置預覽流程。不同版本的按鈕名稱與版面可能略有不同。先選擇項目，核對建議地點，再儲存。','このガイドは1.4.1以降の位置確認の流れを説明します。ボタン名や配置はバージョンにより異なる場合があります。項目を選び、候補の場所を確認してから保存します。','Esta guía explica la vista previa de ubicaciones disponible desde 1.4.1. Los nombres de botones y la disposición pueden variar. Elige, revisa el lugar y guarda.','Ce guide explique la vérification des lieux disponible depuis la version 1.4.1. Les noms des boutons et leur disposition peuvent varier. Choisissez, vérifiez le lieu, puis enregistrez.')
-add('scan_title','Choosing and searching','选片与查找','選片與搜尋','選択と検索','Seleccionar y buscar','Choisir et rechercher')
-add('scan_body','Select the items yourself or use the library search. Full-library and date-range scans require Pro. Use the Add locations preview to check sources and choose what to save. Scan filters do not limit manual selection.','可以自己选片，也可以使用相册查找。全盘和指定日期扫描需要 Pro。使用“添加位置”的预览核对来源，并勾选要保存的项目。扫描筛选不限制手动选片。','可以自行選片，也可以使用相簿搜尋。完整與指定日期掃描需要 Pro。使用「加入位置」的預覽核對來源，並勾選要儲存的項目。掃描篩選不限制手動選片。','自分で選ぶほか、ライブラリを検索することもできます。全体・期間指定の検索にはProが必要です。「位置情報を追加」の確認画面で情報源を確かめ、保存対象を選びます。検索条件は手動選択には適用されません。','Selecciona tú los elementos o busca en la fototeca. Los análisis completos y por fechas requieren Pro. Revisa las fuentes en la vista previa de Añadir ubicaciones y elige qué guardar. Los filtros no limitan tu selección manual.','Sélectionnez les éléments vous-même ou recherchez dans la photothèque. Les recherches complètes et par dates nécessitent Pro. Vérifiez les sources dans l’aperçu d’ajout de lieux et choisissez quoi enregistrer. Les filtres ne limitent pas la sélection manuelle.')
+add('guide_intro',
+ 'PinShot 1.5.0 on iPhone, iPad and Mac. Start in Photos or import from a memory card. Review suggested locations before saving, then explore your journey by day.',
+ '适用于 iPhone、iPad 和 Mac 上的 PinShot 1.5.0。从图库选片或从存储卡导入，核对位置后保存副本，再按天回看旅程。',
+ '適用於 iPhone、iPad 和 Mac 上的 PinShot 1.5.0。從圖庫選取或從記憶卡匯入，核對位置後儲存副本，再逐日回顧旅程。',
+ 'iPhone、iPad、Mac 版 PinShot 1.5.0 の使い方。写真ライブラリやメモリーカードから選び、位置を確認してコピーを保存し、旅を日ごとに振り返ります。',
+ 'PinShot 1.5.0 para iPhone, iPad y Mac. Elige elementos de Fotos o importa desde una tarjeta. Comprueba los lugares, guarda copias y recorre el viaje día a día.',
+ 'PinShot 1.5.0 sur iPhone, iPad et Mac. Sélectionnez des éléments dans Photos ou importez-les depuis une carte mémoire. Vérifiez les lieux, enregistrez des copies et revivez votre voyage jour après jour.')
 add('gpx_title','Use a GPX recording','使用 GPX 行程记录','使用 GPX 行程記錄','GPXの移動記録を使う','Usar una ruta GPX','Utiliser un trajet GPX')
 add('gpx_body','GPX import and time preview are available without Pro from version 1.3. Choose Import GPX in Settings, check the route and times, then confirm. A recorded route needs valid timestamps; a planned route without times cannot locate a photo. GPX export requires Pro.','1.3起，GPX 导入和时间预览无需 Pro。在设置中选择“导入 GPX”，检查路线和时间后确认。行程记录必须有有效时间；没有时间的规划路线不能确定照片地点。GPX 导出需要 Pro。','1.3起，GPX 匯入與時間預覽無須 Pro。在設定中選擇「匯入 GPX」，檢查路線與時間後確認。行程記錄必須有有效時間；沒有時間的規劃路線無法確定照片地點。GPX 匯出需要 Pro。','1.3以降、GPXの読み込みと時刻の確認はProなしで利用できます。設定からGPXを読み込み、ルートと時刻を確認して確定します。有効な記録時刻が必要で、時刻のない計画ルートでは写真の場所を特定できません。GPXの書き出しにはProが必要です。','Desde 1.3 puedes importar GPX y revisar horas sin Pro. Elige Importar GPX en Ajustes, comprueba ruta y horas y confirma. Hace falta un registro con horas válidas; una ruta planificada sin horas no puede ubicar una foto. Exportar GPX requiere Pro.','Depuis la version 1.3, l’import GPX et la vérification des heures sont accessibles sans Pro. Choisissez Importer GPX dans Réglages, vérifiez le trajet et les heures, puis confirmez. Il faut des heures valides ; un parcours prévu sans heures ne permet pas de situer une photo. L’export GPX nécessite Pro.')
 add('gpx_limits','A file can contain up to 20 MB, 200,000 points and 10,000 segments. Missing times, conflicting segments and recording gaps can limit matching. Start with one small trip.','单个文件上限为20 MB、20万个点和1万个分段。时间缺失、分段冲突或记录中断都会影响匹配。建议先用一小段行程测试。','單個檔案上限為20 MB、20萬個點和1萬個分段。時間缺失、分段衝突或記錄中斷都會影響比對。建議先用一小段行程測試。','上限は1ファイル20 MB、20万地点、1万区間です。時刻の欠落、区間の重複、記録の空白により照合できない場合があります。まず短い移動記録で試してください。','El límite por archivo es de 20 MB, 200.000 puntos y 10.000 segmentos. Las horas ausentes, los segmentos en conflicto o las interrupciones pueden limitar las coincidencias. Prueba primero un viaje corto.','La limite par fichier est de 20 Mo, 200 000 points et 10 000 segments. Des heures manquantes, des segments en conflit ou des interruptions peuvent limiter les correspondances. Commencez par un court trajet.')
@@ -67,6 +77,54 @@ add('toc','In this guide','本页内容','本頁內容','このページの内�
 add('footer_note','The location flow is an illustration. Other app images show real screens. Product names belong to their respective owners.','添加位置流程使用示意图，其他 App 图片为实际界面。产品名称归各自所有者所有。','加入位置流程使用示意圖，其他 App 圖片為實際介面。產品名稱歸各自所有者所有。','位置追加の流れは説明図です。ほかのアプリ画像は実際の画面です。製品名は各所有者に帰属します。','El proceso de ubicaciones es un esquema; las otras imágenes son pantallas reales. Los nombres de producto pertenecen a sus titulares.','Le parcours d’ajout de lieux est un schéma ; les autres images montrent des écrans réels. Les noms de produits appartiennent à leurs titulaires.')
 add('faq_questions',['Can I use photos from an earlier trip?','Will my originals be kept?','Can I choose only routes or only photos?','Can I use files or folders?','Does this recognize places from the image?','Do I need a subscription?'],['以前拍的照片可以补位置吗？','原照片和视频会保留吗？','可以只用行程或只用照片位置吗？','文件和文件夹怎么处理？','会根据画面识别拍摄地点吗？','一定要订阅吗？'],['以前拍的照片可以加入位置嗎？','原照片與影片會保留嗎？','可以只用行程或只用照片位置嗎？','檔案與資料夾如何處理？','會根據畫面辨識拍攝地點嗎？','一定要訂閱嗎？'],['以前の旅行の写真にも使えますか？','元の写真や動画は残りますか？','記録だけ、写真だけにできますか？','ファイルやフォルダは使えますか？','画像から撮影場所を認識しますか？','サブスクリプションは必要ですか？'],['¿Sirve para fotos de viajes anteriores?','¿Se conservan mis originales?','¿Puedo usar solo rutas o solo fotos?','¿Cómo se tratan archivos y carpetas?','¿Reconoce el lugar por la imagen?','¿Necesito una suscripción?'],['Puis-je utiliser des photos d’un ancien voyage ?','Mes originaux sont-ils conservés ?','Puis-je utiliser seulement les trajets ou les photos ?','Comment traiter des fichiers et dossiers ?','Le lieu est-il reconnu à partir de l’image ?','Faut-il un abonnement ?'])
 add('old_photos','Yes, if a suitable recorded route or photo with a known location exists near capture time. Without either source, PinShot cannot recover the location.','可以，但需要有合适的行程记录，或拍摄时间附近已有位置的照片。两者都没有时，影像轨迹无法恢复拍摄地点。','可以，但需要有合適的行程記錄，或拍攝時間附近已有位置的照片。兩者都沒有時，影像軌跡無法恢復拍攝地點。','撮影時刻に合う移動記録か、近い時刻の位置情報付き写真があれば使えます。どちらもなければ撮影場所を復元できません。','Sí, si hay una ruta adecuada o una foto con ubicación cercana a la hora de la toma. Sin ninguna de las dos, PinShot no puede recuperar el lugar.','Oui, s’il existe un trajet adapté ou une photo avec un lieu proche de l’heure de prise de vue. Sans l’une de ces sources, PinShot ne peut pas retrouver le lieu.')
-add('originals','The Add locations flow keeps originals and saves copies on iPhone, iPad and Mac. Mac’s separate existing-location tool replaces checked originals, and Mac file tools edit files directly. Back up files before those operations.','“添加位置”会在 iPhone、iPad 和 Mac 上保留原文件、保存新副本。Mac 单独的已有位置工具会在检查后替换原项目，文件工具会直接修改文件；使用这些工具前请备份。','「加入位置」會在 iPhone、iPad 和 Mac 上保留原檔案、儲存新副本。Mac 獨立的已有位置工具會在檢查後取代原項目，檔案工具會直接修改檔案；使用這些工具前請備份。','位置追加の確認フローではiPhone、iPad、Macで元の項目を残し、コピーを保存します。Macの既存位置変更ツールは確認後に元の項目を置き換え、ファイル機能は直接更新します。これらの操作前にバックアップしてください。','Añadir ubicaciones conserva originales y crea copias en iPhone, iPad y Mac. La herramienta separada de ubicaciones existentes en Mac sustituye originales tras comprobarlos, y las herramientas de archivos los editan directamente. Haz copia de seguridad antes.','Le parcours d’ajout de lieux garde les originaux et crée des copies sur iPhone, iPad et Mac. Sur Mac, l’outil séparé de lieux existants remplace les originaux après vérification, et les outils de fichiers les modifient directement. Sauvegardez-les d’abord.')
+add('originals',
+ 'Adding missing locations and Smart import save copies and keep the originals. On Mac, Change existing locations replaces the original after verification. Modify files in place edits selected files directly. Back up before using these separate tools.',
+ '「补定位」和智能导入都会另存副本并保留原件。Mac 上的「更改已有位置」会在核验后替换原项目，原地修改工具会直接改写所选文件。使用这两个独立工具前请先备份。',
+ '補上缺少的位置與智慧匯入都會另存副本並保留原始檔。Mac 上的「更改現有位置」會在核對後取代原始項目，就地修改工具會直接變更所選檔案。使用這兩個獨立工具前請先備份。',
+ '位置の追加とスマート読み込みでは原本を残し、コピーを保存します。Mac で既存の位置を変更すると確認後に元の項目を置き換えます。直接編集ツールは選択したファイルを書き換えます。これらの別のツールを使う前にバックアップしてください。',
+ 'Al añadir ubicaciones que faltan o usar la importación inteligente se guardan copias y se conservan los originales. En el Mac, cambiar una ubicación existente sustituye el original tras verificarlo. La edición directa modifica los archivos elegidos. Haz una copia de seguridad antes de usar estas herramientas independientes.',
+ 'L’ajout de lieux manquants et l’importation intelligente conservent les originaux et créent des copies. Sur Mac, changer un lieu existant remplace l’original après vérification. La modification directe agit sur les fichiers sélectionnés. Sauvegardez les originaux avant d’utiliser ces outils distincts.')
 add('no_image_recognition','No. It matches capture times with recorded locations or copies a suggested location from another photo. It does not identify landmarks in the image.','不会。它按拍摄时间查找已记录的位置，或参考其他照片的位置，不会识别画面里的地标。','不會。它依拍攝時間搜尋已記錄的位置，或參考其他照片的位置，不會辨識畫面中的地標。','いいえ。撮影時刻と記録された位置を照合するか、ほかの写真の位置を参考にします。画像内のランドマークを認識する機能ではありません。','No. Compara la hora de la toma con ubicaciones grabadas o usa la de otra foto. No identifica monumentos en la imagen.','Non. Il compare l’heure de prise de vue aux positions enregistrées ou utilise le lieu d’une autre photo. Il ne reconnaît pas les monuments dans l’image.')
 add('sample_note','This route is fictional. Use it only with the included sample photo. Set the camera-time correction to zero for this example, then restore your previous setting. The sample photo was dated 1 November 2026, 02:01 UTC.','示例行程是虚构的，只能用于包内示例照片。体验时请将相机时间校正设为0，完成后恢复原设置。示例照片的时间为2026年11月1日02:01 UTC。','範例行程是虛構的，只能用於包內範例照片。體驗時請將相機時間校正設為0，完成後恢復原設定。範例照片的時間為2026年11月1日02:01 UTC。','サンプルの移動記録は架空のものです。同梱の写真だけに使ってください。この例ではカメラの時刻補正を0にし、終了後に元の設定へ戻してください。サンプル写真の時刻は2026年11月1日02:01 UTCです。','La ruta es ficticia. Úsala solo con la foto incluida. Pon la corrección de hora de la cámara en cero para este ejemplo y restaura tu ajuste anterior al terminar. La foto de ejemplo tiene fecha del 1 de noviembre de 2026 a las 02:01 UTC.','Ce trajet est fictif. Utilisez-le uniquement avec la photo fournie. Réglez la correction de l’heure de l’appareil photo sur zéro pour cet exemple, puis rétablissez votre réglage précédent. La photo d’exemple est datée du 1er novembre 2026 à 02:01 UTC.')
+add('import_label',
+ 'Smart import',
+ '智能导入',
+ '智慧匯入',
+ 'スマート読み込み',
+ 'Importación inteligente',
+ 'Importation intelligente')
+add('import_summary',
+ 'Check a card for possible duplicates, adjust camera clocks and pick up where you left off.',
+ '从卡里导入时先查重、按机型校时，中断后可以继续。',
+ '從記憶卡匯入時先檢查重複項目、依機型校時，中斷後可以繼續。',
+ 'カードからの読み込み時に重複候補を確認し、機種ごとに時刻を補正。途中からの再開もできます。',
+ 'Detecta posibles duplicados, corrige la hora por modelo y retoma la importación desde la tarjeta.',
+ 'Repérez les doublons possibles, corrigez l’heure par modèle et reprenez une importation interrompue.')
+add('journeys_label',
+ 'Journey maps',
+ '旅程地图',
+ '旅程地圖',
+ '旅の地図',
+ 'Mapas de viajes',
+ 'Cartes de voyage')
+add('journeys_summary',
+ 'See each day’s photos on the map and share a diagram without including photos by default.',
+ '按天看照片拍在了哪里。分享地点示意图时，默认不带照片。',
+ '逐日查看照片的拍攝地點。分享地點示意圖時，預設不含照片。',
+ '撮影場所を日ごとに地図で確認。旅の図を共有する際、初期設定では写真を含めません。',
+ 'Consulta las fotos de cada día en el mapa. El esquema compartido no incluye fotos por omisión.',
+ 'Retrouvez les lieux de chaque journée sur la carte. Le schéma partagé exclut les photos par défaut.')
+add('journeys_intro',
+ 'Open the sample journey without granting Photos access. To see your own trip, start with a saved batch or allow Journeys to group accessible photos and videos by time and place on your device.',
+ '可以先看示例旅程，无需授权图库。查看自己的旅程时，可以从已保存的批次开始，也可以授权整理可访问的照片和视频。应用会在本机按拍摄时间和地点分组。',
+ '可以先查看範例旅程，無須開放圖庫權限。查看自己的旅程時，可以從已儲存的批次開始，也可以選擇整理允許取用的照片和影片。App 會在本機依拍攝時間與地點分組。',
+ '写真へのアクセスを許可しなくても、旅のサンプルを試せます。自分の旅は保存した項目から始めるか、アクセスを許可した写真や動画を端末上で日時と場所ごとに整理できます。',
+ 'Prueba el viaje de ejemplo sin dar acceso a Fotos. Para ver tu viaje, empieza con un lote guardado o permite que Viajes agrupe en tu dispositivo las fotos y vídeos accesibles por fecha y lugar.',
+ 'Explorez le voyage d’exemple sans autoriser l’accès à Photos. Pour votre voyage, partez d’un lot enregistré ou laissez Voyages regrouper sur votre appareil les photos et vidéos accessibles par date et par lieu.')
+add('resume_detail',
+ 'Drafts expire 30 days after the last update. Discarding a draft keeps any copies already saved.',
+ '草稿自上次更新起保留 30 天。放弃草稿不会删除已保存的副本。',
+ '草稿自上次更新起保留 30 天。放棄草稿不會刪除已儲存的副本。',
+ '再開情報は最後の更新から30日で期限切れになります。破棄しても保存済みのコピーは残ります。',
+ 'Los borradores caducan 30 días después de la última actualización. Descartarlos no borra las copias guardadas.',
+ 'Les brouillons expirent 30 jours après leur dernière mise à jour. Les supprimer conserve les copies déjà enregistrées.')

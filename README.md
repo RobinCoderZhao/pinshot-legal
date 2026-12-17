@@ -65,7 +65,13 @@ Image-generation prompt:
 
 > Use case: photorealistic-natural. Asset type: landscape photograph for the hero of PinShot, a photography/travel GPS geotagging product website. Create a premium editorial travel photograph of a quiet alpine lake at dawn, pale jagged limestone mountain peaks in the distance, a winding lakeshore footpath with a few dark evergreen trees in the foreground, clear muted turquoise water, subtle warm sunlight on the rock faces. No people, no buildings, no device, no UI, no text, no logos, no watermark. Natural believable photographic detail, soft atmospheric depth, muted sage/teal and warm stone palette. Wide landscape framing about 3:2, visually strong mountain silhouette in upper center and open calm water in lower half. Refined travel magazine photography, not oversaturated HDR. This is an illustrative travel image, not a real user photo or an actual geotagging result. Save the generated image for inclusion in the local website project.
 
-## Current update (2026-12-04)
+## PinShot 1.5.0 (build 59)
+
+The six homepages link to the import and journey sections of each guide. The instruction snapshot is from GPSImage commit `660687ebcb8427f7e2e97c3fa855eda2db732647`. It covers card and folder imports, model-specific time correction, map review, unfinished imports, journey sharing and local deletion controls. The separate Mac editing tools retain their backup warnings.
+
+The privacy policy and terms include a supplement dated December 17, 2026 for people using the new features. The base policy date remains aligned with the installed app. Check both canonical files using the commands above. All existing policy addresses, campaign destinations and sample downloads are retained.
+
+## Previous update (2026-12-04)
 
 Canonical app legal source for this update: GPSImage commit `fdb7cb238d2a19b3af9deac55130b116eb08c8cf`.
 

@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Check generated pages, language routes, anchors, assets and preserved demo media."""
 from html.parser import HTMLParser
+from html import unescape
 import json
 from pathlib import Path
 from urllib.parse import urljoin, urlsplit, unquote, parse_qs
@@ -58,6 +59,26 @@ def main():
     app = json.loads((ROOT / "scripts/app_guide_copy.json").read_text())["languages"]
     assert set(app) == set(LOCALES)
     assert all(set(copy) == set(app["en"]) for copy in app.values())
+    for lang, config in LOCALES.items():
+        prefix = config["path"]
+        home = pages[prefix + "index.html"]
+        guide = pages[prefix + "guide/index.html"]
+        assert home.language == guide.language == lang, lang
+        assert {"guide/#files", "guide/#journeys"}.issubset(home.links), lang
+        assert {"files", "journeys", "choose", "scan", "replace", "gpx"}.issubset(guide.ids), lang
+        text = unescape((ROOT / prefix / "guide/index.html").read_text())
+        for key in ("help_workspace_files_description_ios", "help_workspace_files_description_mac",
+                    "help_batch_scope_description", "help_workspace_pending_description",
+                    "help_journeys_description", "journey_preview_note", "next_trip_clear_note"):
+            assert all(part in text for part in app[lang][key].split("\n\n")), (lang, key)
+        for page, disclosures in [("index.html", ("local-import", "journey-preview")),
+                                  ("terms.html", ("smart-import", "journeys"))]:
+            source = (ROOT / "privacy" / page).read_text()
+            section = source.split(f'id="content-{lang}"', 1)[1].split('<div id="content-', 1)[0]
+            for key in ("release-1.5.0", *disclosures):
+                assert section.count(f'data-disclosure="{key}"') == 1, (lang, page, key)
+            if page == "index.html":
+                assert app[lang]["journey_preview_note"] in unescape(section), lang
     checked = 0
     for path, page in pages.items():
         assert page.h1 == 1, (path, "one main heading required")

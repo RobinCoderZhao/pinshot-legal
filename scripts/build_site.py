@@ -82,6 +82,16 @@ def footer(locale,section=''):
 def paragraphs(value):
  return ''.join('<p>'+escape(part)+'</p>' for part in value.split('\n\n'))
 
+def release_highlights(locale):
+ c=COPY[locale]
+ links=[]
+ for target, art, key in [('files','image','import'),('journeys','route','journeys')]:
+  links.append(f'''<a class="release-link" href="guide/#{target}">{icon(art,26)}
+<span><strong>{escape(c[key+'_label'])} <span aria-hidden="true">→</span></strong>
+<span>{escape(c[key+'_summary'])}</span></span></a>''')
+ return f'''<section class="release-strip wrap" id="release-1-5">
+<h2>PinShot 1.5.0</h2>{''.join(links)}</section>'''
+
 def source_cards(locale):
  a=APP[locale]
  return '<div class="source-cards">'+''.join(f'<article><h3>{escape(a[title])}</h3><p>{escape(a[body])}</p></article>' for title,body in [('unified_mode_auto','unified_auto_explanation'),('unified_mode_tracks','unified_tracks_explanation'),('unified_mode_photos','unified_photos_explanation')])+'</div><p class="source-warning">'+escape(a['unified_estimate_notice'])+'</p>'
@@ -106,6 +116,7 @@ def home_page(locale):
  faqs+=f'<details><summary>{escape(c["gpx_title"])}</summary><p>{escape(c["gpx_body"])}</p><a class="text-link" href="guide/#gpx">{escape(c["gpx_link"])}</a></details>'
  return document_head(locale)+header(locale)+f'''<main id="main" class="product-page">
 <section class="hero wrap"><div class="hero-grid"><div class="hero-copy"><p class="eyebrow">{escape(c['hero_eyebrow'])}</p><h1>{c['hero_title']}</h1><p class="hero-description">{escape(c['description'])}</p><div class="hero-actions">{button(c['store'])}<a class="text-link" href="#how-it-works">{escape(c['nav'][0])}</a></div><p class="device-note">{escape(c['devices'])}</p><p class="prerequisite">{escape(c['prerequisite'])}</p></div><div class="hero-art"><div class="travel-photo"><img src="{root}assets/images/travel-lake.jpg" width="1536" height="1024" fetchpriority="high" alt="{escape(c['photo_alt'],quote=True)}"></div><span class="photo-note">{escape(c['photo_note'])}</span></div></div></section>
+{release_highlights(locale)}
 <section class="section workflow wrap" id="how-it-works"><div class="section-heading"><h2>{escape(c['workflow_title'])}</h2><p>{escape(c['workflow_lead'])}</p></div><div class="steps">{steps}</div><div class="workflow-bottom"><p>{escape(c['prerequisite'])}</p><a class="text-link" href="guide/">{escape(c['guide'])}</a></div><h2 class="sources-heading">{escape(c['sources_title'])}</h2>{source_cards(locale)}{practice}</section>
 <section class="app-section" id="the-app"><div class="wrap"><div class="section-heading"><h2>{escape(c['app_title'])}</h2><div class="tab-list" role="tablist" aria-label="{escape(c['nav'][1],quote=True)}" data-tabs>{tabs}</div></div>{panels}</div></section>
 <section class="section privacy-section wrap"><div class="privacy-art" aria-hidden="true"><div class="lock-tile">{icon('lock',66)}</div></div><div class="privacy-copy"><h2>{escape(c['privacy_title'])}</h2><p>{escape(c['privacy_body'])}</p><p>{escape(c['privacy_services'])}</p><a class="text-link" href="{root}privacy/?lang={locale}">{escape(c['privacy_link'])}</a></div></section>
@@ -122,12 +133,20 @@ def guide_page(locale):
    label = '下载样片跟做' if locale == 'zh-Hans' else 'Practice with sample files'
    sections[index] = (anchor, title, body + f'<p><a class="text-link" href="../{route}">{label} →</a></p>')
  sections.append(('choose',c['workflow_title'],flow_illustration(locale)+paragraphs(c['choose_detail'])+paragraphs(a['workspace_start_review_detail'])+paragraphs(a['workspace_start_save_detail'])))
+ def topic(key,body):
+  return f'<h3>{escape(a[key])}</h3>'+paragraphs(a[body])
+ files='<h3>iPhone / iPad</h3>'+paragraphs(a['help_workspace_files_description_ios'])+'<h3>Mac</h3>'+paragraphs(a['help_workspace_files_description_mac'])
+ files+=topic('help_batch_scope_title','help_batch_scope_description')
+ files+=topic('help_workspace_pending_title','help_workspace_pending_description')
+ files+=paragraphs(c['resume_detail'])+topic('next_file_receipts','next_file_receipts_info')
+ sections.append(('files',c['import_label'],files))
+ journeys=paragraphs(c['journeys_intro'])+paragraphs(a['help_journeys_description'])
+ journeys+=topic('journey_share_map','journey_preview_note')+topic('next_trip_clear','next_trip_clear_note')
+ sections.append(('journeys',c['journeys_label'],journeys))
  sections.append(('source',c['sources_title'],source_cards(locale)))
- sections.append(('scan',c['scan_title'],paragraphs(c['scan_body'])+paragraphs(a['help_scanner_screenshot_skip_description'])))
+ sections.append(('scan',a['help_workspace_scan_title'],paragraphs(a['help_workspace_scan_description'])+paragraphs(a['help_scanner_screenshot_skip_description'])))
  demos=f'<p>{escape(c["demo_links"])} <a href="{root}gpx-migration/" lang="en">English</a> · <a href="{root}zh/gpx-migration/" lang="zh-Hans">简体中文</a></p>'
  sections.append(('gpx',c['gpx_title'],paragraphs(c['gpx_body'])+paragraphs(c['gpx_limits'])+f'<a class="button light" href="{root}samples/pinshot-demo.zip" download>{escape(c["sample"])}</a>'+paragraphs(c['sample_note'])+demos))
- files='<h3>iPhone / iPad</h3>'+paragraphs(a['help_workspace_files_description_ios'])+'<h3>Mac</h3>'+paragraphs(a['help_workspace_files_description_mac'])
- sections.append(('files',a['help_workspace_files_title'],files))
  sections.append(('replace',a['workspace_replace_title'],'<h3>iPhone / iPad</h3>'+paragraphs(a['workspace_replace_description_ios'])+'<h3>Mac</h3>'+paragraphs(a['workspace_replace_description_mac'])))
  sections.append(('review',a['help_scanner_edited_media_title'],paragraphs(a['help_scanner_edited_media_description'])))
  sections.append(('time',a['help_scanner_capture_time_title'],paragraphs(a['help_scanner_capture_time_description'])+paragraphs(c['record_body'])))
