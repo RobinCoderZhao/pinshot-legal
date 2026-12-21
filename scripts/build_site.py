@@ -6,6 +6,7 @@ import json
 import hashlib
 import migration_content
 import field_guides
+import sd_import
 from first_location import tutorial_sections
 from site_copy import COPY, LOCALES
 
@@ -36,6 +37,8 @@ def root_for(locale,section=''):
 def relative(locale,section='',root='./'):
  # The detailed migration videos remain bilingual; other locales get their
  # translated GPX instructions and explicitly labelled links to those demos.
+ if section == sd_import.ROUTE and locale not in field_guides.LANGUAGES:
+  return root+LOCALES[locale]["path"]+"guide/#files"
  if section in field_guides.ROUTES and locale not in field_guides.LANGUAGES:
   anchor = 'travel-photo-location' if field_guides.ROUTES[section] == 'travel' else 'gpx-camera-photo'
   return root+LOCALES[locale]['path']+'guide/#'+anchor
@@ -47,7 +50,7 @@ def document_head(locale,section='',title=None,description=None):
  c=COPY[locale];root=root_for(locale,section);path=LOCALES[locale]['path']+section
  title=title or (c['guide']+' — PinShot' if section else c['title'])
  description=description or (c['guide_intro'] if section else c['description'])
- bilingual = section == 'gpx-migration/' or section in field_guides.ROUTES
+ bilingual = section in ('gpx-migration/', sd_import.ROUTE) or section in field_guides.ROUTES
  alternates = field_guides.LANGUAGES if bilingual else LOCALES
  links=''.join(f'<link rel="alternate" hreflang="{lang}" href="{PUBLIC+LOCALES[lang]["path"]+section}">' for lang in alternates)
  schema={'@context':'https://schema.org','@type':'SoftwareApplication','name':'PinShot','applicationCategory':'PhotographyApplication','operatingSystem':'iOS 17.0 or later; iPadOS 17.0 or later; macOS 14.0 or later','url':PUBLIC+path,'downloadUrl':STORE,'description':description}
@@ -139,6 +142,8 @@ def guide_page(locale):
  files+=topic('help_batch_scope_title','help_batch_scope_description')
  files+=topic('help_workspace_pending_title','help_workspace_pending_description')
  files+=paragraphs(c['resume_detail'])+topic('next_file_receipts','next_file_receipts_info')
+ if locale in sd_import.COPY:
+  files = f'<p><a class="text-link" href="../{sd_import.ROUTE}">{escape(sd_import.COPY[locale]["title"])} →</a></p>' + files
  sections.append(('files',c['import_label'],files))
  journeys=paragraphs(c['journeys_intro'])+paragraphs(a['help_journeys_description'])
  journeys+=topic('journey_share_map','journey_preview_note')+topic('next_trip_clear','next_trip_clear_note')
@@ -165,9 +170,13 @@ def migration_page(locale):
 
 def practice_page(locale, route):
  root = root_for(locale, route)
- lesson = field_guides.LESSONS[field_guides.ROUTES[route], locale]
+ lesson = sd_import.COPY[locale] if route == sd_import.ROUTE else field_guides.LESSONS[field_guides.ROUTES[route], locale]
  head = document_head(locale, route, lesson['title'] + ' — PinShot', lesson['description'])
  head = head.replace('</head>', f'<link rel="stylesheet" href="{root}assets/lessons.css"><script defer src="{root}assets/lesson-source.js"></script></head>')
+ if route == sd_import.ROUTE:
+  store = sd_import.destination(WEBSITE_STORE,locale)
+  top = header(locale,route).replace(escape(WEBSITE_STORE),escape(store))
+  return head + top + sd_import.render(locale,root,store) + footer(locale,route)
  store = field_guides.campaign_page(WEBSITE_STORE, field_guides.ROUTES[route])
  top = header(locale, route).replace(escape(WEBSITE_STORE), escape(store))
  return head + top + field_guides.content(locale, route, root, WEBSITE_STORE) + footer(locale, route)
@@ -181,7 +190,7 @@ def main():
    path=config['path']+section;dest=ROOT/path
    dest.mkdir(parents=True,exist_ok=True);(dest/'index.html').write_text(renderer(locale),encoding='utf-8');urls.append(path)
   if locale in ('en','zh-Hans'):
-   for route in field_guides.ROUTES:
+   for route in (*field_guides.ROUTES, sd_import.ROUTE):
     page = config['path'] + route
     (ROOT/page).mkdir(parents=True, exist_ok=True)
     (ROOT/page/'index.html').write_text(practice_page(locale, route), encoding='utf-8')

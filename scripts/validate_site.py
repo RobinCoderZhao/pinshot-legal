@@ -8,6 +8,7 @@ from urllib.parse import urljoin, urlsplit, unquote, parse_qs
 import xml.etree.ElementTree as ET
 from site_copy import COPY, LOCALES
 from field_guides import LANGUAGES, ROUTES
+import sd_import
 
 ROOT = Path(__file__).resolve().parents[1]
 PUBLIC = "https://robincoderzhao.github.io/pinshot-legal/"
@@ -51,8 +52,14 @@ def main():
         for section in ["", "guide/"]:
             expected.add(config["path"] + section + "index.html")
     expected |= {"gpx-migration/index.html", "zh/gpx-migration/index.html", "privacy/index.html", "privacy/terms.html"}
-    practice = {LOCALES[lang]["path"] + route + "index.html" for lang in LANGUAGES for route in ROUTES}
+    practice = {LOCALES[lang]["path"] + route + "index.html" for lang in LANGUAGES for route in (*ROUTES, sd_import.ROUTE)}
     expected.update(practice)
+    for lang, data in sd_import.COPY.items():
+        article = (ROOT / LOCALES[lang]['path'] / sd_import.ROUTE / "index.html").read_text()
+        assert data['title'] in unescape(article)
+        assert 'card21-web-' in article and 'id6784540498' in article
+        assert 'kind="captions"' in article and '<video controls playsinline' in article
+        assert 'href="../sd-card-import/"' in (ROOT / LOCALES[lang]['path'] / 'guide/index.html').read_text()
     pages = {path: Page(ROOT / path) for path in sorted(expected)}
     assert set(COPY) == set(LOCALES)
     assert all(set(copy) == set(COPY["en"]) for copy in COPY.values())
