@@ -19,7 +19,7 @@ COPY = {
         "faq": [
             ("No GPS log?", "A geotagged photo taken at the same stop can help. In automatic mode a matching track takes priority. Without one, PinShot can check accessible photos within 30 minutes on either side. Review the estimate, especially if you were moving."),
             ("What if I paused halfway?", "Use Resume import and reopen the same source. Confirm any changed files. A draft expires 30 days after its last update. Clearing completed import history may let old files be imported again."),
-            ("Why might saved files still count as “Not completed”?", "In our 1.5.0 test, the summary included the three earlier imports in this count. Check the individual rows and your Photos library before retrying. Across both runs we got four copies, and the four source files were unchanged."),
+            ("Why did the demo show three unfinished items?", "Version 1.5.0 counted three earlier saves as unfinished. All four copies were in Photos. Version 1.5.1 lists earlier saves separately, so you can see what you just added and whether anything still needs attention."),
             ("Which files can I use?", "JPEG, HEIC/HEIF, PNG, TIFF, DNG and common MP4, MOV or M4V videos with H.264 or HEVC. Live Photos are supported in the Photos library. Convert proprietary camera RAW files to DNG first.")
         ],
         "plan": "You can add locations to 20 items per month for free. On Mac, Pro can save copies to a separate folder. Back up before using the separate tool that modifies files in place.",
@@ -42,7 +42,7 @@ COPY = {
         "faq": [
             ("没有录 GPS 轨迹怎么办？", "自动模式优先使用合适的轨迹。没有轨迹覆盖时，可以从已授权图库里找拍摄时间前后 30 分钟内带位置的照片作参考。时间相近也可能已经换了地方，保存前请看地图。"),
             ("导入中断了，要从头开始吗？", "点「继续上次导入」，重新打开同一来源，核对发生变化的文件。草稿自上次更新起保留 30 天。清除已完成的导入历史后，旧文件可能再次导入。"),
-            ("为什么完成页还显示「未完成」？", "在 1.5.0 的这次测试中，完成页把之前导入的 3 张也计入了「未完成」。请先看每一行的状态，再去图库核对。两次操作合计只新增了 4 份副本，4 份来源文件均未改变。"),
+            ("演示里为什么有 3 张显示「未完成」？", "视频用的是 1.5.0，当时把上次存好的 3 张也算进了「未完成」。我们在相册核对过，4 份副本都在。1.5.1 已把之前保存和本次保存的数量分开显示，方便你看清还有哪些需要处理。"),
             ("照片和视频支持哪些格式？", "支持 JPG、HEIC/HEIF、PNG、TIFF、DNG 及常见 H.264 或 HEVC 编码的 MP4、MOV、M4V 视频。实况照片从系统图库选择。相机专有 RAW 请先转成 DNG。")
         ],
         "plan": "每月可免费为 20 项影像补定位。Mac 上的 Pro 用户还可另选文件夹存放副本。若使用单独的原地修改工具，请先备份。",

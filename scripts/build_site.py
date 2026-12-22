@@ -7,6 +7,7 @@ import hashlib
 import migration_content
 import field_guides
 import sd_import
+import rescue
 from first_location import tutorial_sections
 from site_copy import COPY, LOCALES
 
@@ -46,7 +47,7 @@ def relative(locale,section='',root='./'):
   return root+LOCALES[locale]['path']+'guide/#gpx'
  return root+LOCALES[locale]['path']+section
 
-def document_head(locale,section='',title=None,description=None):
+def document_head(locale,section='',title=None,description=None,share_image='images/travel-lake.jpg'):
  c=COPY[locale];root=root_for(locale,section);path=LOCALES[locale]['path']+section
  title=title or (c['guide']+' — PinShot' if section else c['title'])
  description=description or (c['guide_intro'] if section else c['description'])
@@ -60,7 +61,7 @@ def document_head(locale,section='',title=None,description=None):
 <title>{escape(title)}</title><meta name="description" content="{escape(description,quote=True)}">
 <meta name="theme-color" content="#f8f7f3"><meta name="color-scheme" content="light">
 <link rel="canonical" href="{PUBLIC+path}">{links}<link rel="alternate" hreflang="x-default" href="{PUBLIC+section}">
-<meta property="og:type" content="website"><meta property="og:site_name" content="PinShot"><meta property="og:title" content="{escape(title,quote=True)}"><meta property="og:description" content="{escape(description,quote=True)}"><meta property="og:url" content="{PUBLIC+path}"><meta property="og:image" content="{PUBLIC}assets/images/travel-lake.jpg">
+<meta property="og:type" content="website"><meta property="og:site_name" content="PinShot"><meta property="og:title" content="{escape(title,quote=True)}"><meta property="og:description" content="{escape(description,quote=True)}"><meta property="og:url" content="{PUBLIC+path}"><meta property="og:image" content="{PUBLIC}assets/{share_image}">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" type="image/png" href="{root}assets/images/app-icon.png"><link rel="apple-touch-icon" href="{root}assets/images/app-icon.png">
 <link rel="stylesheet" href="{root}assets/site.css?v={ASSET_VERSIONS["site.css"]}"><script src="{root}assets/site.js?v={ASSET_VERSIONS["site.js"]}" defer></script>
@@ -118,7 +119,7 @@ def home_page(locale):
  faqs=''.join(f'<details><summary>{escape(q)}</summary><p>{escape(answer)}</p></details>' for q,answer in zip(c['faq_questions'],answers))
  faqs+=f'<details><summary>{escape(c["gpx_title"])}</summary><p>{escape(c["gpx_body"])}</p><a class="text-link" href="guide/#gpx">{escape(c["gpx_link"])}</a></details>'
  return document_head(locale)+header(locale)+f'''<main id="main" class="product-page">
-<section class="hero wrap"><div class="hero-grid"><div class="hero-copy"><p class="eyebrow">{escape(c['hero_eyebrow'])}</p><h1>{c['hero_title']}</h1><p class="hero-description">{escape(c['description'])}</p><div class="hero-actions">{button(c['store'])}<a class="text-link" href="#how-it-works">{escape(c['nav'][0])}</a></div><p class="device-note">{escape(c['devices'])}</p><p class="prerequisite">{escape(c['prerequisite'])}</p></div><div class="hero-art"><div class="travel-photo"><img src="{root}assets/images/travel-lake.jpg" width="1536" height="1024" fetchpriority="high" alt="{escape(c['photo_alt'],quote=True)}"></div><span class="photo-note">{escape(c['photo_note'])}</span></div></div></section>
+<section class="hero wrap"><div class="hero-grid"><div class="hero-copy"><p class="eyebrow">{escape(c['hero_eyebrow'])}</p><h1>{c['hero_title']}</h1><p class="hero-description">{escape(c['description'])}</p><div class="hero-actions">{button(c['store'])}<a class="text-link" href="{rescue.ROUTE}">{escape(rescue.COPY[locale]['link'])} →</a></div><p class="device-note">{escape(c['devices'])}</p><p class="prerequisite">{escape(c['prerequisite'])}</p></div><div class="hero-art"><div class="travel-photo"><img src="{root}assets/images/travel-lake.jpg" width="1536" height="1024" fetchpriority="high" alt="{escape(c['photo_alt'],quote=True)}"></div><span class="photo-note">{escape(c['photo_note'])}</span></div></div></section>
 {release_highlights(locale)}
 <section class="section workflow wrap" id="how-it-works"><div class="section-heading"><h2>{escape(c['workflow_title'])}</h2><p>{escape(c['workflow_lead'])}</p></div><div class="steps">{steps}</div><div class="workflow-bottom"><p>{escape(c['prerequisite'])}</p><a class="text-link" href="guide/">{escape(c['guide'])}</a></div><h2 class="sources-heading">{escape(c['sources_title'])}</h2>{source_cards(locale)}{practice}</section>
 <section class="app-section" id="the-app"><div class="wrap"><div class="section-heading"><h2>{escape(c['app_title'])}</h2><div class="tab-list" role="tablist" aria-label="{escape(c['nav'][1],quote=True)}" data-tabs>{tabs}</div></div>{panels}</div></section>
@@ -181,12 +182,20 @@ def practice_page(locale, route):
  top = header(locale, route).replace(escape(WEBSITE_STORE), escape(store))
  return head + top + field_guides.content(locale, route, root, WEBSITE_STORE) + footer(locale, route)
 
+def rescue_page(locale):
+ c = rescue.COPY[locale]
+ root = root_for(locale, rescue.ROUTE)
+ head = document_head(locale, rescue.ROUTE, c['title'] + ' — PinShot', c['intro'], f'rescue/{locale}.jpg')
+ head = head.replace('</head>', f'<link rel="stylesheet" href="{root}assets/rescue.css"></head>')
+ top = header(locale, rescue.ROUTE).replace(escape(WEBSITE_STORE), escape(rescue.destination(WEBSITE_STORE, 'main')))
+ return head + top + rescue.content(locale, root, WEBSITE_STORE, COPY[locale]) + footer(locale, rescue.ROUTE)
+
 def main():
  assert set(COPY)==set(LOCALES)==set(APP)
  assert all(set(value)==set(COPY['en']) for value in COPY.values())
  urls=[]
  for locale,config in LOCALES.items():
-  for section,renderer in [('',home_page),('guide/',guide_page)]:
+  for section,renderer in [('',home_page),('guide/',guide_page),(rescue.ROUTE,rescue_page)]:
    path=config['path']+section;dest=ROOT/path
    dest.mkdir(parents=True,exist_ok=True);(dest/'index.html').write_text(renderer(locale),encoding='utf-8');urls.append(path)
   if locale in ('en','zh-Hans'):

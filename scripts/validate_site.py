@@ -9,6 +9,7 @@ import xml.etree.ElementTree as ET
 from site_copy import COPY, LOCALES
 from field_guides import LANGUAGES, ROUTES
 import sd_import
+import rescue
 
 ROOT = Path(__file__).resolve().parents[1]
 PUBLIC = "https://robincoderzhao.github.io/pinshot-legal/"
@@ -49,7 +50,7 @@ class Page(HTMLParser):
 def main():
     expected = set()
     for language, config in LOCALES.items():
-        for section in ["", "guide/"]:
+        for section in ["", "guide/", rescue.ROUTE]:
             expected.add(config["path"] + section + "index.html")
     expected |= {"gpx-migration/index.html", "zh/gpx-migration/index.html", "privacy/index.html", "privacy/terms.html"}
     practice = {LOCALES[lang]["path"] + route + "index.html" for lang in LANGUAGES for route in (*ROUTES, sd_import.ROUTE)}
@@ -69,6 +70,13 @@ def main():
     for lang, config in LOCALES.items():
         prefix = config["path"]
         home = pages[prefix + "index.html"]
+        recovery = pages[prefix + rescue.ROUTE + "index.html"]
+        assert rescue.ROUTE in home.links and recovery.language == lang
+        for suffix in ('.mp4', '-poster.jpg', '.vtt'):
+            assert any(href.endswith(f'assets/rescue/{lang}{suffix}') for href in recovery.links)
+        campaigns = {parse_qs(urlsplit(url).query)['ct'][0] for url in recovery.links
+                     if url.startswith('https://apps.apple.com/')}
+        assert campaigns == {'rescue22-photo', 'rescue22-track', 'rescue22-main'}, lang
         guide = pages[prefix + "guide/index.html"]
         assert home.language == guide.language == lang, lang
         assert {"guide/#files", "guide/#journeys"}.issubset(home.links), lang
