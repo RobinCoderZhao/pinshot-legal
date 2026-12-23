@@ -10,7 +10,12 @@ ROOT = Path(__file__).resolve().parents[1]
 LOCALES = ["en", "zh-Hans", "zh-Hant", "ja", "es", "fr"]
 KEYS = [
     "start_intro", "unified_select", "unified_preview", "workspace_start_save_title",
-    "workspace_start_review_detail", "workspace_start_save_detail", "unified_originals",
+    "workspace_start_review_detail", "workspace_start_save_detail",
+    "help_place_title", "help_place_info", "help_pair_title", "help_pair_info",
+    "gps_keep_copy", "gps_library_only", "gps_library_note", "gps_no_embed",
+    "gps_track_range", "gps_track_gap", "gps_time_help",
+    "gps_verify", "gps_verify_note", "gps_verify_help", "gps_undo_history",
+    "gps_undo_batch", "workspace_more", "gps_undo_note",
     "unified_mode_auto", "unified_auto_explanation", "unified_mode_tracks", "unified_tracks_explanation",
     "unified_mode_photos", "unified_photos_explanation", "unified_estimate_notice",
     "workspace_replace_title", "workspace_replace_description_ios", "workspace_replace_description_mac",

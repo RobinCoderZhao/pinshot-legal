@@ -79,18 +79,26 @@ def main():
         assert campaigns == {'rescue22-photo', 'rescue22-track', 'rescue22-main'}, lang
         guide = pages[prefix + "guide/index.html"]
         assert home.language == guide.language == lang, lang
-        assert {"guide/#files", "guide/#journeys"}.issubset(home.links), lang
+        assert {"release-1-6", "release-1-5"}.issubset(home.ids), lang
+        assert {"guide/#files", "guide/#journeys", "guide/#place", "guide/#pair",
+                "guide/#save", "guide/#verify"}.issubset(home.links), lang
+        assert "../guide/#place" in recovery.links, lang
+        assert {"place", "pair", "diagnose", "save", "verify", "undo"}.issubset(guide.ids), lang
         assert {"files", "journeys", "choose", "scan", "replace", "gpx"}.issubset(guide.ids), lang
         text = unescape((ROOT / prefix / "guide/index.html").read_text())
-        for key in ("help_workspace_files_description_ios", "help_workspace_files_description_mac",
+        assert COPY[lang]["prerequisite"] in text, lang
+        for key in ("help_place_info", "help_pair_info", "gps_library_note", "gps_no_embed",
+                    "gps_verify_note", "gps_verify_help", "gps_undo_note", "gps_undo_batch",
+                    "help_workspace_files_description_ios", "help_workspace_files_description_mac",
                     "help_batch_scope_description", "help_workspace_pending_description",
                     "help_journeys_description", "journey_preview_note", "next_trip_clear_note"):
             assert all(part in text for part in app[lang][key].split("\n\n")), (lang, key)
-        for page, disclosures in [("index.html", ("local-import", "journey-preview")),
-                                  ("terms.html", ("smart-import", "journeys"))]:
+        for page, disclosures in [("index.html", ("place-clock", "location-records", "local-import", "journey-preview")),
+                                  ("terms.html", ("media-saving", "location-limits", "smart-import", "journeys"))]:
             source = (ROOT / "privacy" / page).read_text()
             section = source.split(f'id="content-{lang}"', 1)[1].split('<div id="content-', 1)[0]
-            for key in ("release-1.5.0", *disclosures):
+            assert app[lang]["workspace_start_save_detail"] in unescape(section), (lang, page)
+            for key in ("release-1.5.0", "release-1.6.0", *disclosures):
                 assert section.count(f'data-disclosure="{key}"') == 1, (lang, page, key)
             if page == "index.html":
                 assert app[lang]["journey_preview_note"] in unescape(section), lang

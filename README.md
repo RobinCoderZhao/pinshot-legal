@@ -41,7 +41,7 @@ The preview binds only to `127.0.0.1`, reproduces the GitHub Pages path prefix, 
 - Mobile navigation, accessible screenshot tabs and language switching: `assets/site.js`.
 - Assets: `assets/images/`.
 
-Regenerate the twelve product/guide pages, two GPX pages and sitemap after changing copy:
+Regenerate the product pages, guides, tutorials and sitemap after changing copy.
 
 ```sh
 python3 scripts/build_site.py
@@ -64,6 +64,12 @@ Feature copy was checked against the app's current help, subscription feature ga
 Image-generation prompt:
 
 > Use case: photorealistic-natural. Asset type: landscape photograph for the hero of PinShot, a photography/travel GPS geotagging product website. Create a premium editorial travel photograph of a quiet alpine lake at dawn, pale jagged limestone mountain peaks in the distance, a winding lakeshore footpath with a few dark evergreen trees in the foreground, clear muted turquoise water, subtle warm sunlight on the rock faces. No people, no buildings, no device, no UI, no text, no logos, no watermark. Natural believable photographic detail, soft atmospheric depth, muted sage/teal and warm stone palette. Wide landscape framing about 3:2, visually strong mountain silhouette in upper center and open calm water in lower half. Refined travel magazine photography, not oversaturated HDR. This is an illustrative travel image, not a real user photo or an actual geotagging result. Save the generated image for inclusion in the local website project.
+
+## PinShot 1.6.0 (build 65)
+
+The six locales use instructions from GPSImage commit `631ef584c1a2ce756bab5e73b8a6cf0058e515a5`. Each guide covers map selection, pairing two photos for clock correction, diagnosing failed matches, choosing a save mode, verifying a result and undoing a change in Photos. The tutorials on saving copies still apply. The 1.6.0+ labels distinguish these options from the 1.5.x workflow during regional rollout.
+
+The December 23, 2026 supplements cover map queries, local location checks and undo history, iCloud Photos, copy estimates and allowance use. The base effective date and the December 17 supplements are unchanged. For the published copy, compare both legal pages in each language against the canonical HTML, including the routes with the `?lang=` parameter.
 
 ## PinShot 1.5.0 (build 59)
 

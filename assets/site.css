@@ -34,6 +34,12 @@ html[lang=zh-Hans] h1,html[lang=zh-Hans] h2,html[lang=zh-Hans] h3{letter-spacing
 
 /* Keep the version shortcuts readable at large text sizes and on a narrow screen. */
 .release-strip{display:grid;grid-template-columns:auto repeat(2,minmax(0,1fr));align-items:stretch;gap:clamp(18px,3vw,46px);padding:28px 0;border-block:1px solid var(--line)}
+.release-strip+.release-strip{border-top:0}
+.guide-shortcuts{display:flex;flex-wrap:wrap;gap:12px 26px}
+.guide-shortcuts .text-link{margin:0;min-height:36px;white-space:normal}
+.guide-body #diagnose ul{margin:18px 0;padding-inline-start:1.25em}
+.guide-body #diagnose li+li{margin-top:8px}
+@media(max-width:640px){.guide-shortcuts{flex-direction:column;align-items:flex-start;gap:4px}}
 .release-strip h2{font-size:17px;letter-spacing:0;color:var(--forest);align-self:center;margin:0}
 .release-link{display:flex;gap:15px;align-items:flex-start;color:var(--ink);text-decoration:none}
 .release-link svg{flex:none;color:var(--orange);margin-top:1px}

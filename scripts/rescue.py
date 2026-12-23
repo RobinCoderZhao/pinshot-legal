@@ -19,7 +19,7 @@ COPY = {
             '先选一张地标照核对。地点偏了，检查相机的时间和时区。再抽查行程开头、中途和结尾，只保存位置对得上的副本。'),
         'none': ('两者都没有', '先看看原片里有没有地点',
             '有些分享方式会去掉位置。找出存储卡上的原片或聊天前的原视频，查看文件信息。也可以问同行的人，有没有在同一地点、相近时间拍的定位照片。',
-            '没有可用的记录，PinShot 就无法自动推算地点。如果你记得确切位置，可以在 iPhone「照片」里打开项目，向上滑，轻点「添加位置」。'),
+            '如果还记得拍摄地点，从 1.6.0 起可以用“地图选点”，只勾选在这里拍的照片和视频，先预览再保存。还在用旧版？也可以在 iPhone 的“照片”中向上滑，轻点“添加位置”。'),
         'sample': '用样片跟做', 'more': '查看操作步骤', 'free': '先预览，满意再存。原片保留，每月可免费为 20 项添加位置。',
         'video': '看视频怎么补定位', 'note': '16 秒 · iOS 模拟器演示 · AI 生成风景，时间和地点为示例。',
         'tip': '视频只会添加一个地点。中途换过地方，就跳过这条建议。'
@@ -37,7 +37,7 @@ COPY = {
             '先選一張地標照核對。如果位置偏了，檢查相機的時間和時區。再抽查行程開頭、途中和結尾，只儲存地點正確的副本。'),
         'none': ('兩者都沒有', '先看看原始檔有沒有地點',
             '分享時可能會移除位置資訊。查看記憶卡上的原始檔或傳送前的影片，也可以問同行的人是否在同一地點、相近時間拍過有定位的照片。',
-            '沒有可用的紀錄，PinShot 就無法自動推算地點。若記得確切位置，可在 iPhone「照片」打開項目，向上滑，點「加入位置」。'),
+            '如果還記得拍攝地點，從 1.6.0 起可用「地圖選點」，只勾選在該處拍攝的照片和影片，先預覽再儲存。若使用舊版，也能在 iPhone 的「照片」中向上滑，點「加入位置」。'),
         'sample': '用範例跟著做', 'more': '查看操作步驟', 'free': '先預覽，確認後再儲存副本。保留原檔，每月可免費為 20 個項目加入位置。',
         'video': '看看如何為影片補上地點', 'note': '16 秒 · iOS 模擬器示範 · AI 生成風景，時間和地點為範例。',
         'tip': '每段影片只會加入一個地點。如果已經移動，就略過這個建議。'
@@ -55,7 +55,7 @@ COPY = {
             'Check a landmark first. If the pin is off, check the camera clock and time zone. Review the start, middle and end of your trip before saving the matches you trust.'),
         'none': ('Neither', 'Check the original file first',
             'Sharing can strip location data. Check the original on the card or the clip before it was sent. A travel companion may have a geotagged shot from the same place and time.',
-            'Without a reference, PinShot can’t suggest a place automatically. If you know the spot, open the item in Photos on iPhone, swipe up and tap Add a Location.'),
+            'If you know the spot, use Pick on map in PinShot 1.6.0 or later. Preview only photos and videos taken there. On an older version, you can also add a location in Photos on iPhone.'),
         'sample': 'Try the sample files', 'more': 'See the steps', 'free': 'Preview first. Save a copy and keep the original. Tag 20 items free each month.',
         'video': 'Watch a clip get its location', 'note': '16 seconds · iOS Simulator · AI scenery with sample times and locations.',
         'tip': 'A video gets one location. If you moved between shots, skip the suggestion.'
@@ -73,7 +73,7 @@ COPY = {
             'まず目印のある1枚で確認します。場所がずれていたらカメラの時刻とタイムゾーンを見直します。出発時、途中、到着時の写真を確認し、場所が合うものをコピーとして保存します。'),
         'none': ('どちらもない', '元のファイルを確認する',
             '共有時に位置情報が消えることがあります。カードの原本や送信前の動画を確認しましょう。同行者が同じ場所で同じ頃に撮った位置情報付きの写真も使えます。',
-            '手がかりがない場合は自動で照合できません。場所がわかる場合は、iPhone の「写真」で項目を開き、上にスワイプして場所を追加できます。'),
+            '撮影場所がわかれば、1.6.0 以降では「地図で指定」を使えます。そこで撮った写真と動画だけを選び、保存前に確認します。以前のバージョンをお使いの場合は、iPhone の「写真」でも場所を追加できます。'),
         'sample': 'サンプルで試す', 'more': '手順を見る', 'free': '確認後にコピーを保存。原本は残ります。月20件まで無料です。',
         'video': '同じ湖で4分差で撮った写真と動画', 'note': '16秒 · iOS シミュレータ · AI 生成の風景と架空の日時・位置情報を使用。',
         'tip': '動画に付く場所は1か所です。撮影の間に移動した場合は、その候補を外します。'
@@ -91,7 +91,7 @@ COPY = {
             'Prueba con un lugar reconocible. Si el punto queda lejos, revisa el reloj y la zona horaria de la cámara. Comprueba el inicio, la mitad y el final del recorrido antes de guardar las copias que coincidan.'),
         'none': ('Ninguno', 'Comprueba el archivo original',
             'Al compartir archivos se puede perder la ubicación. Revisa el original de la tarjeta o el vídeo antes de enviarlo. Quizá alguien que iba contigo tenga una foto con ubicación de ese lugar y momento.',
-            'Sin una referencia, PinShot no puede sugerir un lugar automáticamente. Si recuerdas dónde fue, abre el archivo en Fotos en el iPhone, desliza hacia arriba y añade la ubicación.'),
+            'Si recuerdas el lugar, usa «Elegir en el mapa» en PinShot 1.6.0 o posterior. Revisa solo las fotos y vídeos de ese lugar antes de guardar. Si usas una versión anterior, puedes añadir el lugar en Fotos en el iPhone.'),
         'sample': 'Probar con ejemplos', 'more': 'Ver los pasos', 'free': 'Revisa el resultado y guarda una copia. Conservas el original. Hasta 20 archivos gratis al mes.',
         'video': 'Un lago y dos tomas con cuatro minutos de diferencia', 'note': '16 s · Simulador de iOS · Paisajes generados por IA con horas y ubicaciones de ejemplo.',
         'tip': 'Cada vídeo recibe una ubicación. Si cambiaste de sitio, descarta la sugerencia.'
@@ -109,7 +109,7 @@ COPY = {
             'Vérifiez un repère connu. En cas de décalage, contrôlez l’heure et le fuseau horaire de l’appareil. Vérifiez le début, le milieu et la fin du trajet et ne gardez que les correspondances fiables.'),
         'none': ('Aucun des deux', 'Vérifiez d’abord le fichier d’origine',
             'Le lieu peut disparaître lors du partage. Consultez l’original sur la carte ou la vidéo avant son envoi. Un compagnon de voyage a peut-être une photo géolocalisée prise au même moment et au même endroit.',
-            'Sans point de repère, PinShot ne peut pas proposer de lieu automatiquement. Si vous connaissez le lieu, ouvrez le fichier dans Photos sur iPhone, balayez vers le haut et ajoutez le lieu.'),
+            'Si vous connaissez le lieu, utilisez « Choisir sur la carte » dans PinShot 1.6.0 ou une version ultérieure. Vérifiez uniquement les photos et vidéos prises sur place avant d’enregistrer. Avec une version plus ancienne, vous pouvez ajouter le lieu dans Photos sur iPhone.'),
         'sample': 'Essayer les exemples', 'more': 'Voir les étapes', 'free': 'Vérifiez le lieu puis enregistrez une copie. L’original est conservé. 20 fichiers gratuits par mois.',
         'video': 'Un lac et deux prises de vue à quatre minutes d’écart', 'note': '16 s · Simulateur iOS · Paysages générés par IA, heures et lieux fictifs.',
         'tip': 'Chaque vidéo reçoit un seul lieu. Si vous avez changé d’endroit, ignorez la suggestion.'
@@ -126,7 +126,7 @@ def destination(store, source):
     return campaign_page(link, 'travel' if source == 'photo' else 'camera')
 
 
-def content(locale, root, store, labels):
+def content(locale, root, store, labels, app):
     c = COPY[locale]
     tabs = []
     blocks = []
@@ -145,6 +145,8 @@ def content(locale, root, store, labels):
               <a class="button dark" href="{href}">{escape(labels['download'])}</a>
               <a class="text-link" href="{path}">{escape(action)} →</a>
             </div><p class="allowance">{escape(c['free'])}</p>'''
+        else:
+            actions = f'<a class="text-link" href="../guide/#place">{escape(app["help_place_title"])} · 1.6.0+ →</a>'
         active = key == 'photo'
         tabs.append(f'''<button type="button" id="tab-{key}" role="tab" aria-controls="option-{key}"
             aria-selected="{str(active).lower()}" tabindex="{0 if active else -1}">{escape(name)}</button>''')
