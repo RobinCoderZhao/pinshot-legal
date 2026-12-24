@@ -4,7 +4,6 @@ import argparse
 from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime
 import json
-from pathlib import Path
 import re
 import subprocess
 from urllib.parse import urlsplit
@@ -12,7 +11,7 @@ import xml.etree.ElementTree as ET
 
 from search_assets import PUBLIC, ROOT
 
-ENDPOINT = 'https://www.bing.com/indexnow'
+ENDPOINT = 'https://api.indexnow.org/indexnow'
 
 
 def urls_from(data):
@@ -20,7 +19,7 @@ def urls_from(data):
     if not urls or len(set(urls)) != len(urls):
         raise ValueError('Missing or duplicate sitemap URLs')
     for url in urls:
-        if not url.startswith(PUBLIC) or not re.fullmatch(r'(?:[a-z0-9-]+/)*(?:terms\.html)?', url[len(PUBLIC):]):
+        if not url or not url.startswith(PUBLIC) or not re.fullmatch(r'(?:[a-z0-9-]+/)*(?:terms\.html)?', url[len(PUBLIC):]):
             raise ValueError(f'Unexpected public path {url}')
     return urls
 
@@ -31,11 +30,15 @@ def page_path(url):
 
 def check_live(path):
     # Check ordinary canonical URLs, including the base path, without redirects or cache busters.
-    public = (path.removesuffix('index.html') if path.endswith('/index.html') or path == 'index.html' else path)
-    result = subprocess.run(['curl', '-fsS', '--compressed', '--max-time', '35', '-w', '%{http_code}',
-                             PUBLIC + public], stdout=subprocess.PIPE, check=True)
-    if result.stdout[-3:] != b'200' or result.stdout[:-3] != (ROOT / path).read_bytes():
-        raise SystemExit('Not live or stale, nothing submitted: ' + PUBLIC + public)
+    public = PUBLIC + path.removesuffix('index.html')
+    expected = (ROOT / path).read_bytes()
+    # Retry a slow public GET once, never resend a notification automatically.
+    for _ in range(2):
+        result = subprocess.run(['curl', '-sS', '--compressed', '--max-time', '45', '-w',
+                                 '%{http_code}', public], stdout=subprocess.PIPE)
+        if result.returncode == 0 and result.stdout[-3:] == b'200' and result.stdout[:-3] == expected:
+            return
+    raise SystemExit('Could not confirm the deployed content, nothing submitted: ' + public)
 
 
 def main():

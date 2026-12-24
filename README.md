@@ -81,7 +81,7 @@ After a deployment, use the last published revision to preview changed public UR
     python3 scripts/submit_indexnow.py --since PREVIOUS_COMMIT
     python3 scripts/submit_indexnow.py --since PREVIOUS_COMMIT --send
 
-The command checks the live ownership marker, sitemap and every selected HTML file against this checkout before contacting Bing. It accepts only URLs from this project's sitemap. Use --all only for first registration. A 202 response means key verification is pending. Confirm actual indexing and search traffic separately in the provider dashboards.
+The command checks the live ownership marker, sitemap and every selected HTML file against this checkout before contacting the shared IndexNow endpoint used by Bing and other participants. It accepts only URLs from this project's sitemap. Use --all only for first registration. A 202 response means key verification is pending. Confirm actual indexing and search traffic separately in the provider dashboards.
 
 ## Assets and provenance
 
