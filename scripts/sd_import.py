@@ -1,5 +1,6 @@
 """A localized workflow for repeat imports. Video is served by our Pages site."""
 from html import escape
+from search_assets import transcript, video_path
 from urllib.parse import parse_qsl, urlencode, urlsplit, urlunsplit
 
 ROUTE = "sd-card-import/"
@@ -63,7 +64,7 @@ def destination(store_url, locale):
 def render(locale, root, url):
     c = COPY[locale]
     zh = locale == 'zh-Hans'
-    prefix = root + 'assets/videos/sd-import-' + ('zh' if zh else 'en')
+    prefix = root + video_path(ROUTE, locale)
     steps = ''.join(f'<li><h3>{escape(k)}</h3><p>{escape(v)}</p></li>' for k,v in c['steps'])
     questions = ''.join(f'<details><summary>{escape(k)}</summary><p>{escape(v)}</p></details>' for k,v in c['faq'])
     target = escape(url, quote=True)
@@ -76,7 +77,7 @@ def render(locale, root, url):
         style="display:block;width:100%;height:auto;max-height:560px;border-radius:18px;background:#0b1724" poster="{prefix}.jpg" aria-label="{escape(c["label"])}">
         <source type="video/mp4" src="{prefix}.mp4">
         <track kind="captions" label="{'简体中文' if zh else 'English'}" srclang="{locale}" src="{prefix}.vtt">
-      </video><figcaption>{escape(c["caption"])}</figcaption></figure>
+      </video><figcaption>{escape(c["caption"])}</figcaption>{transcript(ROUTE, locale)}</figure>
     </section>
     <article><h2>{escape(c["start"])}</h2><ol>{steps}</ol>{questions}
     <p>{escape(c["plan"])}</p>{store}

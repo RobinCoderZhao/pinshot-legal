@@ -70,6 +70,19 @@ Run the reader tests with recent Node.js (22.7+). The site generator uses the Py
 - The camera-video guides reuse the two localized PinShot 1.6.0 simulator films with nine captions each, reduced to 720p for the web. They use artificial capture data and unoccupied scenery including the previously disclosed AI lake. No third-party players or autoplay.
 - The sitemap is generated under the existing site prefix. Each article links to the two real language versions in its alternate tags.
 
+## Search visibility
+
+Keep the Google site verification HTML file and the public IndexNow text file at the project root. Both are public proof of control for the PinShot directory. Neither belongs in the sitemap. Do not put private provider credentials here.
+
+The stable [sitemap](https://robincoderzhao.github.io/pinshot-legal/sitemap.xml) contains canonical page URLs and local videos. Update the relevant content dates in scripts/build_site.py only after substantive edits. Video paths, original release dates, lengths and captions are maintained in scripts/search_assets.py and the local WebVTT files. The validator checks the sitemap against the rendered pages.
+
+After a deployment, use the last published revision to preview changed public URLs. Send the batch once when ready.
+
+    python3 scripts/submit_indexnow.py --since PREVIOUS_COMMIT
+    python3 scripts/submit_indexnow.py --since PREVIOUS_COMMIT --send
+
+The command checks the live ownership marker, sitemap and every selected HTML file against this checkout before contacting Bing. It accepts only URLs from this project's sitemap. Use --all only for first registration. A 202 response means key verification is pending. Confirm actual indexing and search traffic separately in the provider dashboards.
+
 ## Assets and provenance
 
 - The app icon and existing localized recording/map screenshots come from the GPSImage project. The old route-only tagging screenshots remain as historical assets but are no longer used. The location panel now uses a six-language HTML flow illustration explicitly labelled as an illustration, not a screenshot. Other locales identify the English or Simplified Chinese screenshot edition.

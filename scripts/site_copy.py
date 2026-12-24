@@ -12,7 +12,20 @@ def add(key,*values):
  assert len(values)==6,key
  for language,value in zip(LOCALES,values): COPY[language][key]=value
 
-add('title','PinShot — Add places to your photos','PinShot 影像轨迹 — 给照片补上拍摄地点','PinShot 影像軌跡 — 為照片加入拍攝地點','PinShot — 写真に撮影場所を','PinShot — Añade lugares a tus fotos','PinShot — Ajoutez des lieux à vos photos')
+add('title',
+ 'PinShot — Geotag photos and videos on iPhone, iPad and Mac',
+ '影像轨迹 PinShot — 在 iPhone 和 Mac 上给照片和视频批量补 GPS 定位',
+ '影像軌跡 PinShot — 在 iPhone 和 Mac 為照片與影片批次加入 GPS 位置',
+ 'PinShot — iPhone・Mac で写真や動画に GPS 位置情報を追加',
+ 'PinShot — Geoetiqueta fotos y vídeos en iPhone y Mac',
+ 'PinShot — Géolocalisez vos photos et vidéos sur iPhone et Mac')
+add('guide_title',
+ 'How to geotag photos and videos with PinShot',
+ '照片和视频补定位教程 · GPX、双图校时与地图选点 — PinShot',
+ '照片與影片定位教學 · GPX、雙圖校時與地圖選點 — PinShot',
+ 'PinShot の使い方 · 写真や動画に位置情報を追加する',
+ 'Cómo añadir ubicaciones a fotos y vídeos con PinShot',
+ 'Comment géolocaliser des photos et vidéos avec PinShot')
 add('description',
  'No GPS track? Use a geotagged phone photo taken around the same time to locate camera photos and videos. If you remember the spot, pick it on the map in PinShot 1.6.0 or later.',
  '旅行时没录轨迹？用拍摄时间相近的手机定位照片，给相机照片和视频补上地点。还记得拍摄地的话，从 1.6.0 起也可以直接在地图上选点。',

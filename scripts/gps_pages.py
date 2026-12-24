@@ -4,7 +4,7 @@ import json
 from urllib.parse import parse_qsl, urlencode, urlsplit, urlunsplit
 
 from gps_copy import CHECK, COPY
-from gps_guides import ARTICLES, CLOCK, LANGUAGES, ROUTES, VIDEO, visual
+from gps_guides import ARTICLES, CLOCK, EXPORT, LANGUAGES, ROUTES, VIDEO, visual
 from site_copy import COPY as SITE
 
 TEXT_KEYS = ('sample', 'checking', 'summary', 'limit', 'video', 'other',

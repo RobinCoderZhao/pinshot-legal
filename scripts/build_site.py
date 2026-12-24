@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Build static six-language product/guide pages while retaining the bilingual GPX demos."""
 from pathlib import Path
+from functools import lru_cache
 from html import escape
 import json
 import hashlib
@@ -11,9 +12,9 @@ import rescue
 import gps_pages as gps
 from first_location import tutorial_sections
 from site_copy import COPY, LOCALES
+from search_assets import PUBLIC, video_data, write_sitemap
 
 ROOT = Path(__file__).resolve().parents[1]
-PUBLIC = 'https://robincoderzhao.github.io/pinshot-legal/'
 STORE = 'https://apps.apple.com/app/id6784540498'
 WEBSITE_STORE = json.loads((ROOT/'scripts/campaign_links.json').read_text())['website']
 APP = json.loads((ROOT/'scripts/app_guide_copy.json').read_text())['languages']
@@ -52,21 +53,54 @@ def relative(locale,section='',root='./'):
   return root+LOCALES[locale]['path']+'guide/#gpx'
  return root+LOCALES[locale]['path']+section
 
+# Last substantive content edits. Rebuilds, shared CSS and the current date do not advance these.
+CONTENT_DATES = {
+ '': '2026-12-24', 'guide/': '2026-12-23',
+ 'missing-location/': '2026-12-24', 'sd-card-import/': '2026-12-24',
+ 'gpx-migration/': '2026-12-24', 'photo-to-video/': '2026-12-24', 'camera-gpx/': '2026-12-24',
+ 'gps-check/': '2026-12-24', 'video-gps-iphone/': '2026-12-24',
+ 'gpx-time-offset/': '2026-12-24', 'apple-photos-export-gps/': '2026-12-24',
+ 'privacy/': '2026-12-23', 'privacy/terms.html': '2026-12-23',
+}
+
+def modified(locale, section):
+ if section == 'guide/' and locale in gps.LANGUAGES:
+  return '2026-12-24'
+ return CONTENT_DATES[section]
+
+@lru_cache(maxsize=None)
+def film(locale, section):
+ if section == rescue.ROUTE:
+  label = rescue.COPY[locale]['video']
+ elif section == gps.VIDEO:
+  label = gps.ARTICLES[section][locale]['videoTitle']
+ elif section == sd_import.ROUTE:
+  label = sd_import.COPY[locale]['label']
+ elif section == 'gpx-migration/':
+  label = migration_content.COPY['zh' if locale == 'zh-Hans' else 'en']['video_label']
+ else:
+  return None
+ return video_data(section, locale, label)
+
 def document_head(locale,section='',title=None,description=None,share_image='images/travel-lake.jpg'):
  c=COPY[locale];root=root_for(locale,section);path=LOCALES[locale]['path']+section
- title=title or (c['guide']+' — PinShot' if section else c['title'])
+ title=title or (c['guide_title'] if section else c['title'])
  description=description or (c['guide_intro'] if section else c['description'])
  bilingual = section in ('gpx-migration/', sd_import.ROUTE) or section in field_guides.ROUTES or section in gps.ROUTES
  alternates = field_guides.LANGUAGES if bilingual else LOCALES
  links=''.join(f'<link rel="alternate" hreflang="{lang}" href="{PUBLIC+LOCALES[lang]["path"]+section}">' for lang in alternates)
- schema={'@context':'https://schema.org','@type':'SoftwareApplication','name':'PinShot','applicationCategory':'PhotographyApplication','operatingSystem':'iOS 17.0 or later; iPadOS 17.0 or later; macOS 14.0 or later','url':PUBLIC+path,'downloadUrl':STORE,'description':description}
+ schema={'@context':'https://schema.org','@type':'SoftwareApplication','name':'PinShot','inLanguage':locale,'applicationCategory':'PhotographyApplication','operatingSystem':'iOS 17.0 or later; iPadOS 17.0 or later; macOS 14.0 or later','url':PUBLIC+path,'downloadUrl':STORE,'description':description}
  extra = ''
  policy = ''
  if section in gps.ROUTES or section == gps.CHECK:
   extra = f'<link rel="stylesheet" href="{root}assets/gps.css?v={ASSET_VERSIONS["gps.css"]}">'
+ if section and section != gps.CHECK:
   schema = {'@context':'https://schema.org','@type':'TechArticle','headline':title,'url':PUBLIC+path,
             'inLanguage':locale,'description':description,'image':PUBLIC+'assets/'+share_image,
-            'author':{'@type':'Organization','name':'PinShot','url':PUBLIC}}
+            'author':{'@type':'Organization','name':'PinShot','url':PUBLIC},
+            'dateModified':modified(locale, section)}
+  if video := film(locale, section):
+   schema['video'] = video
  if section == gps.CHECK:
   policy = """<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; connect-src 'none'; form-action 'none'; base-uri 'none'; object-src 'none'"><meta name="referrer" content="no-referrer">"""
   extra += f'<script type="module" src="{root}assets/gps-check.js?v={ASSET_VERSIONS["gps-check.js"]}"></script>'
@@ -77,9 +111,10 @@ def document_head(locale,section='',title=None,description=None,share_image='ima
 <html lang="{locale}"><head>
 <meta charset="utf-8">{policy}<meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{escape(title)}</title><meta name="description" content="{escape(description,quote=True)}">
+<meta name="robots" content="max-image-preview:large, max-video-preview:-1">
 <meta name="theme-color" content="#f8f7f3"><meta name="color-scheme" content="light">
 <link rel="canonical" href="{PUBLIC+path}">{links}<link rel="alternate" hreflang="x-default" href="{PUBLIC+section}">
-<meta property="og:type" content="website"><meta property="og:site_name" content="PinShot"><meta property="og:title" content="{escape(title,quote=True)}"><meta property="og:description" content="{escape(description,quote=True)}"><meta property="og:url" content="{PUBLIC+path}"><meta property="og:image" content="{PUBLIC}assets/{share_image}">
+<meta property="og:type" content="{'article' if schema['@type']=='TechArticle' else 'website'}"><meta property="og:site_name" content="PinShot"><meta property="og:title" content="{escape(title,quote=True)}"><meta property="og:description" content="{escape(description,quote=True)}"><meta property="og:url" content="{PUBLIC+path}"><meta property="og:image" content="{PUBLIC}assets/{share_image}">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" type="image/png" href="{root}assets/images/app-icon.png"><link rel="apple-touch-icon" href="{root}assets/images/app-icon.png">
 <link rel="stylesheet" href="{root}assets/site.css?v={ASSET_VERSIONS["site.css"]}"><script src="{root}assets/site.js?v={ASSET_VERSIONS["site.js"]}" defer></script>{extra}
@@ -165,20 +200,25 @@ def guide_page(locale):
    label = '下载样片跟做' if locale == 'zh-Hans' else 'Practice with sample files'
    sections[index] = (anchor, title, body + f'<p><a class="text-link" href="../{route}">{label} →</a></p>')
  sections.append(('choose',c['workflow_title'],flow_illustration(locale)+paragraphs(c['choose_detail'])+paragraphs(a['workspace_start_review_detail'])+paragraphs(c['prerequisite'])))
+ def more_help(route):
+  if locale not in gps.LANGUAGES:
+   return ''
+  label = escape(gps.ARTICLES[route][locale]['title'])
+  return f'<p><a class="text-link" href="../{route}">{label} →</a></p>'
  def versioned(key,title,content):
   sections.append((key,title+' · 1.6.0+',content))
  versioned('place',a['help_place_title'],paragraphs(a['help_place_info']))
- versioned('pair',a['help_pair_title'],paragraphs(a['help_pair_info']))
+ versioned('pair',a['help_pair_title'],paragraphs(a['help_pair_info'])+more_help(gps.CLOCK))
  issues=''.join(f'<li>{escape(a[key])}</li>' for key in ('gps_time_help','gps_track_range','gps_track_gap'))
  versioned('diagnose',c['diagnose'],f'<ul>{issues}</ul>'+paragraphs(c['old_photos']))
  save='<h3>'+escape(a['gps_keep_copy'])+'</h3>'+paragraphs(c['copy_detail'])
  save+='<h3>'+escape(a['gps_library_only'])+'</h3>'+paragraphs(a['gps_no_embed'])+paragraphs(a['gps_library_note'])
  save+=f'<a class="text-link" href="#verify">{escape(a["gps_verify"])} →</a>'
- versioned('save',a['workspace_start_save_title'],save)
+ versioned('save',a['workspace_start_save_title'],save+more_help(gps.VIDEO))
  verify=paragraphs(c['check_detail'])+paragraphs(a['gps_verify_note'])+paragraphs(a['gps_verify_help'])
  verify+=f'<a class="text-link" href="#undo">{escape(a["gps_undo_history"])} →</a>'
  verify+=f'<p><a class="text-link" href="../{gps.CHECK}">{escape(gps.COPY[locale]["shortcut"])} →</a></p>'
- versioned('verify',a['gps_verify'],verify)
+ versioned('verify',a['gps_verify'],verify+more_help(gps.EXPORT))
  undo='<h3>'+escape(a['gps_undo_batch'])+'</h3>'+paragraphs(c['undo_access'])
  undo+=f'<p><strong>{escape(a["workspace_more"])} → {escape(a["gps_undo_history"])}</strong></p>'
  versioned('undo',a['gps_undo_history'],undo+paragraphs(a['gps_undo_note']))
@@ -255,26 +295,27 @@ def rescue_page(locale):
 def main():
  assert set(COPY)==set(LOCALES)==set(APP)
  assert all(set(value)==set(COPY['en']) for value in COPY.values())
- urls=[]
+ pages=[]
  for locale,config in LOCALES.items():
-  for section,renderer in [('',home_page),('guide/',guide_page),(rescue.ROUTE,rescue_page)]:
-   path=config['path']+section;dest=ROOT/path
-   dest.mkdir(parents=True,exist_ok=True);(dest/'index.html').write_text(renderer(locale),encoding='utf-8');urls.append(path)
-  for route in ([gps.CHECK, *gps.ROUTES] if locale in gps.LANGUAGES else [gps.CHECK]):
-   path=config['path']+route
-   (ROOT/path).mkdir(parents=True,exist_ok=True)
-   (ROOT/path/'index.html').write_text(discovery_page(locale,route),encoding='utf-8')
-   urls.append(path)
-  if locale in ('en','zh-Hans'):
-   for route in (*field_guides.ROUTES, sd_import.ROUTE):
-    page = config['path'] + route
-    (ROOT/page).mkdir(parents=True, exist_ok=True)
-    (ROOT/page/'index.html').write_text(practice_page(locale, route), encoding='utf-8')
-    urls.append(page)
-   path=config['path']+'gpx-migration/';dest=ROOT/path
-   dest.mkdir(parents=True,exist_ok=True);(dest/'index.html').write_text(migration_page(locale),encoding='utf-8');urls.append(path)
- urls+=['privacy/','privacy/terms.html']
- (ROOT/'sitemap.xml').write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'+''.join(f'  <url><loc>{PUBLIC}{path}</loc></url>\n' for path in urls)+'</urlset>\n')
- print(f'Rendered {len(urls)-2} pages including GPS checks, guides and demos. Preserved 2 legal pages.')
+  sections = ['', 'guide/', rescue.ROUTE, gps.CHECK]
+  if locale in gps.LANGUAGES:
+   sections.extend([*gps.ROUTES, *field_guides.ROUTES, sd_import.ROUTE, 'gpx-migration/'])
+  for section in sections:
+   path = config['path'] + section
+   if section in (gps.CHECK, *gps.ROUTES):
+    source = discovery_page(locale, section)
+   elif section in field_guides.ROUTES or section == sd_import.ROUTE:
+    source = practice_page(locale, section)
+   else:
+    source = {'':home_page, 'guide/':guide_page, rescue.ROUTE:rescue_page,
+              'gpx-migration/':migration_page}[section](locale)
+   dest = ROOT/path
+   dest.mkdir(parents=True,exist_ok=True)
+   (dest/'index.html').write_text(source,encoding='utf-8')
+   pages.append((path, modified(locale, section), film(locale, section)))
+ for path in ['privacy/','privacy/terms.html']:
+  pages.append((path, CONTENT_DATES[path], None))
+ write_sitemap(pages)
+ print(f'Rendered {len(pages)-2} pages including GPS checks, guides and demos. Preserved 2 legal pages.')
 
 if __name__=='__main__':main()

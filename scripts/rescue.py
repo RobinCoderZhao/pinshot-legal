@@ -1,5 +1,6 @@
 """A short recovery guide for people who lost the camera's GPS connection."""
 from html import escape
+from search_assets import transcript, video_path
 from urllib.parse import parse_qsl, urlencode, urlsplit, urlunsplit
 from first_location import campaign_page
 from site_copy import LOCALES
@@ -155,7 +156,7 @@ def content(locale, root, store, labels, app):
           <h3>{escape(title)}</h3>
           <p>{escape(first)}</p><p>{escape(second)}</p>{actions}
         </div>''')
-    media = root + 'assets/rescue/' + locale
+    media = root + video_path(ROUTE, locale)
     return f'''<main class="wrap rescue" id="main">
       <div class="rescue-intro">
         <h1>{escape(c['title'])}</h1>
@@ -173,5 +174,6 @@ def content(locale, root, store, labels, app):
           <track kind="captions" label="{escape(LOCALES[locale]['label'])}" srclang="{locale}" src="{media}.vtt">
         </video>
         <figcaption><strong>{escape(c['tip'])}</strong>{escape(c['note'])}</figcaption>
+        {transcript(ROUTE, locale)}
       </figure>
     </main>'''

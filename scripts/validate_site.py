@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 """Check generated pages, language routes, anchors, assets and preserved demo media."""
+from datetime import date
 from html.parser import HTMLParser
 from html import unescape
 import json
@@ -109,6 +110,46 @@ def validate_discovery(pages):
                     assert 'preload="none"' in source and 'autoplay' not in source
 
 
+def validate_search(pages, sitemap):
+    entries = {}
+    titles = set()
+    videos = set()
+    for row in sitemap.getroot():
+        url = row.findtext('{*}loc')
+        assert url.startswith(PUBLIC) and url not in entries, url
+        entries[url] = row
+        date.fromisoformat(row.findtext('{*}lastmod'))
+    for path, page in pages.items():
+        if path.startswith('privacy/'):
+            continue
+        row = entries[page.canonical]
+        source = (ROOT / path).read_text()
+        assert page.title and page.title not in titles and page.description, path
+        titles.add(page.title)
+        schema = json.loads(source.split('<script type="application/ld+json">')[1].split('</script>')[0])
+        assert schema['url'] == page.canonical and schema['inLanguage'] == page.language, path
+        if schema['@type'] == 'TechArticle':
+            assert schema['dateModified'] == row.findtext('{*}lastmod'), path
+        if path in ('guide/index.html', 'zh/guide/index.html'):
+            assert all('../' + route in page.links for route in gps.ROUTES), path
+        entry = row.find('{*}video')
+        assert (entry is not None) == ('video' in schema) == ('<video ' in source), path
+        if entry is None:
+            continue
+        video = schema['video']
+        assert video['@type'] == 'VideoObject' and video['inLanguage'] == page.language
+        assert video['transcript'] and 'class="film-steps"' in source, path
+        links = {urljoin(page.canonical, link) for link in page.links}
+        for tag, field in [('content_loc','contentUrl'), ('thumbnail_loc','thumbnailUrl'), ('title','name'),
+                           ('publication_date','uploadDate'), ('description','description')]:
+            assert entry.findtext('{*}' + tag) == video[field], path
+        assert video['contentUrl'] in links and video['thumbnailUrl'] in links, path
+        assert video['contentUrl'].removesuffix('.mp4') + '.vtt' in links, path
+        assert video['contentUrl'] not in videos, path
+        videos.add(video['contentUrl'])
+    print(f'Checked {len(titles)} localized titles and {len(videos)} video entries against their pages.')
+
+
 def main():
     expected = set()
     for language, config in LOCALES.items():
@@ -199,6 +240,7 @@ def main():
     sitemap_urls = {node.text for node in sitemap.findall(".//{http://www.sitemaps.org/schemas/sitemap/0.9}loc")}
     expected_urls = {PUBLIC + path.removesuffix("index.html") for path in expected}
     assert sitemap_urls == expected_urls
+    validate_search(pages, sitemap)
     for path in expected:
         if path.startswith("privacy/"):
             continue

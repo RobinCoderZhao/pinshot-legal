@@ -1,5 +1,6 @@
 """Bilingual, factual GPX migration landing-page content."""
 from html import escape
+from search_assets import transcript, video_path
 from pathlib import Path
 
 COPY = {
@@ -27,7 +28,6 @@ COPY = {
         "demo_body": "An edited step-by-step demonstration using real PinShot screens. The track and sample photo are fictional test data, not a customer trip.",
         "video_label": "PinShot GPX import and photo matching demonstration",
         "video_download": "Download the video", "captions_download": "Download captions",
-        "transcript": "Read the video steps",
         "sample_title": "Try the same small example",
         "sample_body": "The ZIP includes a labeled sample JPEG, a three-point GPX and bilingual instructions. GPX import and time-match preview are free. The free plan includes 20 media geotags per month.",
         "sample_button": "Download GPX + sample photo",
@@ -75,7 +75,6 @@ COPY = {
         "demo_body": "使用 PinShot 真实界面剪辑的分步演示。轨迹与图片是人工构造的测试数据，不代表用户的真实照片或行程。",
         "video_label": "PinShot GPX 导入与照片时间匹配演示",
         "video_download": "下载演示视频", "captions_download": "下载字幕",
-        "transcript": "查看视频文字步骤",
         "sample_title": "跟着同一个小示例试一遍",
         "sample_body": "示例包里有带标记的 JPEG、含三个记录点的 GPX，以及中英文说明。GPX 导入和时间匹配预览免费；免费版每月可标记 20 个影像项目。",
         "sample_button": "下载 GPX 与示例图片",
@@ -103,10 +102,10 @@ COPY = {
 
 def content(locale, root, store):
     c = dict(COPY[locale])
-    language = "zh" if locale == "zh" else "en"
-    video = f"{root}assets/videos/pinshot-gpx-demo-{language}"
-    asset_root = Path(__file__).resolve().parents[1] / 'assets' / 'videos'
-    has_video = all((asset_root / f'pinshot-gpx-demo-{language}{suffix}').is_file()
+    lang = 'zh-Hans' if locale == 'zh' else 'en'
+    stem = video_path('gpx-migration/', lang)
+    video = root + stem
+    has_video = all((Path(__file__).resolve().parents[1] / (stem + suffix)).is_file()
                     for suffix in ('.mp4', '.poster.jpg', '.vtt'))
     watch_target = "demo-video" if has_video else "demo"
     if not has_video:
@@ -120,18 +119,8 @@ def content(locale, root, store):
     steps = ''.join(f'<li><span class="migration-number">0{i+1}</span><h3>{title}</h3><p>{body}</p></li>' for i, (title, body) in enumerate(c['steps']))
     rows = ''.join(f'<tr><th scope="row">{a}</th><td>{b}</td></tr>' for a,b in c['scope'])
     faqs = ''.join(f'<details><summary>{q}</summary><p>{a}</p></details>' for q,a in c['faqs'])
-    transcript = ""
-    captions = Path(__file__).resolve().parents[1] / 'assets' / 'videos' / f'pinshot-gpx-demo-{language}.vtt'
-    if captions.exists():
-        cues = []
-        for block in captions.read_text(encoding='utf-8').strip().split('\n\n'):
-            lines = block.splitlines()
-            timing = next((i for i, line in enumerate(lines) if '-->' in line), None)
-            if timing is not None:
-                cues.append('<li>' + '<br>'.join(escape(line) for line in lines[timing + 1:]) + '</li>')
-        transcript = f'<details class="migration-transcript"><summary>{c["transcript"]}</summary><ol>{"".join(cues)}</ol></details>'
     if has_video:
-        media = f'''<div class="migration-video" id="demo-video"><video controls playsinline preload="metadata" poster="{video}.poster.jpg" aria-label="{c['video_label']}"><source src="{video}.mp4" type="video/mp4"><track kind="captions" src="{video}.vtt" srclang="{'zh-Hans' if locale=='zh' else 'en'}" label="{'简体中文' if locale=='zh' else 'English'}">{c['video_label']}</video><div class="migration-video-links"><a href="{video}.mp4" download>{c['video_download']} ↓</a><a href="{video}.vtt" download>{c['captions_download']} ↓</a></div>{transcript}</div>'''
+        media = f'''<div class="migration-video" id="demo-video"><video controls playsinline preload="metadata" poster="{video}.poster.jpg" aria-label="{c['video_label']}"><source src="{video}.mp4" type="video/mp4"><track kind="captions" src="{video}.vtt" srclang="{'zh-Hans' if locale=='zh' else 'en'}" label="{'简体中文' if locale=='zh' else 'English'}">{c['video_label']}</video><div class="migration-video-links"><a href="{video}.mp4" download>{c['video_download']} ↓</a><a href="{video}.vtt" download>{c['captions_download']} ↓</a></div>{transcript('gpx-migration/', lang)}</div>'''
     else:
         sample_label = '测试图片 · 原始拍摄时间 02:01 UTC · 初始无 GPS' if locale == 'zh' else 'Test image · Capture time 02:01 UTC · No GPS initially'
         media = f'''<figure class="migration-sample-figure"><img src="{root}assets/images/gpx-sample-photo.jpg" width="2400" height="1800" alt="{sample_label}"><figcaption>{sample_label}</figcaption><div class="migration-time-example"><span>GPX 02:00–02:04 UTC</span><strong>02:01 UTC</strong><span>{'拍摄时间在覆盖内' if locale=='zh' else 'Capture time inside coverage'}</span></div></figure>'''

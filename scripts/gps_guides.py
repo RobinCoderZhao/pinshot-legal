@@ -1,5 +1,6 @@
 """Independent search guides. Keep the first answer useful without the app."""
 from html import escape
+from search_assets import transcript, video_path
 
 EXPORT = 'apple-photos-export-gps/'
 VIDEO = 'video-gps-iphone/'
@@ -153,11 +154,11 @@ ARTICLES = {
 def visual(route, lang, root, icon):
     a = ARTICLES[route][lang]
     if route == VIDEO:
-        file = root + 'assets/videos/library-gps-' + ('zh' if lang=='zh-Hans' else 'en')
+        file = root + video_path(route, lang)
         return f'''<figure class="gps-film">
 <video controls playsinline preload="none" aria-label="{escape(a['videoTitle'])}" poster="{file}.jpg" src="{file}.mp4">
 <track default kind="captions" srclang="{lang}" label="{'简体中文' if lang=='zh-Hans' else 'English'}" src="{file}.vtt">
-</video><figcaption>{escape(a['caption'])} <a href="{file}.mp4">{'打开视频' if lang=='zh-Hans' else 'Open video'}</a></figcaption></figure>'''
+</video><figcaption>{escape(a['caption'])} <a href="{file}.mp4">{'打开视频' if lang=='zh-Hans' else 'Open video'}</a></figcaption>{transcript(route, lang)}</figure>'''
     title, left, one, right, two, note = map(escape, a['visual'])
     return f'''<figure class="gps-comparison">
 <figcaption>{title}</figcaption>
