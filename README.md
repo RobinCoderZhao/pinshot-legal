@@ -1,4 +1,20 @@
-# PinShot product website and legal pages
+# PinShot · Geotag photos and videos on iPhone, iPad and Mac
+
+**Does your exported file still have GPS?** [Check a photo or video for free](https://robincoderzhao.github.io/pinshot-legal/gps-check/). Inspect JPEG, HEIC, MOV, MP4 or M4V files locally in your browser. No upload or sign-in is needed.
+
+**从相册导出后，位置还在吗？** [免费检查照片或视频里的 GPS](https://robincoderzhao.github.io/pinshot-legal/zh/gps-check/)。文件留在浏览器中，无需上传或登录。
+
+| English | 简体中文 |
+| --- | --- |
+| [PinShot for iPhone, iPad and Mac](https://robincoderzhao.github.io/pinshot-legal/) | [影像轨迹官网](https://robincoderzhao.github.io/pinshot-legal/zh/) |
+| [Why GPS can disappear after export from Photos](https://robincoderzhao.github.io/pinshot-legal/apple-photos-export-gps/) | [相册有位置，导出后为什么没 GPS？](https://robincoderzhao.github.io/pinshot-legal/zh/apple-photos-export-gps/) |
+| [Add a place to a video without a duplicate](https://robincoderzhao.github.io/pinshot-legal/video-gps-iphone/) | [给相机视频补位置，怎么避免多存一份？](https://robincoderzhao.github.io/pinshot-legal/zh/video-gps-iphone/) |
+| [Fix a camera clock offset when matching a GPX track](https://robincoderzhao.github.io/pinshot-legal/gpx-time-offset/) | [GPX 轨迹对不上照片，怎么校准相机时间？](https://robincoderzhao.github.io/pinshot-legal/zh/gpx-time-offset/) |
+| [Geotag camera shots without a GPS log](https://robincoderzhao.github.io/pinshot-legal/photo-to-video/) | [没录轨迹，怎么用手机照片给相机素材定位？](https://robincoderzhao.github.io/pinshot-legal/zh/photo-to-video/) |
+
+[繁體中文](https://robincoderzhao.github.io/pinshot-legal/zh-hant/) · [日本語](https://robincoderzhao.github.io/pinshot-legal/ja/) · [Español](https://robincoderzhao.github.io/pinshot-legal/es/) · [Français](https://robincoderzhao.github.io/pinshot-legal/fr/)
+
+## Website and legal pages
 
 Static product pages and guides in English, Simplified Chinese, Traditional Chinese, Japanese, Spanish and French for GitHub Pages. No npm packages, database, external fonts, analytics SDK, or hosted backend are required.
 
