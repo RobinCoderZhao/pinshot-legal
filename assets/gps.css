@@ -1,0 +1,110 @@
+/* Scoped to the free checker and troubleshooting articles. */
+.gps-page{--dim:#526058;--accent:#a74a29;--green:#284f40;overflow-wrap:anywhere}
+.gps-page [hidden]{display:none!important}
+.gps-page .button{background:#b94020;border-color:#b94020;font-size:16px;min-height:50px;padding:13px 23px}
+.gps-page .button:hover,.gps-select:focus-within{background:#983719;border-color:#983719}
+.gps-page .button.dark{background:var(--forest);border-color:var(--forest)}
+.gps-page .button.dark:hover{background:#122a21}
+.gps-hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.06fr);gap:clamp(44px,6.5vw,104px);align-items:center;padding-block:clamp(52px,6vw,90px)}
+.gps-intro h1{font-size:clamp(42px,4.65vw,68px);font-weight:690;letter-spacing:-.05em;line-height:1.09;text-wrap:balance;color:var(--forest)}
+:lang(zh) .gps-intro h1,:lang(ja) .gps-intro h1{letter-spacing:-.035em;line-height:1.21}
+.gps-label{display:flex;align-items:center;gap:12px;color:var(--accent);margin-bottom:20px;font-size:14px;line-height:1.3;font-weight:680;letter-spacing:.055em}
+.gps-label:before{content:'';display:inline-block;width:33px;border-top:2px solid currentColor}
+.gps-lead{font-size:clamp(18px,1.54vw,21px);line-height:1.62;margin-top:22px;color:var(--dim);max-width:56ch}
+.gps-trust{display:flex;align-items:flex-start;gap:11px;padding-top:22px;margin-top:27px;border-top:1px solid var(--line);color:var(--green);font-size:16px;line-height:1.45}
+.gps-trust p,.gps-note,.gps-install small,.gps-film figcaption{font-size:14px;color:var(--dim);line-height:1.56}
+.gps-trust svg{margin-top:2px}
+.gps-trust p{margin-top:6px}
+.gps-panel{background:#fff;padding:16px;border:1px solid #e8e6db;border-radius:28px;box-shadow:0 2px 5px #172b2110,0 22px 60px -28px #243c3345}
+.gps-drop{border:1.5px dashed #98ac9e;border-radius:17px;background:#f4f7f2;text-align:center;padding:clamp(25px,2.7vw,41px) 21px}
+.gps-drop.is-over{background:#e3efde;outline:3px solid #688474}
+.gps-mark{display:grid;place-items:center;margin:0 auto 20px;color:#ede8da;background:var(--forest);height:68px;width:68px;border-radius:22px;box-shadow:0 6px 0 -2px #d9e5d6;transform:rotate(-6deg)}
+.gps-mark svg{transform:rotate(6deg);color:#ffb68d}
+.gps-drop h2{font-size:clamp(21px,2vw,27px);line-height:1.25;letter-spacing:-.032em}
+.gps-formats{margin:10px 0 20px;font-size:14px;font-weight:550;color:#526357}
+.gps-select{position:relative;overflow:hidden;cursor:pointer;min-width:min(210px,100%)}
+.gps-select:focus-within{outline:3px solid #e0874c;outline-offset:4px}
+.gps-select input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer}
+.gps-drop small{display:block;margin:9px auto 0;color:var(--dim);font-size:14px}
+.gps-demo,.gps-save-link,.gps-install>a:not(.button),.gps-links>a:not(.button),.gps-sources a,.gps-film a{font-weight:620;font-size:15px;color:var(--green);text-decoration:underline;text-underline-offset:4px}
+.gps-demo{border:0;background:transparent;padding:11px 10px;margin-top:5px;min-height:44px}
+.gps-note{padding:14px 10px 1px}
+.gps-results ol{list-style:none;margin:16px 0 0;padding:0;max-height:min(37vh,330px);overflow:auto}
+.gps-results li{display:flex;justify-content:space-between;align-items:center;gap:15px;padding:12px 0;border-bottom:1px solid #ced9cd;font-size:15px;line-height:1.4;text-align:left;font-variant-numeric:tabular-nums}
+.gps-results li strong{text-align:right;color:var(--green);font-weight:650}
+.gps-results .gps-absent strong{color:#a33b20}
+.gps-results .gps-unknown strong{color:#685932}
+.gps-advice{font-size:15px;line-height:1.57;margin:18px 0}
+.gps-save-link{display:block;padding:12px 4px 5px}
+.gps-how,.gps-steps,.gps-faq{padding-block:50px;border-top:1px solid var(--line)}
+.gps-how h2,.gps-steps h2,.gps-next h2,.gps-faq h2{font-size:clamp(27px,2.7vw,39px);line-height:1.22;letter-spacing:-.033em;text-wrap:balance}
+.gps-how>div{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;margin-top:29px}
+.gps-how>div>div{padding:23px 24px;border-radius:15px;background:#e8eee6}
+.gps-how>div>div:nth-child(2){background:#f7e9dc}
+.gps-how>div>div:last-child{background:#efeee8}
+.gps-page h3{font-size:20px;line-height:1.36;letter-spacing:-.02em;margin-bottom:9px}
+.gps-how p,.gps-steps p,.gps-faq p{font-size:16px;color:#455249;line-height:1.72}
+.gps-faq,.gps-steps,.gps-next{display:grid;grid-template-columns:minmax(0,.75fr) minmax(0,1.4fr);gap:clamp(30px,5vw,80px)}
+.gps-faq details{border-bottom:1px solid var(--line)}
+.gps-faq summary{padding:16px 0;cursor:pointer;font-size:18px;line-height:1.47;font-weight:620}
+.gps-faq details:first-child summary{padding-top:4px}
+.gps-faq details p{padding-bottom:20px}
+.gps-next{grid-template-columns:minmax(0,1.5fr) minmax(0,.72fr);align-items:center;border-radius:24px;padding:clamp(28px,3.6vw,55px);background:#203e34;color:#fff}
+.gps-next p{color:#e0ebe4;margin-top:15px;line-height:1.7}
+.gps-install{display:flex;align-items:center;flex-direction:column;gap:12px;text-align:center}
+.gps-install .button{background:#fff;border:1px solid white;color:var(--forest)}
+.gps-install .button:hover{background:#e3ece0;border-color:#e3ece0}
+.gps-install small{color:#d1e5d7}
+.gps-install>a:not(.button){color:white}
+.gps-question{grid-template-columns:minmax(0,1.21fr) minmax(0,1fr);gap:clamp(32px,5vw,72px)}
+.gps-question h1{font-size:clamp(38px,3.8vw,54px);line-height:1.13}
+.gps-links,.gps-sources{display:flex;gap:15px 22px;flex-wrap:wrap;align-items:center;margin-top:27px}
+.gps-sources a{font-size:14px}
+.gps-steps ol{list-style:none;padding:0;margin:0;counter-reset:step}
+.gps-steps li{position:relative;padding-left:58px;counter-increment:step}
+.gps-steps li:before{content:counter(step);font-size:17px;font-weight:700;width:37px;height:37px;display:grid;place-items:center;position:absolute;left:0;top:0;border-radius:50%;background:#dfeadf;color:var(--forest)}
+.gps-steps li+li{margin-top:30px}
+.gps-comparison,.gps-film{margin:0;min-width:0}
+.gps-comparison{padding:clamp(25px,3.3vw,42px) 26px;background:var(--forest);color:#fff;border-radius:23px;text-align:center}
+.gps-comparison figcaption{font-weight:610;font-size:20px}
+.gps-compare-parts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));margin:24px auto 21px;gap:13px}
+.gps-compare-parts>div{display:flex;flex-direction:column;align-items:center;justify-content:center;color:var(--forest);background:#e6f0df;gap:9px;padding:24px 9px;border-radius:12px}
+.gps-compare-parts>div+div{background:#ffdbb4}
+.gps-compare-parts span{font-size:15px}
+.gps-compare-parts strong{font-size:clamp(19px,1.85vw,25px);letter-spacing:-.02em;line-height:1.24}
+.gps-comparison p{color:#fff;font-size:17px}
+.gps-film{justify-self:center}
+.gps-film video{display:block;width:100%;height:auto;aspect-ratio:16/9;background:var(--forest);border-radius:17px}
+:lang(en) .gps-film{max-width:300px}
+:lang(en) .gps-film video{aspect-ratio:9/16}
+.gps-film figcaption{margin-top:12px}
+@media(max-width:940px){
+ .gps-hero{grid-template-columns:1fr;gap:30px;padding-block:38px;max-width:690px;margin:auto}
+ .gps-intro h1{font-size:clamp(39px,6vw,54px)}
+ .gps-how>div{gap:13px}.gps-how>div>div{padding:21px 17px}
+ .gps-faq,.gps-steps{grid-template-columns:1fr;gap:28px}
+ .gps-trust{padding-top:15px;margin-top:20px}
+}
+@media(max-width:700px){
+ .gps-how>div,.gps-next{grid-template-columns:1fr}
+ .gps-next{gap:20px;padding:24px}
+ .gps-install{align-items:flex-start;text-align:left}
+ .gps-hero{padding-block:29px;gap:20px}
+ .gps-label{margin-bottom:13px;font-size:13px}
+ .gps-intro h1{font-size:clamp(31px,7.7vw,42px)}
+ .gps-lead{font-size:16px;margin-top:14px}
+ .gps-trust{border:0;padding:0;gap:8px;font-size:14px;margin-top:15px}
+ .gps-trust p{font-size:13px}.gps-panel{padding:10px;border-radius:21px}
+ .gps-note{font-size:13px;padding:11px 7px 4px}
+ .gps-drop{padding:23px 13px}.gps-mark{width:50px;height:50px;border-radius:15px;margin-bottom:14px}
+ .gps-mark svg{width:28px}
+ .gps-formats{margin:8px 0 16px;font-size:13px}
+ .gps-how,.gps-steps,.gps-faq{padding-block:30px}
+ .gps-steps li{padding-left:41px}.gps-steps li:before{width:29px;height:29px;font-size:15px}
+ .gps-how>div{margin-top:20px}.gps-comparison{padding:24px 14px}.gps-compare-parts{gap:9px;margin:17px 0}
+ .gps-results li{font-size:14px}.gps-select{max-width:100%}
+}
+.gps-touch{display:none}
+.gps-result-links{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:0 18px}
+.gps-result-links .gps-save-link{line-height:1.45;min-height:44px}
+@media(pointer:coarse),(max-width:700px){.gps-pointer{display:none}.gps-touch{display:inline}}

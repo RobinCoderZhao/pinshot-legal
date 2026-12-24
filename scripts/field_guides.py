@@ -1,5 +1,6 @@
 """Standalone practice pages with the same App Store destinations as the in-app guides."""
 from html import escape
+from gps_guides import VIDEO, CLOCK, ARTICLES
 from first_location import campaign_page
 
 ROUTES = {'photo-to-video/': 'travel', 'camera-gpx/': 'camera'}
@@ -79,6 +80,7 @@ def content(locale, route, root, campaign):
     audience = ROUTES[route]
     zh = locale == 'zh-Hans'
     travel = audience == 'travel'
+    help_route = VIDEO if travel else CLOCK
     c = LESSONS[audience, locale]
     store = escape(campaign_page(campaign, audience), quote=True)
     sample = 'pinshot-lake.zip' if travel else 'pinshot-demo.zip'
@@ -101,6 +103,7 @@ def content(locale, route, root, campaign):
       <article><h2>{prep}</h2><p>{c['prep']}</p><ol>{steps}</ol>
         <details><summary>{c['help']}</summary><p>{c['answer']}</p></details>
         <h2>{again}</h2><p>{c['return']}</p><p>{quota}</p>
+        <p><a class="text-link" href="../{help_route}">{escape(ARTICLES[help_route][locale]['title'])} →</a></p>
         <a class="button dark" href="{store}">{action}</a>
         <a class="text-link lesson-download" href="../{other}">{c['other']} →</a>
       </article></main>'''

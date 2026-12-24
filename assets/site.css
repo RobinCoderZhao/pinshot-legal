@@ -54,3 +54,19 @@ html[lang=zh-Hans] h1,html[lang=zh-Hans] h2,html[lang=zh-Hans] h3{letter-spacing
  .product-page .tab-list{display:flex;width:fit-content;max-width:100%;margin-top:24px}
  .product-page .tab-list button{padding:11px clamp(5px,2.4vw,16px);min-width:0;overflow-wrap:anywhere}
 }
+
+/* Free GPS check and links to the localized problem guides. */
+.desktop-nav .check-nav,.mobile-nav .check-nav{color:#ae421f;font-weight:700}
+.gps-hub{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);align-items:center;gap:clamp(32px,6vw,94px);margin-block:50px}
+.gps-hub h2{font-size:clamp(25px,3vw,38px)}
+.gps-shortcut{display:block;background:#e9eee6;border-radius:18px;padding:25px 29px;color:var(--forest)}
+.gps-shortcut>span{display:block;font-weight:650;font-size:13px;color:#42614a;letter-spacing:.025em}
+.gps-shortcut strong{display:block;margin:8px 0 10px;font-size:clamp(20px,2.1vw,26px);line-height:1.25;letter-spacing:-.024em}
+.gps-shortcut p{font-size:15px;color:#4b6050;line-height:1.6}
+.gps-shortcut i,.gps-related a span:last-child{font-style:normal;color:#ad421e}
+.gps-related a{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:15px 0;font-weight:580;font-size:16px;line-height:1.45;border-block-end:1px solid var(--line)}
+.gps-related a:first-child{border-block-start:1px solid var(--line)}
+.gps-shortcut:hover strong,.gps-related a:hover span:first-child{text-decoration:underline;text-underline-offset:4px}
+.gps-hub+.workflow{padding-top:42px}
+@media(min-width:1101px) and (max-width:1250px){.desktop-nav{gap:16px}.header-inner{gap:16px}}
+@media(max-width:760px){.gps-hub{grid-template-columns:1fr;gap:22px;margin-block:30px}.gps-shortcut{padding:21px}.gps-hub+.workflow{padding-top:26px}}

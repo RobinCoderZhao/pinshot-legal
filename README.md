@@ -13,6 +13,10 @@ Static product pages and guides in English, Simplified Chinese, Traditional Chin
 | `/zh-hant/`, `/ja/`, `/es/`, `/fr/` | Additional localized homepages |
 | Each language path + `guide/` | Localized usage guide |
 | `/gpx-migration/`, `/zh/gpx-migration/` | Preserved English/Chinese GPX demos, videos and samples |
+| `/gps-check/` + all five translated paths | Free file GPS check in the browser |
+| `/apple-photos-export-gps/` and `/zh/apple-photos-export-gps/` | Why location in Photos can differ from exported GPS |
+| `/video-gps-iphone/` and `/zh/video-gps-iphone/` | Add a place to a camera video on iPhone without a duplicate |
+| `/gpx-time-offset/` and `/zh/gpx-time-offset/` | Diagnose a GPX clock or time zone mismatch |
 | `/privacy/` | Six-language app privacy policy |
 | `/privacy/terms.html` | Six-language terms |
 
@@ -46,6 +50,7 @@ Regenerate the product pages, guides, tutorials and sitemap after changing copy.
 ```sh
 python3 scripts/build_site.py
 python3 scripts/validate_site.py
+node --test scripts/test_gps_reader.mjs
 python3 scripts/sync_app_guide_copy.py --app-root ../GPSImage --check
 python3 ../GPSImage/scripts/render_legal_markdown.py --check --site-root .
 ```
@@ -53,6 +58,17 @@ python3 ../GPSImage/scripts/render_legal_markdown.py --check --site-root .
 The generated HTML is checked in and served directly. CSS and JavaScript URLs include content hashes so updated controls do not load stale cached assets. GitHub does not need to run Python or a build step. `.nojekyll` keeps the site as ordinary static files. The renderer never writes into `privacy/`; legal content continues to use the established product legal-document workflow.
 
 Feature copy was checked against the app's current help, subscription feature gates, existing legal documents and App Store listing. The site describes recorded routes or reference-photo locations, preview and confirmation, version 1.3 GPX import, and the distinct save behavior of the normal Photos flow, existing-location tools and external-file tools. Regional prices are deferred to the App Store.
+
+## GPS checker and troubleshooting pages
+
+Run the reader tests with recent Node.js (22.7+). The site generator uses the Python standard library. Visitors need no packages.
+
+- Edit checker text in `scripts/gps_copy.py` and articles in `scripts/gps_guides.py`. The shared HTML and links come from `scripts/gps_pages.py`. Other languages link to the localized checker or clock instructions when an article has no matching translation.
+- `assets/gps-reader.js` checks EXIF GPS pairs in JPEG and common single-extent HEIC files, plus a subset of QuickTime metadata in MOV, MP4 and M4V. It seeks past media payloads in container files. Reads are bounded. Complex metadata, invalid input and budget limits can return an inconclusive result. It cannot certify that a file is safe to share.
+- `assets/gps-check.js` reads up to 12 files. Only ordinal numbers, format labels and status appear. The example is labelled separately. No file content, names, coordinates or per-use telemetry are posted, saved by the page or appended to links. Scripts and styles are self-hosted and the checker has a restrictive CSP.
+- The App Store links on the checker and the three guides use fixed campaign tokens `gpscheck` and `gpsguide` respectively. They never depend on the file or result. Other pages retain their previous tokens. Do not count missing campaign metrics as zero.
+- The camera-video guides reuse the two localized PinShot 1.6.0 simulator films with nine captions each, reduced to 720p for the web. They use artificial capture data and unoccupied scenery including the previously disclosed AI lake. No third-party players or autoplay.
+- The sitemap is generated under the existing site prefix. Each article links to the two real language versions in its alternate tags.
 
 ## Assets and provenance
 

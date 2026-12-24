@@ -8,6 +8,7 @@ import migration_content
 import field_guides
 import sd_import
 import rescue
+import gps_pages as gps
 from first_location import tutorial_sections
 from site_copy import COPY, LOCALES
 
@@ -16,7 +17,7 @@ PUBLIC = 'https://robincoderzhao.github.io/pinshot-legal/'
 STORE = 'https://apps.apple.com/app/id6784540498'
 WEBSITE_STORE = json.loads((ROOT/'scripts/campaign_links.json').read_text())['website']
 APP = json.loads((ROOT/'scripts/app_guide_copy.json').read_text())['languages']
-ASSET_VERSIONS = {name: hashlib.sha256((ROOT/'assets'/name).read_bytes()).hexdigest()[:12] for name in ['site.css','site.js']}
+ASSET_VERSIONS = {name: hashlib.sha256((ROOT/'assets'/name).read_bytes()).hexdigest()[:12] for name in ['site.css','site.js','gps-check.js','gps.css']}
 PATHS = {
  'image':'<rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="8" cy="8" r="1.5"/><path d="m3 17 6-6 5 5 3-3 4 4"/>',
  'pin':'<path d="M20 10c0 6-8 11-8 11S4 16 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.5"/>',
@@ -38,6 +39,10 @@ def root_for(locale,section=''):
 def relative(locale,section='',root='./'):
  # The detailed migration videos remain bilingual; other locales get their
  # translated GPX instructions and explicitly labelled links to those demos.
+ if section in gps.ROUTES and locale not in gps.LANGUAGES:
+  if section == gps.CLOCK:
+   return root+LOCALES[locale]['path']+'guide/#pair'
+  return root+LOCALES[locale]['path']+gps.CHECK
  if section == sd_import.ROUTE and locale not in field_guides.LANGUAGES:
   return root+LOCALES[locale]["path"]+"guide/#files"
  if section in field_guides.ROUTES and locale not in field_guides.LANGUAGES:
@@ -51,26 +56,41 @@ def document_head(locale,section='',title=None,description=None,share_image='ima
  c=COPY[locale];root=root_for(locale,section);path=LOCALES[locale]['path']+section
  title=title or (c['guide']+' — PinShot' if section else c['title'])
  description=description or (c['guide_intro'] if section else c['description'])
- bilingual = section in ('gpx-migration/', sd_import.ROUTE) or section in field_guides.ROUTES
+ bilingual = section in ('gpx-migration/', sd_import.ROUTE) or section in field_guides.ROUTES or section in gps.ROUTES
  alternates = field_guides.LANGUAGES if bilingual else LOCALES
  links=''.join(f'<link rel="alternate" hreflang="{lang}" href="{PUBLIC+LOCALES[lang]["path"]+section}">' for lang in alternates)
  schema={'@context':'https://schema.org','@type':'SoftwareApplication','name':'PinShot','applicationCategory':'PhotographyApplication','operatingSystem':'iOS 17.0 or later; iPadOS 17.0 or later; macOS 14.0 or later','url':PUBLIC+path,'downloadUrl':STORE,'description':description}
+ extra = ''
+ policy = ''
+ if section in gps.ROUTES or section == gps.CHECK:
+  extra = f'<link rel="stylesheet" href="{root}assets/gps.css?v={ASSET_VERSIONS["gps.css"]}">'
+  schema = {'@context':'https://schema.org','@type':'TechArticle','headline':title,'url':PUBLIC+path,
+            'inLanguage':locale,'description':description,'image':PUBLIC+'assets/'+share_image,
+            'author':{'@type':'Organization','name':'PinShot','url':PUBLIC}}
+ if section == gps.CHECK:
+  policy = """<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; connect-src 'none'; form-action 'none'; base-uri 'none'; object-src 'none'"><meta name="referrer" content="no-referrer">"""
+  extra += f'<script type="module" src="{root}assets/gps-check.js?v={ASSET_VERSIONS["gps-check.js"]}"></script>'
+  schema = {'@context':'https://schema.org','@type':'WebApplication','name':title,'url':PUBLIC+path,
+            'inLanguage':locale,'description':description,'applicationCategory':'UtilitiesApplication',
+            'operatingSystem':'Any','offers':{'@type':'Offer','price':'0','priceCurrency':'USD'}}
  return f'''<!doctype html>
 <html lang="{locale}"><head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta charset="utf-8">{policy}<meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{escape(title)}</title><meta name="description" content="{escape(description,quote=True)}">
 <meta name="theme-color" content="#f8f7f3"><meta name="color-scheme" content="light">
 <link rel="canonical" href="{PUBLIC+path}">{links}<link rel="alternate" hreflang="x-default" href="{PUBLIC+section}">
 <meta property="og:type" content="website"><meta property="og:site_name" content="PinShot"><meta property="og:title" content="{escape(title,quote=True)}"><meta property="og:description" content="{escape(description,quote=True)}"><meta property="og:url" content="{PUBLIC+path}"><meta property="og:image" content="{PUBLIC}assets/{share_image}">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" type="image/png" href="{root}assets/images/app-icon.png"><link rel="apple-touch-icon" href="{root}assets/images/app-icon.png">
-<link rel="stylesheet" href="{root}assets/site.css?v={ASSET_VERSIONS["site.css"]}"><script src="{root}assets/site.js?v={ASSET_VERSIONS["site.js"]}" defer></script>
+<link rel="stylesheet" href="{root}assets/site.css?v={ASSET_VERSIONS["site.css"]}"><script src="{root}assets/site.js?v={ASSET_VERSIONS["site.js"]}" defer></script>{extra}
 <script type="application/ld+json">{json.dumps(schema,ensure_ascii=False)}</script>
 </head><body><a class="skip-link" href="#main">{escape(c['skip'])}</a>'''
 
 def header(locale,section=''):
  c=COPY[locale];root=root_for(locale,section);home=relative(locale,root=root)
  nav=''.join(f'<a href="{home if section else ""}#{anchor}">{escape(label)}</a>' for anchor,label in zip(['how-it-works','the-app','pro','faq'],c['nav']))
+ check_link = relative(locale,gps.CHECK,root) if section != gps.CHECK else '#check'
+ nav += f'<a class="check-nav" href="{check_link}">{escape(gps.COPY[locale]["nav"])}</a>'
  options=''.join(f'<option value="{relative(lang,section,root)}" lang="{lang}"'+(' selected' if lang==locale else '')+f'>{config["label"]}</option>' for lang,config in LOCALES.items())
  return f'''<header class="site-header"><div class="wrap header-inner">
 <a class="brand" href="{home}" aria-label="PinShot {escape(c['home'],quote=True)}"><img src="{root}assets/images/app-icon.png" width="37" height="37" alt=""><span>PinShot<small>{escape(c['brand_small'])}</small></span></a>
@@ -81,7 +101,7 @@ def header(locale,section=''):
 def footer(locale,section=''):
  c=COPY[locale];root=root_for(locale,section);home=relative(locale,root=root)
  language_links=' · '.join(f'<a href="{relative(lang,section,root)}" lang="{lang}">{config["label"]}</a>' for lang,config in LOCALES.items())
- return f'''<footer class="site-footer"><div class="wrap"><div class="footer-top"><a class="brand" href="{home}"><img src="{root}assets/images/app-icon.png" width="29" height="29" alt="">PinShot</a><nav class="footer-links" aria-label="{escape(c['nav_label'],quote=True)}"><a href="{relative(locale,'guide/',root)}">{escape(c['guide'])}</a><a href="{relative(locale,'gpx-migration/',root)}">{escape(c['gpx_link'])}</a><a href="{root}privacy/?lang={locale}">{escape(c['privacy_link'])}</a><a href="{root}privacy/terms.html?lang={locale}">{escape(c['terms_link'])}</a><a href="mailto:414108176@qq.com">{escape(c['contact'])}</a></nav></div><nav class="footer-languages" aria-label="{escape(c['language_label'],quote=True)}">{language_links}</nav><div class="footer-bottom"><p>{escape(c['footer_note'])}</p><span>© 2026 PinShot</span></div></div></footer></body></html>'''
+ return f'''<footer class="site-footer"><div class="wrap"><div class="footer-top"><a class="brand" href="{home}"><img src="{root}assets/images/app-icon.png" width="29" height="29" alt="">PinShot</a><nav class="footer-links" aria-label="{escape(c['nav_label'],quote=True)}"><a href="{relative(locale,'guide/',root)}">{escape(c['guide'])}</a><a href="{relative(locale,'gpx-migration/',root)}">{escape(c['gpx_link'])}</a><a href="{relative(locale,gps.CHECK,root)}">{escape(gps.COPY[locale]["shortcut"])}</a><a href="{root}privacy/?lang={locale}">{escape(c['privacy_link'])}</a><a href="{root}privacy/terms.html?lang={locale}">{escape(c['terms_link'])}</a><a href="mailto:414108176@qq.com">{escape(c['contact'])}</a></nav></div><nav class="footer-languages" aria-label="{escape(c['language_label'],quote=True)}">{language_links}</nav><div class="footer-bottom"><p>{escape(c['footer_note'])}</p><span>© 2026 PinShot</span></div></div></footer></body></html>'''
 
 def paragraphs(value):
  return ''.join('<p>'+escape(part)+'</p>' for part in value.split('\n\n'))
@@ -128,6 +148,7 @@ def home_page(locale):
  return document_head(locale)+header(locale)+f'''<main id="main" class="product-page">
 <section class="hero wrap"><div class="hero-grid"><div class="hero-copy"><p class="eyebrow">{escape(c['hero_eyebrow'])}</p><h1>{c['hero_title']}</h1><p class="hero-description">{escape(c['description'])}</p><div class="hero-actions">{button(c['store'])}<a class="text-link" href="{rescue.ROUTE}">{escape(rescue.COPY[locale]['link'])} →</a></div><p class="device-note">{escape(c['devices'])}</p><p class="prerequisite">{escape(c['prerequisite'])}</p></div><div class="hero-art"><div class="travel-photo"><img src="{root}assets/images/travel-lake.jpg" width="1536" height="1024" fetchpriority="high" alt="{escape(c['photo_alt'],quote=True)}"></div><span class="photo-note">{escape(c['photo_note'])}</span></div></div></section>
 {release_highlights(locale)}
+{gps.related(locale, home=True)}
 <section class="section workflow wrap" id="how-it-works"><div class="section-heading"><h2>{escape(c['workflow_title'])}</h2><p>{escape(c['workflow_lead'])}</p></div><div class="steps">{steps}</div><div class="workflow-bottom guide-shortcuts"><a class="text-link" href="guide/#pair">{escape(a['help_pair_title'])} · 1.6.0+</a><a class="text-link" href="guide/#verify">{escape(a['gps_verify'])} · 1.6.0+</a><a class="text-link" href="guide/">{escape(c['guide'])}</a></div><h2 class="sources-heading">{escape(c['sources_title'])}</h2>{source_cards(locale)}{practice}</section>
 <section class="app-section" id="the-app"><div class="wrap"><div class="section-heading"><h2>{escape(c['app_title'])}</h2><div class="tab-list" role="tablist" aria-label="{escape(c['nav'][1],quote=True)}" data-tabs>{tabs}</div></div>{panels}</div></section>
 <section class="section privacy-section wrap"><div class="privacy-art" aria-hidden="true"><div class="lock-tile">{icon('lock',66)}</div></div><div class="privacy-copy"><h2>{escape(c['privacy_title'])}</h2><p>{escape(c['privacy_body'])}</p><p>{escape(c['privacy_services'])}</p><a class="text-link" href="{root}privacy/?lang={locale}">{escape(c['privacy_link'])}</a></div></section>
@@ -156,6 +177,7 @@ def guide_page(locale):
  versioned('save',a['workspace_start_save_title'],save)
  verify=paragraphs(c['check_detail'])+paragraphs(a['gps_verify_note'])+paragraphs(a['gps_verify_help'])
  verify+=f'<a class="text-link" href="#undo">{escape(a["gps_undo_history"])} →</a>'
+ verify+=f'<p><a class="text-link" href="../{gps.CHECK}">{escape(gps.COPY[locale]["shortcut"])} →</a></p>'
  versioned('verify',a['gps_verify'],verify)
  undo='<h3>'+escape(a['gps_undo_batch'])+'</h3>'+paragraphs(c['undo_access'])
  undo+=f'<p><strong>{escape(a["workspace_more"])} → {escape(a["gps_undo_history"])}</strong></p>'
@@ -186,6 +208,23 @@ def guide_page(locale):
  aliases={'choose':['before','match'],'time':['record'],'inspect':['troubleshoot']}
  body=''.join(''.join(f'<span id="{old}" class="anchor-alias"></span>' for old in aliases.get(key,[]))+f'<section id="{key}"><h2>{escape(title)}</h2>{content}</section>' for key,title,content in sections)
  return document_head(locale,'guide/')+header(locale,'guide/')+f'<main id="main" class="guide-page"><div class="wrap"><div class="guide-header"><a class="text-link" href="{relative(locale,root=root)}">{escape(c["home"])}</a><h1>{escape(c["guide"])}</h1><p class="section-lead">{escape(c["guide_intro"])}</p></div><div class="guide-layout"><nav class="guide-toc" aria-label="{escape(c["toc"],quote=True)}"><strong>{escape(c["toc"])}</strong>{toc}</nav><article class="guide-body">{body}</article></div></div></main>'+footer(locale,'guide/')
+
+def discovery_page(locale, route):
+ root = root_for(locale,route)
+ store = gps.campaign(WEBSITE_STORE,route)
+ top = header(locale,route).replace(escape(WEBSITE_STORE),escape(store))
+ if route == gps.CHECK:
+  c = gps.COPY[locale]
+  head = document_head(locale,route,c['title']+' — PinShot',c['intro'])
+  content = gps.application(locale,store,icon)
+ else:
+  c = gps.ARTICLES[route][locale]
+  image = 'images/travel-lake.jpg'
+  if route == gps.VIDEO:
+   image = 'videos/library-gps-zh.jpg' if locale == 'zh-Hans' else 'images/travel-lake.jpg'
+  head = document_head(locale,route,c['title']+' — PinShot',c['description'],image)
+  content = gps.article(locale,route,root,store,icon)
+ return head+top+content+footer(locale,route)
 
 def migration_page(locale):
  legacy='zh' if locale=='zh-Hans' else 'en';c=migration_content.COPY[legacy]
@@ -221,6 +260,11 @@ def main():
   for section,renderer in [('',home_page),('guide/',guide_page),(rescue.ROUTE,rescue_page)]:
    path=config['path']+section;dest=ROOT/path
    dest.mkdir(parents=True,exist_ok=True);(dest/'index.html').write_text(renderer(locale),encoding='utf-8');urls.append(path)
+  for route in ([gps.CHECK, *gps.ROUTES] if locale in gps.LANGUAGES else [gps.CHECK]):
+   path=config['path']+route
+   (ROOT/path).mkdir(parents=True,exist_ok=True)
+   (ROOT/path/'index.html').write_text(discovery_page(locale,route),encoding='utf-8')
+   urls.append(path)
   if locale in ('en','zh-Hans'):
    for route in (*field_guides.ROUTES, sd_import.ROUTE):
     page = config['path'] + route
@@ -231,6 +275,6 @@ def main():
    dest.mkdir(parents=True,exist_ok=True);(dest/'index.html').write_text(migration_page(locale),encoding='utf-8');urls.append(path)
  urls+=['privacy/','privacy/terms.html']
  (ROOT/'sitemap.xml').write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'+''.join(f'  <url><loc>{PUBLIC}{path}</loc></url>\n' for path in urls)+'</urlset>\n')
- print('Rendered six-language home and guide pages; bilingual GPX demos retained.')
+ print(f'Rendered {len(urls)-2} pages including GPS checks, guides and demos. Preserved 2 legal pages.')
 
 if __name__=='__main__':main()

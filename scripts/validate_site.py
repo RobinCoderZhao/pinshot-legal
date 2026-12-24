@@ -10,6 +10,7 @@ from site_copy import COPY, LOCALES
 from field_guides import LANGUAGES, ROUTES
 import sd_import
 import rescue
+import gps_pages as gps
 
 ROOT = Path(__file__).resolve().parents[1]
 PUBLIC = "https://robincoderzhao.github.io/pinshot-legal/"
@@ -25,10 +26,24 @@ class Page(HTMLParser):
         self.language = None
         self.h1 = 0
         self.canonical = None
+        self.title = self.description = ''
+        self.in_title = False
         self.feed(path.read_text())
+
+    def handle_data(self, data):
+        if self.in_title:
+            self.title += data
+
+    def handle_endtag(self, tag):
+        if tag == "title":
+            self.in_title = False
 
     def handle_starttag(self, tag, attrs):
         attrs = dict(attrs)
+        if tag == "title":
+            self.in_title = True
+        if tag == "meta" and attrs.get("name") == "description":
+            self.description = attrs.get("content", "")
         if "id" in attrs:
             assert attrs["id"] not in self.ids, (self.path, "duplicate ID", attrs["id"])
             self.ids.add(attrs["id"])
@@ -47,14 +62,62 @@ class Page(HTMLParser):
             self.links.append(attrs["value"])
 
 
+def validate_discovery(pages):
+    titles, descriptions = set(), set()
+    for lang, config in LOCALES.items():
+        prefix = config["path"]
+        home = pages[prefix + 'index.html']
+        assert gps.CHECK in home.links
+        assert '../'+gps.CHECK in pages[prefix+'guide/index.html'].links
+        for route in (gps.CHECK, *(gps.ROUTES if lang in gps.LANGUAGES else ())):
+            page = pages[prefix + route + 'index.html']
+            source = page.path.read_text()
+            assert page.language == lang
+            assert page.title and page.title not in titles, (lang, route, 'duplicate title')
+            assert page.description and page.description not in descriptions
+            titles.add(page.title)
+            descriptions.add(page.description)
+            for dest, href in page.alternates.items():
+                expected = PUBLIC + LOCALES['en' if dest == 'x-default' else dest]['path'] + route
+                assert href == expected, (lang, route, href)
+            schema = json.loads(source.split('<script type="application/ld+json">')[1].split('</script>')[0])
+            assert schema['url'] == page.canonical and schema['inLanguage'] == lang
+            assert schema['description'] == page.description
+            links = [urlsplit(url) for url in page.links if urlsplit(url).netloc == 'apps.apple.com']
+            assert len(links) >= 2
+            for url in links:
+                campaign = 'gpscheck' if route == gps.CHECK else 'gpsguide'
+                assert url.path.endswith('id6784540498') and parse_qs(url.query).get('ct') == [campaign]
+            if route == gps.CHECK:
+                assert schema['@type'] == 'WebApplication' and schema['offers']['price'] == '0'
+                assert 'data-gps-check=' in source and "connect-src 'none'" in source and "form-action 'none'" in source
+                assert 'name="referrer" content="no-referrer"' in source
+                assert 'gps-check.js?v=' in source and (ROOT/'assets/gps-reader.js').is_file()
+                for lang_key in ('summary', 'present', 'absent', 'unknown', 'ifMissing', 'ifFound', 'ifUnknown'):
+                    assert gps.COPY[lang][lang_key] in unescape(source)
+                if lang in gps.LANGUAGES:
+                    assert all('../'+r in page.links and r in home.links for r in gps.ROUTES)
+            else:
+                assert schema['@type'] == 'TechArticle' and '../'+gps.CHECK in page.links
+                assert len(gps.ARTICLES[route][lang]['steps']) == 3
+                if route == gps.VIDEO:
+                    suffix = 'zh' if lang == 'zh-Hans' else 'en'
+                    video = 'assets/videos/library-gps-'+suffix
+                    for ext in ('.mp4','.vtt','.jpg'):
+                        assert any(link.endswith(video+ext) for link in page.links)
+                    assert (ROOT/(video+'.vtt')).read_text().count('-->') == 9
+                    assert 'preload="none"' in source and 'autoplay' not in source
+
+
 def main():
     expected = set()
     for language, config in LOCALES.items():
-        for section in ["", "guide/", rescue.ROUTE]:
+        for section in ["", "guide/", rescue.ROUTE, gps.CHECK]:
             expected.add(config["path"] + section + "index.html")
     expected |= {"gpx-migration/index.html", "zh/gpx-migration/index.html", "privacy/index.html", "privacy/terms.html"}
     practice = {LOCALES[lang]["path"] + route + "index.html" for lang in LANGUAGES for route in (*ROUTES, sd_import.ROUTE)}
-    expected.update(practice)
+    questions = {LOCALES[lang]["path"] + route + "index.html" for lang in gps.LANGUAGES for route in gps.ROUTES}
+    expected.update(practice | questions)
     for lang, data in sd_import.COPY.items():
         article = (ROOT / LOCALES[lang]['path'] / sd_import.ROUTE / "index.html").read_text()
         assert data['title'] in unescape(article)
@@ -102,6 +165,7 @@ def main():
                 assert section.count(f'data-disclosure="{key}"') == 1, (lang, page, key)
             if page == "index.html":
                 assert app[lang]["journey_preview_note"] in unescape(section), lang
+    validate_discovery(pages)
     checked = 0
     for path, page in pages.items():
         assert page.h1 == 1, (path, "one main heading required")
@@ -109,7 +173,7 @@ def main():
         if not path.startswith("privacy/"):
             canonical_path = path.removesuffix("index.html")
             assert page.canonical == PUBLIC + canonical_path, (path, page.canonical)
-            languages = {"en", "zh-Hans"} if "gpx-migration" in path or path in practice else set(LOCALES)
+            languages = {"en", "zh-Hans"} if "gpx-migration" in path or path in practice or path in questions else set(LOCALES)
             assert set(page.alternates) == languages | {"x-default"}, path
         for link in page.links:
             url = urlsplit(urljoin(PUBLIC + path, link))
