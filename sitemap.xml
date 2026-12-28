@@ -2,11 +2,11 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:video="http://www.google.com/schemas/sitemap-video/1.1">
   <url>
     <loc>https://robincoderzhao.github.io/pinshot-legal/</loc>
-    <lastmod>2026-12-24</lastmod>
+    <lastmod>2026-12-28</lastmod>
   </url>
   <url>
     <loc>https://robincoderzhao.github.io/pinshot-legal/guide/</loc>
-    <lastmod>2026-12-24</lastmod>
+    <lastmod>2026-12-28</lastmod>
   </url>
   <url>
     <loc>https://robincoderzhao.github.io/pinshot-legal/missing-location/</loc>
@@ -21,7 +21,11 @@
   </url>
   <url>
     <loc>https://robincoderzhao.github.io/pinshot-legal/gps-check/</loc>
-    <lastmod>2026-12-24</lastmod>
+    <lastmod>2026-12-28</lastmod>
+  </url>
+  <url>
+    <loc>https://robincoderzhao.github.io/pinshot-legal/check-video-gps/</loc>
+    <lastmod>2026-12-28</lastmod>
   </url>
   <url>
     <loc>https://robincoderzhao.github.io/pinshot-legal/apple-photos-export-gps/</loc>
@@ -41,6 +45,10 @@
   <url>
     <loc>https://robincoderzhao.github.io/pinshot-legal/gpx-time-offset/</loc>
     <lastmod>2026-12-24</lastmod>
+  </url>
+  <url>
+    <loc>https://robincoderzhao.github.io/pinshot-legal/geotag-photos-free-limit/</loc>
+    <lastmod>2026-12-28</lastmod>
   </url>
   <url>
     <loc>https://robincoderzhao.github.io/pinshot-legal/photo-to-video/</loc>
@@ -74,11 +82,11 @@
   </url>
   <url>
     <loc>https://robincoderzhao.github.io/pinshot-legal/zh/</loc>
-    <lastmod>2026-12-24</lastmod>
+    <lastmod>2026-12-28</lastmod>
   </url>
   <url>
     <loc>https://robincoderzhao.github.io/pinshot-legal/zh/guide/</loc>
-    <lastmod>2026-12-24</lastmod>
+    <lastmod>2026-12-28</lastmod>
   </url>
   <url>
     <loc>https://robincoderzhao.github.io/pinshot-legal/zh/missing-location/</loc>
@@ -93,7 +101,11 @@
   </url>
   <url>
     <loc>https://robincoderzhao.github.io/pinshot-legal/zh/gps-check/</loc>
-    <lastmod>2026-12-24</lastmod>
+    <lastmod>2026-12-28</lastmod>
+  </url>
+  <url>
+    <loc>https://robincoderzhao.github.io/pinshot-legal/zh/check-video-gps/</loc>
+    <lastmod>2026-12-28</lastmod>
   </url>
   <url>
     <loc>https://robincoderzhao.github.io/pinshot-legal/zh/apple-photos-export-gps/</loc>
@@ -113,6 +125,10 @@
   <url>
     <loc>https://robincoderzhao.github.io/pinshot-legal/zh/gpx-time-offset/</loc>
     <lastmod>2026-12-24</lastmod>
+  </url>
+  <url>
+    <loc>https://robincoderzhao.github.io/pinshot-legal/zh/geotag-photos-free-limit/</loc>
+    <lastmod>2026-12-28</lastmod>
   </url>
   <url>
     <loc>https://robincoderzhao.github.io/pinshot-legal/zh/photo-to-video/</loc>

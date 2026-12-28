@@ -101,6 +101,12 @@ def validate_discovery(pages):
             else:
                 assert schema['@type'] == 'TechArticle' and '../'+gps.CHECK in page.links
                 assert len(gps.ARTICLES[route][lang]['steps']) == 3
+                if route == gps.PAIR:
+                    assert 'data-pair=' in source and 'example-gps.js?v=' in source
+                    assert all(any(link.endswith(f'samples/lake-{sample}.mp4') for link in page.links)
+                               for sample in ('A', 'B'))
+                if route == gps.LIMIT:
+                    assert 'data-allowance=' in source and 'allowance.js?v=' in source
                 if route == gps.VIDEO:
                     suffix = 'zh' if lang == 'zh-Hans' else 'en'
                     video = 'assets/videos/library-gps-'+suffix
@@ -128,6 +134,9 @@ def validate_search(pages, sitemap):
         titles.add(page.title)
         schema = json.loads(source.split('<script type="application/ld+json">')[1].split('</script>')[0])
         assert schema['url'] == page.canonical and schema['inLanguage'] == page.language, path
+        assert source.count('assets/lesson-source.js?v=') == 1, path
+        if schema['@type'] == 'SoftwareApplication':
+            assert schema['identifier'] == '6784540498' and schema['name'] in unescape(source)
         if schema['@type'] == 'TechArticle':
             assert schema['dateModified'] == row.findtext('{*}lastmod'), path
         if path in ('guide/index.html', 'zh/guide/index.html'):

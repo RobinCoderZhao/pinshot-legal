@@ -7,6 +7,8 @@
 | English | 简体中文 |
 | --- | --- |
 | [PinShot for iPhone, iPad and Mac](https://robincoderzhao.github.io/pinshot-legal/) | [影像轨迹官网](https://robincoderzhao.github.io/pinshot-legal/zh/) |
+| [Do these MP4s carry GPS? Run a side-by-side check](https://robincoderzhao.github.io/pinshot-legal/check-video-gps/) | [视频画面完全相同，哪份带坐标？](https://robincoderzhao.github.io/pinshot-legal/zh/check-video-gps/) |
+| [How many photos can I geotag for free?](https://robincoderzhao.github.io/pinshot-legal/geotag-photos-free-limit/) | [只给几张照片补位置，需要买 Pro 吗？](https://robincoderzhao.github.io/pinshot-legal/zh/geotag-photos-free-limit/) |
 | [Why GPS can disappear after export from Photos](https://robincoderzhao.github.io/pinshot-legal/apple-photos-export-gps/) | [相册有位置，导出后为什么没 GPS？](https://robincoderzhao.github.io/pinshot-legal/zh/apple-photos-export-gps/) |
 | [Add a place to a video without a duplicate](https://robincoderzhao.github.io/pinshot-legal/video-gps-iphone/) | [给相机视频补位置，怎么避免多存一份？](https://robincoderzhao.github.io/pinshot-legal/zh/video-gps-iphone/) |
 | [Fix a camera clock offset when matching a GPX track](https://robincoderzhao.github.io/pinshot-legal/gpx-time-offset/) | [GPX 轨迹对不上照片，怎么校准相机时间？](https://robincoderzhao.github.io/pinshot-legal/zh/gpx-time-offset/) |
@@ -66,7 +68,7 @@ Regenerate the product pages, guides, tutorials and sitemap after changing copy.
 ```sh
 python3 scripts/build_site.py
 python3 scripts/validate_site.py
-node --test scripts/test_gps_reader.mjs
+node --test scripts/test_*.mjs
 python3 scripts/sync_app_guide_copy.py --app-root ../GPSImage --check
 python3 ../GPSImage/scripts/render_legal_markdown.py --check --site-root .
 ```
@@ -82,7 +84,9 @@ Run the reader tests with recent Node.js (22.7+). The site generator uses the Py
 - Edit checker text in `scripts/gps_copy.py` and articles in `scripts/gps_guides.py`. The shared HTML and links come from `scripts/gps_pages.py`. Other languages link to the localized checker or clock instructions when an article has no matching translation.
 - `assets/gps-reader.js` checks EXIF GPS pairs in JPEG and common single-extent HEIC files, plus a subset of QuickTime metadata in MOV, MP4 and M4V. It seeks past media payloads in container files. Reads are bounded. Complex metadata, invalid input and budget limits can return an inconclusive result. It cannot certify that a file is safe to share.
 - `assets/gps-check.js` reads up to 12 files. Only ordinal numbers, format labels and status appear. The example is labelled separately. No file content, names, coordinates or per-use telemetry are posted, saved by the page or appended to links. Scripts and styles are self-hosted and the checker has a restrictive CSP.
-- The App Store links on the checker and the three guides use fixed campaign tokens `gpscheck` and `gpsguide` respectively. They never depend on the file or result. Other pages retain their previous tokens. Do not count missing campaign metrics as zero.
+- Store links default to each page’s existing campaign, including gpscheck on the local checker and gpsguide on the troubleshooting pages. With JavaScript, explicit from=bilibili and from=youtube tags take precedence. A single utm_source=chatgpt.com without a from parameter sets the Apple campaign to chatgptweb. Anyone can share a tagged URL, so it cannot prove origin. It cannot measure direct taps from the ChatGPT app to the store. Only allowlisted labels pass between product pages. Links never include file data or arbitrary user parameters. No cookies, referrer inspection or tracking beacons are used.
+- The allowance estimator covers new items selected in Smart Import. It has no account access. The video comparison page is separate from the file picker. An explicit click downloads two public fixtures to run the same reader locally. The local file checker still blocks all network connections using its connect-src policy.
+- Both four-second MP4 files use the same H.264 video stream of our own AI-generated, unoccupied lake scene. A has example coordinates. B has no detected common GPS field. Other metadata, including creation time, differs. Both results were verified in an isolated iPhone 15 Pro Max WebKit test on 2026-12-28.
 - The camera-video guides reuse the two localized PinShot 1.6.0 simulator films with nine captions each, reduced to 720p for the web. They use artificial capture data and unoccupied scenery including the previously disclosed AI lake. No third-party players or autoplay.
 - The sitemap is generated under the existing site prefix. Each article links to the two real language versions in its alternate tags.
 

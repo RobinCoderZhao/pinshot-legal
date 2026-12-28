@@ -4,7 +4,7 @@ import json
 from urllib.parse import parse_qsl, urlencode, urlsplit, urlunsplit
 
 from gps_copy import CHECK, COPY
-from gps_guides import ARTICLES, CLOCK, EXPORT, LANGUAGES, ROUTES, VIDEO, visual
+from gps_guides import ARTICLES, CLOCK, EXPORT, LANGUAGES, LIMIT, PAIR, ROUTES, VIDEO, visual
 from site_copy import COPY as SITE
 
 TEXT_KEYS = ('sample', 'checking', 'summary', 'limit', 'video', 'other',
@@ -38,6 +38,13 @@ def related(locale, section='', *, home=False):
 <strong>{escape(c["shortcut"])} <i aria-hidden="true">↗</i></strong>
 <p>{escape(c["linkHint"])}</p></a>'''
     return f'<section class="gps-hub wrap" aria-label="{escape(c["tips"])}">{lead}<div class="gps-related">{articles}</div></section>'
+
+
+def example_link(locale):
+    if locale not in LANGUAGES:
+        return ''
+    label = '两段视频，哪份带定位？试试公开样片' if locale == 'zh-Hans' else 'Which video has GPS? Test two samples'
+    return f'<a class="sample-pair-link" href="../{PAIR}">{escape(label)} →</a>'
 
 
 def promotion(locale, url, intro):
@@ -84,7 +91,7 @@ def application(locale, store, icon):
 <a class="gps-save-link" href="#save-help">{escape(c['more'])} ↓</a>
 <a class="gps-save-link" href="{escape(store)}" rel="noopener noreferrer" target="_blank">{escape(SITE[locale]['store'])} ↗</a>
 </div>
-</div></div><p class="gps-note" id="gps-note">{escape(c['chooseNote'])}</p>
+</div></div><p class="gps-note" id="gps-note">{escape(c['chooseNote'])}</p>{example_link(locale)}
 </div>
 </section>
 <section class="gps-how"><h2>{escape(c['explain'])}</h2><div>{result_help}</div></section>

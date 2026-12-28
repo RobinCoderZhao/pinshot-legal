@@ -1,13 +1,18 @@
 """Independent search guides. Keep the first answer useful without the app."""
+import json
 from html import escape
+import video_example
 from search_assets import transcript, video_path
 
 EXPORT = 'apple-photos-export-gps/'
 VIDEO = 'video-gps-iphone/'
 CLOCK = 'gpx-time-offset/'
-ROUTES = (EXPORT, VIDEO, CLOCK)
+LIMIT = 'geotag-photos-free-limit/'
+PAIR = video_example.ROUTE
+ROUTES = (PAIR, EXPORT, VIDEO, CLOCK, LIMIT)
 LANGUAGES = ('en', 'zh-Hans')
 ARTICLES = {
+    PAIR: video_example.COPY,
     EXPORT: {
         'zh-Hans': {
             'topic': '照片导出',
@@ -147,12 +152,60 @@ ARTICLES = {
             'sources':[],
             'visual':['Camera two minutes fast','Camera clock','12:02','Capture time','12:00','Match at 12:00'],
         }
+    },
+    LIMIT: {
+        'zh-Hans': {
+            'topic': 'iPhone 智能导入',
+            'title': '相机里有 30 张照片，只给 6 张补 GPS，需要买 Pro 吗？',
+            'description': '如果本月还剩至少 6 项免费额度，保存到 iPhone「照片」就不用买 Pro。影像轨迹 PinShot 每月可免费补定位 20 项。预览整张卡不扣额度，成功保存几项就用几项。',
+            'heading': '怎样只导入想要的 6 张？',
+            'steps': [
+                ('先看拍摄时间和地点', '在 PinShot 点「从存储卡或文件导入」，选择存储卡或文件夹。自动匹配优先用带时间戳的轨迹。没录轨迹时，可参考已授权图库里拍摄时间前后 30 分钟内带位置的照片。记得确切地点也可以用「地图选点」。'),
+                ('按拍摄日分组，核对勾选项', '假设当天勾了 7 张。打开地图，发现拍最后一张时已换了地方，就取消勾选。回到确认页，检查组内只勾了想要的 6 张。切换列表筛选条件可能会隐藏已勾选的项目。'),
+                ('确认副本数量再保存', '核对保存位置是「照片」，按钮显示「导入 6 份副本」。如有空间预估，先确认容量够用。保存后打开一份新副本，上滑核对时间和地图。卡上原片会保留。')
+            ],
+            'decision': '什么时候需要 Pro？',
+            'cases': [
+                ('本月只剩 4 项', '可以先处理 4 张，在地图上打开「仅看本次」核对是哪几张。另 2 张可等下月再处理。需要现在全部补完，Pro 可不限量添加位置。'),
+                ('同一张卡再导一次', '沿用同一设备和保存目标，保留导入记录。已核验并标为「此前已保存」的项目会跳过，不会再次扣额度。遇到疑似重复的文件，先看画面和拍摄时间。'),
+                ('要在 Mac 另存文件夹', '保存到苹果「照片」可以用免费额度。若想把带 GPS 的副本直接存到 Mac 上指定的文件夹，即使只处理 1 张，也需要 Pro。')
+            ],
+            'tip': '第一次可以只勾 1 张，核对无误再继续。确实需要 Pro 时，可按使用频率选月卡或年卡，两者都会自动续订。也可一次买断，无需续订。价格以当地 App Store 为准。',
+            'action': '先查一张原片有没有 GPS',
+            'practice': ('../sd-card-import/', '看同一张卡再次导入的演示'),
+            'sources': [],
+            'visual': ['示例 · 本月 20 项都还没用', '存储卡上', '30 张照片', '成功补定位', '6 张照片', '本月还可免费补定位 14 项'],
+        },
+        'en': {
+            'topic': 'Smart Import on iPhone',
+            'title': 'Can I geotag 6 of 30 camera photos for free on iPhone?',
+            'description': 'Yes, if you have 6 free geotags left and save to Apple Photos. Preview the whole SD card for free. Only successful saves count toward PinShot’s 20 free geotags a month.',
+            'heading': 'How to import just the 6 shots you want',
+            'steps': [
+                ('Check the camera clock and the map', 'In PinShot, choose “Import from a card or files” and select your card or folder. Automatic matching uses a timestamped track first. No track? PinShot can check accessible photos taken up to 30 minutes before or after each shot for a location. If you know the spot, try “Pick on map”.'),
+                ('Group by capture date and check the selection', 'Say you checked 7 shots from one day. On the map, you notice you’d already moved when you took the last one. Deselect it, then confirm only the 6 you want are checked in that group. A list filter can hide checked items without deselecting them.'),
+                ('Confirm the copy count before saving', 'Check that the destination is Photos and the button says “Import copies (6)”. Check the storage estimate if shown. The originals stay on the card. After saving, open one new copy in Photos and swipe up to check the time and map.')
+            ],
+            'decision': 'When do I need PinShot Pro?',
+            'cases': [
+                ('Only 4 free geotags left', 'Use “This batch only” on the map to review which 4 will be saved. You can finish the other 2 next month. If you need all 6 today, Pro includes unlimited geotagging.'),
+                ('Importing from the same card again', 'Keep your import history and use the same device and destination. Verified items marked “Previously saved” are skipped and use no further allowance. Check the image and capture time if you see a possible duplicate.'),
+                ('Saving to a folder on Mac', 'You can use your free allowance when saving to Apple Photos. Saving geotagged copies directly to a folder you choose on Mac requires Pro, even for a single photo.')
+            ],
+            'tip': 'Try one photo first and check its location. If you need Pro, monthly and yearly subscriptions renew automatically. The lifetime option is a one-time purchase. Check your local App Store for prices.',
+            'action': 'Check one original for GPS',
+            'practice': ('../sd-card-import/', 'Watch a second import from the same card'),
+            'sources': [],
+            'visual': ['Example with all 20 free geotags available', 'On the card', '30 photos', 'Geotagged', '6 photos', '14 free geotags left this month'],
+        }
     }
 }
 
 
 def visual(route, lang, root, icon):
     a = ARTICLES[route][lang]
+    if route == PAIR:
+        return video_example.panel(lang, root)
     if route == VIDEO:
         file = root + video_path(route, lang)
         return f'''<figure class="gps-film">
@@ -160,9 +213,34 @@ def visual(route, lang, root, icon):
 <track default kind="captions" srclang="{lang}" label="{'简体中文' if lang=='zh-Hans' else 'English'}" src="{file}.vtt">
 </video><figcaption>{escape(a['caption'])} <a href="{file}.mp4">{'打开视频' if lang=='zh-Hans' else 'Open video'}</a></figcaption>{transcript(route, lang)}</figure>'''
     title, left, one, right, two, note = map(escape, a['visual'])
-    return f'''<figure class="gps-comparison">
+    tool = allowance_box(lang) if route == LIMIT else ''
+    return f'''{tool}<figure class="gps-comparison">
 <figcaption>{title}</figcaption>
 <div class="gps-compare-parts">
 <div>{icon('image',26)}<span>{left}</span><strong>{one}</strong></div>
 <div>{icon('pin',26)}<span>{right}</span><strong>{two}</strong></div>
 </div><p>{note}</p></figure>'''
+
+
+def allowance_box(lang):
+    zh = lang == 'zh-Hans'
+    messages = {
+      'invalid': '请输入正整数，剩余额度为 0 至 20 的整数。' if zh else 'Enter a positive whole number of items and a balance from 0 to 20.',
+      'folder': '在 Mac 上直接输出到指定文件夹需要 Pro。也可以改存到「照片」，使用免费额度。' if zh else 'Saving to a Mac folder requires Pro. Select Apple Photos to check your free allowance.',
+      'enough': '免费额度够用。全部保存成功后，本月还剩 {remain} 项。' if zh else 'This batch fits. You’ll have {remain} free geotags left this month.',
+      'limited': '本月还能免费保存 {free} 项。其余 {remain} 项可下月再存，或用 Pro 一次完成。' if zh else 'You can save {free} now. Save the other {remain} next month or use Pro for the full batch.'
+    }
+    data = escape(json.dumps(messages, ensure_ascii=False), quote=True)
+    return f'''<section class="allowance-box" data-allowance="{data}" aria-labelledby="check-balance" hidden>
+<h2 id="check-balance">{'算算这次够不够用' if zh else 'Will this batch fit?'}</h2>
+<div class="allowance-numbers">
+<label>{'需要补定位的项目' if zh else 'Items to geotag'}<input data-selected type="number" inputmode="numeric" min="1" step="1" value="6" required></label>
+<label>{'本月剩余额度' if zh else 'Free saves left'}<input data-left type="number" inputmode="numeric" min="0" max="20" step="1" value="20" required></label>
+</div>
+<fieldset><legend>{'保存到' if zh else 'Save to'}</legend>
+<label><input type="radio" name="destination" value="photos" checked>{'苹果「照片」' if zh else 'Apple Photos'}</label>
+<label><input type="radio" name="destination" value="folder">{'Mac 文件夹' if zh else 'Mac folder'}</label>
+</fieldset>
+<div class="allowance-result"><output aria-live="polite"></output><progress aria-hidden="true" max="20" value="6"></progress></div>
+<small>{'只算本次选中的新项目。默认值是示例，不读取账号或相册。' if zh else 'Count only the new items selected. These example values are editable. No account or photo access.'}</small>
+</section>'''

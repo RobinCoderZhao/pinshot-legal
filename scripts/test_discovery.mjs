@@ -1,0 +1,60 @@
+import {test} from 'node:test';
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import vm from 'node:vm';
+import {inspectGPS} from '../assets/gps-reader.js';
+
+const base = 'https://robincoderzhao.github.io/pinshot-legal/';
+const templ = p=>fs.readFileSync(new URL('../assets/'+p,import.meta.url),'utf8');
+function campaign(query) {
+  const refs=['../gps-check/', '../zh/guide/#files', '#details','../privacy/', '../samples/lake-A.mp4',
+              'https://example.com/', 'https://apps.apple.com/app/apple-store/id6784540498?pt=129079916&ct=website&mt=8',
+              'https://apps.apple.com/app/apple-store/id123?pt=129079916&ct=untouched','https://robincoderzhao.github.io/other/'];
+  const location=new URL(base+'guide/'+query);
+  const nodes=refs.map((href,i)=>({
+    tagName:i===1?'OPTION':'A',getAttribute:()=>href,hasAttribute:()=>false,
+    [i===1?'value':'href']:href
+  }));
+  const document={currentScript:{src:base+'assets/lesson-source.js?v=1'},querySelectorAll:()=>nodes};
+  vm.runInNewContext(templ('lesson-source.js'),{document,location,URL});
+  const after=nodes.map(x=>x.href||x.value);
+  for(const i of [2,3,4,5,7,8])assert.equal(after[i],refs[i]);
+  return after.map(x=>new URL(x,location));
+}
+test('Only explicit, approved campaign labels survive page and locale changes',()=>{
+  for(const [src,tag] of [['utm_source=chatgpt.com','chatgptweb'],['from=youtube','pinshot-youtube-202611'],['from=bilibili','pinshot-bili-202611']]){
+    const paths=campaign('?'+src+'&q=private&filename=personal.jpg');
+    assert.equal(paths[0].href,base+'gps-check/?'+src);
+    assert.equal(paths[1].href,base+'zh/guide/?'+src+'#files');
+    assert.deepEqual(Object.fromEntries(paths[6].searchParams),{pt:'129079916',ct:tag,mt:'8'});
+  }
+  assert.equal(campaign('?from=youtube&utm_source=chatgpt.com')[6].searchParams.get('ct'),'pinshot-youtube-202611');
+});
+test('Do not infer a channel, accept conflicting tags or forward tokens',()=>{
+  for(const query of ['','?from=chatgpt','?utm_source=chatgpt.com.example','?utm_source=chatgpt.com&utm_source=other','?from=youtube&from=bilibili','?q=private']){
+    const paths=campaign(query);
+    assert.equal(paths[6].searchParams.get('ct'),'website');
+    assert.equal(paths[1].search,'');
+  }
+});
+test('The public MP4s reproduce both detector outcomes',async()=>{
+  for(const [letter,result] of [['A','present'],['B','absent']]){
+    const url=new URL('../samples/lake-'+letter+'.mp4',import.meta.url);
+    assert.deepEqual(await inspectGPS(new Blob([fs.readFileSync(url)])),{kind:'video',result});
+  }
+});
+test('Allowance preview covers 0 remaining, exact capacity, invalid inputs and Mac folders',()=>{
+  const amount={valueAsNumber:6,validity:{valid:true}},free={valueAsNumber:20,validity:{valid:true}};
+  const folder={checked:false},result={},progress={},demo={};
+  const panel={dataset:{allowance:JSON.stringify({enough:'left {remain}',limited:'available {free}, wait {remain}',folder:'pro',invalid:'invalid'})},
+    parentElement:{querySelector:()=>demo},addEventListener(){},
+    querySelector(key){return {'[data-selected]':amount,'[data-left]':free,'[value="folder"]':folder,progress,output:result}[key]}};
+  const ctx={document:{querySelector:()=>panel},window:{addEventListener(){}}};
+  vm.runInNewContext(templ('allowance.js'),ctx);
+  assert.equal(result.textContent,'left 14');
+  for(const [balance,expected] of [[4,'available 4, wait 2'],[6,'left 0'],[0,'available 0, wait 6']]){
+    free.valueAsNumber=balance;ctx.refreshAllowance();assert.equal(result.textContent,expected);
+  }
+  folder.checked=true;ctx.refreshAllowance();assert.equal(result.textContent,'pro');
+  free.validity.valid=false;ctx.refreshAllowance();assert.equal(result.textContent,'invalid');
+});
