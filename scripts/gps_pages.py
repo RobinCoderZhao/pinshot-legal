@@ -86,12 +86,12 @@ def application(locale, store, icon):
 <button type="button" class="gps-demo" data-example>{escape(c['demo'])} <span aria-hidden="true">→</span></button>
 </div>
 <div class="gps-results" hidden>
-<h2 role="status" aria-live="polite"></h2><ol></ol>
+<h2 role="status" aria-live="polite" tabindex="-1"></h2><ol></ol>
 <p class="gps-advice"></p>
 <div class="gps-result-links" hidden>
-<a class="gps-save-link" data-missing href="../missing-location/">{escape(c['addLocation'])} →</a>
 <a class="gps-save-link" data-found href="{export_help}">{escape(c['checkExport'])} →</a>
 <a class="gps-save-link" data-unknown href="#check-original">{escape(c['checkAgain'])} ↓</a>
+<a class="gps-save-link" data-missing href="../missing-location/">{escape(c['addLocation'])} →</a>
 <div data-install><a class="button" href="{escape(store)}" rel="noopener noreferrer" target="_blank">{escape(SITE[locale]['store'])} ↗</a>
 <small>{escape(c['free'])}</small></div>
 </div>

@@ -34,7 +34,9 @@ function begin() {
   reset();
   prompt.hidden = true;
   results.hidden = false;
-  clear.focus({preventScroll:true});
+  status.textContent = labels.checking;
+  // Focus once, before any async reads. Tab can then reach the result links.
+  status.focus({preventScroll:true});
   rows.setAttribute('aria-busy', 'true');
 }
 function show(items, demo = false) {
@@ -55,7 +57,7 @@ function show(items, demo = false) {
   const missing = items.some(x => x.result === 'absent');
   const unknown = items.some(x => x.result === 'unknown');
   get('[data-missing]').hidden = !missing;
-  get('[data-found]').hidden = !count || missing;
+  get('[data-found]').hidden = !count;
   get('[data-unknown]').hidden = !unknown;
   get('[data-install]').hidden = !missing;
   get('.gps-result-links').hidden = false;

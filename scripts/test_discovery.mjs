@@ -70,25 +70,59 @@ test('Allowance preview covers 0 remaining, exact capacity, invalid inputs and M
   assert.deepEqual(visible(),[]);
 });
 
-test('GPS advice distinguishes missing tags from unreadable files and resets between batches',()=>{
-  const element=()=>({append(){},replaceChildren(){},removeAttribute(){},addEventListener(){},classList:{remove(){}}});
+function checker() {
+  const element=()=>({append(){},replaceChildren(){},removeAttribute(){},setAttribute(){},
+    addEventListener(){},classList:{remove(){}},focus(){document.activeElement=this}});
   const controls={};
   const panel={dataset:{gpsCheck:JSON.stringify({summary:'{found}/{total}'})},
     querySelector:key=>controls[key]??=element()};
-  const ctx={document:{createElement:element,querySelector:()=>panel,addEventListener(){}},window:{addEventListener(){}}};
+  const document={createElement:element,querySelector:()=>panel,addEventListener(){}};
+  const ctx={document,window:{addEventListener(){}},inspectGPS,AbortController};
   vm.runInNewContext(templ('gps-check.js').replace(/^import .*?;\n/,''),ctx);
-  const decisions=['found','missing','unknown','install'];
+  return {ctx,controls,document};
+}
+
+test('GPS advice distinguishes missing tags from unreadable files and resets between batches',()=>{
+  const {ctx,controls}=checker();
+  const decisions=['found','unknown','missing','install'];
   for(const [results,expected] of [
     [['absent'],['missing','install']],
     [['present'],['found']],
     [['unknown'],['unknown']],
     [['present','unknown'],['found','unknown']],
-    [['present','absent','unknown'],['missing','unknown','install']]
+    [['absent','unknown'],['unknown','missing','install']],
+    [['present','absent'],['found','missing','install']],
+    [['present','absent','unknown'],['found','unknown','missing','install']]
   ]){
     ctx.show(results.map(result=>({kind:'jpeg',result})));
     assert.deepEqual(decisions.filter(key=>!controls['[data-'+key+']'].hidden),expected);
     assert.equal(controls['.gps-result-links'].hidden,false);
     ctx.reset();
     assert.equal(controls['.gps-result-links'].hidden,true);
+  }
+});
+
+test('Two real MP4 samples offer export checks first without stealing keyboard focus',async()=>{
+  const {ctx,controls,document}=checker();
+  const samples=['A','B'].map(letter=>new Blob([fs.readFileSync(new URL('../samples/lake-'+letter+'.mp4',import.meta.url))]));
+  const scan=ctx.scan(samples);
+  assert.equal(document.activeElement,controls['[role=status]']);
+  controls['[data-clear]'].focus();
+  await scan;
+  assert.equal(document.activeElement,controls['[data-clear]']);
+  assert.equal(controls['[role=status]'].textContent,'1/2');
+  assert.equal(controls['[data-found]'].hidden,false);
+  assert.equal(controls['[data-missing]'].hidden,false);
+  assert.equal(controls['[data-unknown]'].hidden,true);
+  ctx.reset(true);
+  assert.equal(document.activeElement,controls['input[type=file]']);
+});
+
+test('Every localized result heading is focusable before guidance and reset',()=>{
+  for(const locale of ['', 'zh/', 'zh-hant/', 'fr/', 'es/', 'ja/']){
+    const page=fs.readFileSync(new URL('../'+locale+'gps-check/index.html',import.meta.url),'utf8');
+    assert.match(page,/<h2[^>]+role="status"[^>]+tabindex="-1"/);
+    const controls=page.match(/data-(?:found|unknown|missing|install|clear)\b/g);
+    assert.deepEqual(controls,['data-found','data-unknown','data-missing','data-install','data-clear']);
   }
 });
