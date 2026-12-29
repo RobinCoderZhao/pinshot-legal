@@ -8,7 +8,7 @@
 <meta property="og:type" content="website"><meta property="og:site_name" content="PinShot"><meta property="og:title" content="Vérifier gratuitement le GPS des photos et vidéos — PinShot"><meta property="og:description" content="Vérifiez les coordonnées GPS des photos JPEG et HEIC (EXIF) et des vidéos MOV, MP4 et M4V. Analyse locale sans envoi de fichiers ni inscription."><meta property="og:url" content="https://robincoderzhao.github.io/pinshot-legal/fr/gps-check/"><meta property="og:image" content="https://robincoderzhao.github.io/pinshot-legal/assets/images/travel-lake.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" type="image/png" href="../../assets/images/app-icon.png"><link rel="apple-touch-icon" href="../../assets/images/app-icon.png">
-<link rel="stylesheet" href="../../assets/site.css?v=bd7df2464940"><script src="../../assets/lesson-source.js?v=9937a6b3a6a6" defer></script><script src="../../assets/site.js?v=22213808793c" defer></script><link rel="stylesheet" href="../../assets/gps.css?v=f946267f537c"><script type="module" src="../../assets/gps-check.js?v=8827718a8e22"></script>
+<link rel="stylesheet" href="../../assets/site.css?v=bd7df2464940"><script src="../../assets/lesson-source.js?v=9937a6b3a6a6" defer></script><script src="../../assets/site.js?v=22213808793c" defer></script><link rel="stylesheet" href="../../assets/gps.css?v=f946267f537c"><script type="module" src="../../assets/gps-check.js?v=0d0f93309640"></script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Vérifier gratuitement le GPS des photos et vidéos — PinShot", "url": "https://robincoderzhao.github.io/pinshot-legal/fr/gps-check/", "inLanguage": "fr", "description": "Vérifiez les coordonnées GPS des photos JPEG et HEIC (EXIF) et des vidéos MOV, MP4 et M4V. Analyse locale sans envoi de fichiers ni inscription.", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}</script>
 </head><body><a class="skip-link" href="#main">Aller au contenu</a><header class="site-header"><div class="wrap header-inner">
 <a class="brand" href="../../fr/" aria-label="PinShot Accueil"><img src="../../assets/images/app-icon.png" width="37" height="37" alt=""><span>PinShot<small>PHOTO · LIEU · SOUVENIR</small></span></a>
@@ -34,15 +34,20 @@
 </div>
 <div class="gps-results" hidden>
 <h2 role="status" aria-live="polite"></h2><ol></ol>
-<p class="gps-advice"></p><button class="button dark" type="button" data-clear>Effacer et recommencer</button>
+<p class="gps-advice"></p>
 <div class="gps-result-links" hidden>
-<a class="gps-save-link" href="#save-help">Modes d’enregistrement ↓</a>
-<a class="gps-save-link" href="https://apps.apple.com/app/apple-store/id6784540498?pt=129079916&amp;ct=gpscheck&amp;mt=8" rel="noopener noreferrer" target="_blank">Télécharger sur l’App Store ↗</a>
+<a class="gps-save-link" data-missing href="../missing-location/">Ajouter le lieu avec une photo du téléphone →</a>
+<a class="gps-save-link" data-found href="../guide/#verify">Comparer le GPS avant et après exportation →</a>
+<a class="gps-save-link" data-unknown href="#check-original">Comment vérifier le fichier d’origine ↓</a>
+<div data-install><a class="button" href="https://apps.apple.com/app/apple-store/id6784540498?pt=129079916&amp;ct=gpscheck&amp;mt=8" rel="noopener noreferrer" target="_blank">Télécharger sur l’App Store ↗</a>
+<small>Vérification gratuite sur le Web. Dans l’app, 20 géolocalisations gratuites par mois.</small></div>
 </div>
+<button class="gps-demo" type="button" data-clear>Effacer et recommencer</button>
 </div></div><p class="gps-note" id="gps-note">Sur iPhone, choisissez la copie exportée dans Fichiers. Le sélecteur de photos peut convertir le fichier avant la vérification.</p>
 </div>
 </section>
 <section class="gps-how"><h2>Comprendre le résultat</h2><div><div><h3>Coordonnées détectées</h3><p>Ouvrez une copie dans l’app de destination et confirmez le lieu. Les coordonnées peuvent être inexactes.</p></div><div><h3>GPS non détecté</h3><p>Comparez l’original et l’export. Si seul l’export est sans GPS, vérifiez les options de partage. Gardez l’original.</p></div><div><h3>Résultat indéterminé</h3><p>Certains fichiers sont illisibles ou non pris en charge. La présence de GPS y reste indéterminée.</p></div></div></section>
+<section class="gps-faq" id="check-original"><h2>Comment vérifier le fichier d’origine</h2><p>Essayez un JPEG de la carte de l’appareil photo. Dans Photos sur Mac, exportez l’original non modifié et vérifiez ce fichier. Si le format est incompatible, utilisez la visionneuse du fabricant.</p></section>
 <section class="gps-faq"><h2>Questions fréquentes</h2><div><details><summary>Pourquoi le lieu apparaît-il dans Photos mais pas ici ?</summary><p>Photos peut conserver le lieu séparément. L’exportation, le montage ou l’envoi peut aussi l’omettre. Comparez un original et une copie avant de reprendre tout le lot.</p></details><details><summary>Quels fichiers sont compatibles ?</summary><p>Lecture des coordonnées EXIF principales en JPEG et HEIC/HEIF courants et de certains champs de lieu en MOV, MP4 et M4V. Les fichiers XMP externes, les traces GPS, les vignettes, les HEIF complexes et les images elles-mêmes ne sont pas analysés.</p></details><details><summary>Puis-je partager sans risque si le GPS est absent ?</summary><p>Le contrôle des balises courantes ne garantit pas la confidentialité. Le nom, un panneau, un paysage ou d’autres données peuvent révéler le lieu. Vérifiez la copie que recevra le destinataire.</p></details></div></section>
 <div id="save-help"><section class="gps-next">
 <div><h2>Besoin d’ajouter un lieu ?</h2><p>Dans PinShot sur iPhone, iPad ou Mac, utilisez une trace ou une photo géolocalisée prise à une heure proche, ou placez un repère. Vérifiez puis créez une copie avec GPS ou modifiez uniquement le lieu dans Photos pour les éléments compatibles.</p></div>

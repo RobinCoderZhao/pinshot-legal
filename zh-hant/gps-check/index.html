@@ -8,7 +8,7 @@
 <meta property="og:type" content="website"><meta property="og:site_name" content="PinShot"><meta property="og:title" content="免費線上檢查照片和影片的 GPS 位置資訊 — PinShot"><meta property="og:description" content="檢查 JPG、HEIC 照片的 EXIF 及 MOV、MP4、M4V 影片中是否有 GPS 座標。瀏覽器在本機讀取，無須上傳或登入。"><meta property="og:url" content="https://robincoderzhao.github.io/pinshot-legal/zh-hant/gps-check/"><meta property="og:image" content="https://robincoderzhao.github.io/pinshot-legal/assets/images/travel-lake.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" type="image/png" href="../../assets/images/app-icon.png"><link rel="apple-touch-icon" href="../../assets/images/app-icon.png">
-<link rel="stylesheet" href="../../assets/site.css?v=bd7df2464940"><script src="../../assets/lesson-source.js?v=9937a6b3a6a6" defer></script><script src="../../assets/site.js?v=22213808793c" defer></script><link rel="stylesheet" href="../../assets/gps.css?v=f946267f537c"><script type="module" src="../../assets/gps-check.js?v=8827718a8e22"></script>
+<link rel="stylesheet" href="../../assets/site.css?v=bd7df2464940"><script src="../../assets/lesson-source.js?v=9937a6b3a6a6" defer></script><script src="../../assets/site.js?v=22213808793c" defer></script><link rel="stylesheet" href="../../assets/gps.css?v=f946267f537c"><script type="module" src="../../assets/gps-check.js?v=0d0f93309640"></script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "免費線上檢查照片和影片的 GPS 位置資訊 — PinShot", "url": "https://robincoderzhao.github.io/pinshot-legal/zh-hant/gps-check/", "inLanguage": "zh-Hant", "description": "檢查 JPG、HEIC 照片的 EXIF 及 MOV、MP4、M4V 影片中是否有 GPS 座標。瀏覽器在本機讀取，無須上傳或登入。", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}</script>
 </head><body><a class="skip-link" href="#main">跳至正文</a><header class="site-header"><div class="wrap header-inner">
 <a class="brand" href="../../zh-hant/" aria-label="PinShot 首頁"><img src="../../assets/images/app-icon.png" width="37" height="37" alt=""><span>PinShot<small>照片 · 地點 · 回憶</small></span></a>
@@ -34,15 +34,20 @@
 </div>
 <div class="gps-results" hidden>
 <h2 role="status" aria-live="polite"></h2><ol></ol>
-<p class="gps-advice"></p><button class="button dark" type="button" data-clear>清除並重選</button>
+<p class="gps-advice"></p>
 <div class="gps-result-links" hidden>
-<a class="gps-save-link" href="#save-help">查看儲存方式 ↓</a>
-<a class="gps-save-link" href="https://apps.apple.com/app/apple-store/id6784540498?pt=129079916&amp;ct=gpscheck&amp;mt=8" rel="noopener noreferrer" target="_blank">在 App Store 下載 ↗</a>
+<a class="gps-save-link" data-missing href="../missing-location/">用手機照片比對拍攝地點 →</a>
+<a class="gps-save-link" data-found href="../guide/#verify">核對匯出前後的 GPS →</a>
+<a class="gps-save-link" data-unknown href="#check-original">如何取出原檔再檢查 ↓</a>
+<div data-install><a class="button" href="https://apps.apple.com/app/apple-store/id6784540498?pt=129079916&amp;ct=gpscheck&amp;mt=8" rel="noopener noreferrer" target="_blank">在 App Store 下載 ↗</a>
+<small>網頁檢查免費。App 每月可免費新增 20 個項目的位置。</small></div>
 </div>
+<button class="gps-demo" type="button" data-clear>清除並重選</button>
 </div></div><p class="gps-note" id="gps-note">在 iPhone 上，建議從「檔案」選擇匯出的副本。照片選取器可能會先轉檔，結果僅代表傳給網頁的檔案。</p>
 </div>
 </section>
 <section class="gps-how"><h2>如何看檢查結果</h2><div><div><h3>偵測到座標</h3><p>在接收端開啟一份，核對拍攝地點。偵測到座標無法證明地點正確。</p></div><div><h3>未偵測到常見座標</h3><p>比對原檔與匯出版本。若只有匯出後未偵測到座標，請先檢查分享設定並保留原檔。</p></div><div><h3>無法判斷</h3><p>部分檔案無法讀取或格式暫不支援，無法據此判斷有無位置。</p></div></div></section>
+<section class="gps-faq" id="check-original"><h2>如何取出原檔再檢查</h2><p>可從相機記憶卡取一張 JPEG。在 Mac「照片」中，也可選擇輸出未修改的原始檔，再檢查輸出的檔案。若格式不受支援，請用相機廠商的工具核對。</p></section>
 <section class="gps-faq"><h2>常見問題</h2><div><details><summary>圖庫有位置，為何這裡沒有？</summary><p>圖庫可以單獨儲存位置。匯出、剪輯或轉傳時也可能未保留地點。先比對一份原檔與匯出的副本，再決定是否處理整批。</p></details><details><summary>可以檢查哪些檔案？</summary><p>支援 JPG/JPEG 和常見 HEIC/HEIF 照片的主要 EXIF 經緯度，以及 MOV、MP4、M4V 中的部分位置欄位。不查外部 XMP、軌跡、縮圖、複雜 HEIF 封裝及畫面內容。</p></details><details><summary>沒有偵測到座標就能安心分享嗎？</summary><p>本工具只檢查常見座標欄位，無法保證檔案已移除所有隱私資訊。檔名、路牌、地標或其他資料仍可能透露位置。請檢查收件者實際收到的版本。</p></details></div></section>
 <div id="save-help"><section class="gps-next">
 <div><h2>想替照片或影片補上地點？</h2><p>在 iPhone、iPad 或 Mac 上，用 PinShot 比對軌跡或拍攝時間相近的定位照片，也能手動選點。先預覽，需要檔案含 GPS 請選「儲存副本」。只在圖庫查看，可對符合條件的項目選「更新圖庫位置」。</p></div>

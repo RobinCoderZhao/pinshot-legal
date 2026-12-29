@@ -13,10 +13,14 @@ function refreshAllowance() {
   const valid = selected.validity.valid && left.validity.valid &&
     Number.isSafeInteger(n) && Number.isSafeInteger(free);
   const remaining = free - n;
-  const message = !valid ? strings.invalid : folder.checked ? strings.folder :
-    remaining >= 0 ? strings.enough : strings.limited;
-  result.textContent = message.replace('{free}', String(free))
+  const state = !valid ? 'invalid' : folder.checked ? 'folder' :
+    remaining >= 0 ? 'enough' : free ? 'limited' : 'empty';
+  result.textContent = strings[state].replace('{free}', String(free))
     .replace('{remain}', String(Math.abs(remaining)));
+  calculator.querySelector('[data-next]').hidden = !valid;
+  calculator.querySelector('[data-enough]').hidden = state !== 'enough';
+  calculator.querySelector('[data-limited]').hidden = state !== 'limited' && state !== 'empty';
+  calculator.querySelector('[data-folder]').hidden = state !== 'folder';
   progress.hidden = !valid || folder.checked || !free;
   progress.max = valid && free ? free : 20;
   progress.value = valid ? Math.min(n,free) : 0;

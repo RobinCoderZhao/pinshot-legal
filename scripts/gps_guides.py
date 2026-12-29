@@ -2,17 +2,21 @@
 import json
 from html import escape
 import video_example
+import mac_camera_gps
 from search_assets import transcript, video_path
+from site_copy import COPY as SITE
 
 EXPORT = 'apple-photos-export-gps/'
 VIDEO = 'video-gps-iphone/'
 CLOCK = 'gpx-time-offset/'
 LIMIT = 'geotag-photos-free-limit/'
 PAIR = video_example.ROUTE
-ROUTES = (PAIR, EXPORT, VIDEO, CLOCK, LIMIT)
+MAC = mac_camera_gps.ROUTE
+ROUTES = (PAIR, EXPORT, VIDEO, CLOCK, LIMIT, MAC)
 LANGUAGES = ('en', 'zh-Hans')
 ARTICLES = {
     PAIR: video_example.COPY,
+    MAC: mac_camera_gps.COPY,
     EXPORT: {
         'zh-Hans': {
             'topic': '照片导出',
@@ -202,7 +206,7 @@ ARTICLES = {
 }
 
 
-def visual(route, lang, root, icon):
+def visual(route, lang, root, icon, store):
     a = ARTICLES[route][lang]
     if route == PAIR:
         return video_example.panel(lang, root)
@@ -213,7 +217,7 @@ def visual(route, lang, root, icon):
 <track default kind="captions" srclang="{lang}" label="{'简体中文' if lang=='zh-Hans' else 'English'}" src="{file}.vtt">
 </video><figcaption>{escape(a['caption'])} <a href="{file}.mp4">{'打开视频' if lang=='zh-Hans' else 'Open video'}</a></figcaption>{transcript(route, lang)}</figure>'''
     title, left, one, right, two, note = map(escape, a['visual'])
-    tool = allowance_box(lang) if route == LIMIT else ''
+    tool = allowance_box(lang, store) if route == LIMIT else ''
     return f'''{tool}<figure class="gps-comparison">
 <figcaption>{title}</figcaption>
 <div class="gps-compare-parts">
@@ -222,13 +226,14 @@ def visual(route, lang, root, icon):
 </div><p>{note}</p></figure>'''
 
 
-def allowance_box(lang):
+def allowance_box(lang, store):
     zh = lang == 'zh-Hans'
     messages = {
       'invalid': '请输入正整数，剩余额度为 0 至 20 的整数。' if zh else 'Enter a positive whole number of items and a balance from 0 to 20.',
-      'folder': '在 Mac 上直接输出到指定文件夹需要 Pro。也可以改存到「照片」，使用免费额度。' if zh else 'Saving to a Mac folder requires Pro. Select Apple Photos to check your free allowance.',
+      'folder': '直接保存到 Mac 文件夹需要 Pro。切换到「照片」可查看免费额度够不够。' if zh else 'Saving to a Mac folder requires Pro. Select Apple Photos to check your free allowance.',
       'enough': '免费额度够用。全部保存成功后，本月还剩 {remain} 项。' if zh else 'This batch fits. You’ll have {remain} free geotags left this month.',
-      'limited': '本月还能免费保存 {free} 项。其余 {remain} 项可下月再存，或用 Pro 一次完成。' if zh else 'You can save {free} now. Save the other {remain} next month or use Pro for the full batch.'
+      'limited': '本月还能免费保存 {free} 项。其余 {remain} 项可从下月起分批处理，或用 Pro 一次完成。' if zh else 'You can save {free} for free now. Spread the other {remain} over future months or finish the batch with Pro.',
+      'empty': '本月免费额度已用完。可等下月恢复 20 项，或用 Pro 现在处理。' if zh else 'You have no free saves left this month. Wait for 20 more next month or use Pro now.'
     }
     data = escape(json.dumps(messages, ensure_ascii=False), quote=True)
     return f'''<section class="allowance-box" data-allowance="{data}" aria-labelledby="check-balance" hidden>
@@ -243,4 +248,10 @@ def allowance_box(lang):
 </fieldset>
 <div class="allowance-result"><output aria-live="polite"></output><progress aria-hidden="true" max="20" value="6"></progress></div>
 <small>{'只算本次选中的新项目。默认值是示例，不读取账号或相册。' if zh else 'Count only the new items selected. These example values are editable. No account or photo access.'}</small>
+<div class="gps-links" data-next hidden>
+<a class="button" href="{escape(store)}" rel="noopener noreferrer" target="_blank">{escape(SITE[lang]['store'])} ↗</a>
+<a data-enough href="../guide/#files">{'看文件导入步骤' if zh else 'See how to import'} →</a>
+<a data-limited href="../#pro">{'比较免费版和 Pro' if zh else 'Compare free and Pro'} →</a>
+<a data-folder href="../mac-camera-gps/">{'看 Mac 文件夹实测' if zh else 'See a Mac folder example'} →</a>
+</div>
 </section>'''

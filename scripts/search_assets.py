@@ -65,6 +65,9 @@ def write_sitemap(pages):
                                ('description', 'description'), ('content_loc', 'contentUrl'),
                                ('publication_date', 'uploadDate')]:
                 ET.SubElement(entry, 'video:' + tag).text = video[field]
+    # A plain URL list gives search engines a second read path without
+    # duplicating URL selection or losing videos from the main XML feed.
+    (ROOT / 'sitemap.txt').write_text(''.join(row.findtext('loc') + '\n' for row in root), encoding='utf-8')
     ET.indent(root)
     (ROOT / 'sitemap.xml').write_text('<?xml version="1.0" encoding="UTF-8"?>\n' +
                                      ET.tostring(root, encoding='unicode') + '\n', encoding='utf-8')

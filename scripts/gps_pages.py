@@ -4,7 +4,7 @@ import json
 from urllib.parse import parse_qsl, urlencode, urlsplit, urlunsplit
 
 from gps_copy import CHECK, COPY
-from gps_guides import ARTICLES, CLOCK, EXPORT, LANGUAGES, LIMIT, PAIR, ROUTES, VIDEO, visual
+from gps_guides import ARTICLES, CLOCK, EXPORT, LANGUAGES, LIMIT, MAC, PAIR, ROUTES, VIDEO, visual
 from site_copy import COPY as SITE
 
 TEXT_KEYS = ('sample', 'checking', 'summary', 'limit', 'video', 'other',
@@ -57,6 +57,7 @@ def promotion(locale, url, intro):
 
 def application(locale, store, icon):
     c = COPY[locale]
+    export_help = '../' + EXPORT if locale in LANGUAGES else '../guide/#verify'
     heading = escape(c['titleH'])
     if locale.startswith('zh'):
         heading = heading.replace('，','，<br>',1)
@@ -86,15 +87,20 @@ def application(locale, store, icon):
 </div>
 <div class="gps-results" hidden>
 <h2 role="status" aria-live="polite"></h2><ol></ol>
-<p class="gps-advice"></p><button class="button dark" type="button" data-clear>{escape(c['clear'])}</button>
+<p class="gps-advice"></p>
 <div class="gps-result-links" hidden>
-<a class="gps-save-link" href="#save-help">{escape(c['more'])} ↓</a>
-<a class="gps-save-link" href="{escape(store)}" rel="noopener noreferrer" target="_blank">{escape(SITE[locale]['store'])} ↗</a>
+<a class="gps-save-link" data-missing href="../missing-location/">{escape(c['addLocation'])} →</a>
+<a class="gps-save-link" data-found href="{export_help}">{escape(c['checkExport'])} →</a>
+<a class="gps-save-link" data-unknown href="#check-original">{escape(c['checkAgain'])} ↓</a>
+<div data-install><a class="button" href="{escape(store)}" rel="noopener noreferrer" target="_blank">{escape(SITE[locale]['store'])} ↗</a>
+<small>{escape(c['free'])}</small></div>
 </div>
+<button class="gps-demo" type="button" data-clear>{escape(c['clear'])}</button>
 </div></div><p class="gps-note" id="gps-note">{escape(c['chooseNote'])}</p>{example_link(locale)}
 </div>
 </section>
 <section class="gps-how"><h2>{escape(c['explain'])}</h2><div>{result_help}</div></section>
+<section class="gps-faq" id="check-original"><h2>{escape(c['checkAgain'])}</h2><p>{escape(c['checkOriginal'])}</p></section>
 <section class="gps-faq"><h2>{escape(c['faqTitle'])}</h2><div>{answers}</div></section>
 <div id="save-help">{promotion(locale, store, c['fixText'])}</div>
 </div>
@@ -121,7 +127,7 @@ def article(locale, route, root, store, icon):
 <p class="gps-lead">{escape(a['description'])}</p>
 <div class="gps-links"><a class="button" href="{action}">{escape(a['action'])} →</a><a href="{escape(dest)}">{escape(label)}</a></div>
 </div>
-{visual(route,locale,root,icon)}
+{visual(route,locale,root,icon,store)}
 </div>
 <section class="gps-steps"><h2>{escape(a['heading'])}</h2><ol>{steps}</ol></section>
 <section class="gps-how"><h2>{escape(a['decision'])}</h2><div>{cases}</div></section>

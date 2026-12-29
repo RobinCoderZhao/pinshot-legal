@@ -249,6 +249,14 @@ def main():
     sitemap_urls = {node.text for node in sitemap.findall(".//{http://www.sitemaps.org/schemas/sitemap/0.9}loc")}
     expected_urls = {PUBLIC + path.removesuffix("index.html") for path in expected}
     assert sitemap_urls == expected_urls
+    plain = (ROOT / 'sitemap.txt').read_text(encoding='utf-8').splitlines()
+    assert len(plain) == len(expected_urls) and set(plain) == expected_urls
+    assert all(url.startswith(PUBLIC) and url.isascii() and not urlsplit(url).query for url in plain)
+    for lang, config in LOCALES.items():
+        home = pages[config['path'] + 'index.html']
+        assert COPY[lang]['allowance_note'] in unescape(home.path.read_text())
+        if lang in gps.LANGUAGES:
+            assert '../' + gps.MAC in pages[config['path'] + gps.LIMIT + 'index.html'].links
     validate_search(pages, sitemap)
     for path in expected:
         if path.startswith("privacy/"):

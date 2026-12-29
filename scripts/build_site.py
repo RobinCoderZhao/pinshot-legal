@@ -41,6 +41,8 @@ def relative(locale,section='',root='./'):
  # The detailed migration videos remain bilingual; other locales get their
  # translated GPX instructions and explicitly labelled links to those demos.
  if section in gps.ROUTES and locale not in gps.LANGUAGES:
+  if section == gps.MAC:
+   return root+LOCALES[locale]['path']+'guide/#files'
   if section == gps.LIMIT:
    return root+LOCALES[locale]['path']+'#pro'
   if section == gps.CLOCK:
@@ -57,18 +59,18 @@ def relative(locale,section='',root='./'):
 
 # Last substantive content edits. Rebuilds, shared CSS and the current date do not advance these.
 CONTENT_DATES = {
- gps.LIMIT: '2026-12-28', gps.PAIR: '2026-12-28',
- '': '2026-12-24', 'guide/': '2026-12-23',
+ gps.MAC: '2026-12-29', gps.LIMIT: '2026-12-29', gps.PAIR: '2026-12-28',
+ '': '2026-12-29', 'guide/': '2026-12-23',
  'missing-location/': '2026-12-24', 'sd-card-import/': '2026-12-24',
  'gpx-migration/': '2026-12-24', 'photo-to-video/': '2026-12-24', 'camera-gpx/': '2026-12-24',
- 'gps-check/': '2026-12-24', 'video-gps-iphone/': '2026-12-24',
+ 'gps-check/': '2026-12-29', 'video-gps-iphone/': '2026-12-24',
  'gpx-time-offset/': '2026-12-24', 'apple-photos-export-gps/': '2026-12-24',
  'privacy/': '2026-12-23', 'privacy/terms.html': '2026-12-23',
 }
 
 def modified(locale, section):
- if section in ('', 'guide/', gps.CHECK) and locale in gps.LANGUAGES:
-  return '2026-12-28'
+ if section == 'guide/' and locale in gps.LANGUAGES:
+  return '2026-12-29'
  return CONTENT_DATES[section]
 
 @lru_cache(maxsize=None)
@@ -195,7 +197,7 @@ def home_page(locale):
  faqs=''.join(f'<details><summary>{escape(q)}</summary><p>{escape(answer)}</p></details>' for q,answer in zip(c['faq_questions'],answers))
  faqs+=f'<details><summary>{escape(c["gpx_title"])}</summary><p>{escape(c["gpx_body"])}</p><a class="text-link" href="guide/#gpx">{escape(c["gpx_link"])}</a></details>'
  return document_head(locale)+header(locale)+f'''<main id="main" class="product-page">
-<section class="hero wrap"><div class="hero-grid"><div class="hero-copy"><p class="eyebrow">{escape(app_name(locale))}</p><h1>{c['hero_title']}</h1><p class="hero-description">{escape(c['description'])}</p><div class="hero-actions">{button(c['store'])}<a class="text-link" href="{rescue.ROUTE}">{escape(rescue.COPY[locale]['link'])} →</a></div><p class="device-note">{escape(c['devices'])}</p><p class="prerequisite">{escape(c['prerequisite'])}</p></div><div class="hero-art"><div class="travel-photo"><img src="{root}assets/images/travel-lake.jpg" width="1536" height="1024" fetchpriority="high" alt="{escape(c['photo_alt'],quote=True)}"></div><span class="photo-note">{escape(c['photo_note'])}</span></div></div></section>
+<section class="hero wrap"><div class="hero-grid"><div class="hero-copy"><p class="eyebrow">{escape(app_name(locale))}</p><h1>{c['hero_title']}</h1><p class="hero-description">{escape(c['description'])}</p><div class="hero-actions">{button(c['store'])}<a class="text-link" href="{rescue.ROUTE}">{escape(rescue.COPY[locale]['link'])} →</a></div><p class="device-note">{escape(c['devices'])}</p><p class="prerequisite"><a class="text-link" href="{relative(locale,gps.LIMIT,root)}">{escape(c['allowance_note'])} →</a></p></div><div class="hero-art"><div class="travel-photo"><img src="{root}assets/images/travel-lake.jpg" width="1536" height="1024" fetchpriority="high" alt="{escape(c['photo_alt'],quote=True)}"></div><span class="photo-note">{escape(c['photo_note'])}</span></div></div></section>
 {release_highlights(locale)}
 {gps.related(locale, home=True)}
 <section class="section workflow wrap" id="how-it-works"><div class="section-heading"><h2>{escape(c['workflow_title'])}</h2><p>{escape(c['workflow_lead'])}</p></div><div class="steps">{steps}</div><div class="workflow-bottom guide-shortcuts"><a class="text-link" href="guide/#pair">{escape(a['help_pair_title'])} · 1.6.0+</a><a class="text-link" href="guide/#verify">{escape(a['gps_verify'])} · 1.6.0+</a><a class="text-link" href="guide/">{escape(c['guide'])}</a></div><h2 class="sources-heading">{escape(c['sources_title'])}</h2>{source_cards(locale)}{practice}</section>
@@ -240,7 +242,7 @@ def guide_page(locale):
  def topic(key,body):
   return f'<h3>{escape(a[key])}</h3>'+paragraphs(a[body])
  files='<h3>iPhone / iPad</h3>'+paragraphs(a['help_workspace_files_description_ios'])+'<h3>Mac</h3>'+paragraphs(a['help_workspace_files_description_mac'])
- files+=topic('help_batch_scope_title','help_batch_scope_description')+more_help(gps.LIMIT)
+ files+=topic('help_batch_scope_title','help_batch_scope_description')+more_help(gps.LIMIT)+more_help(gps.MAC)
  files+=topic('help_workspace_pending_title','help_workspace_pending_description')
  files+=paragraphs(c['resume_detail'])+topic('next_file_receipts','next_file_receipts_info')
  if locale in sd_import.COPY:

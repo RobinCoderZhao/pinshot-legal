@@ -9,6 +9,7 @@
 | [PinShot for iPhone, iPad and Mac](https://robincoderzhao.github.io/pinshot-legal/) | [影像轨迹官网](https://robincoderzhao.github.io/pinshot-legal/zh/) |
 | [Do these MP4s carry GPS? Run a side-by-side check](https://robincoderzhao.github.io/pinshot-legal/check-video-gps/) | [视频画面完全相同，哪份带坐标？](https://robincoderzhao.github.io/pinshot-legal/zh/check-video-gps/) |
 | [How many photos can I geotag for free?](https://robincoderzhao.github.io/pinshot-legal/geotag-photos-free-limit/) | [只给几张照片补位置，需要买 Pro 吗？](https://robincoderzhao.github.io/pinshot-legal/zh/geotag-photos-free-limit/) |
+| [Geotag JPEG copies on Mac without importing a card into Photos](https://robincoderzhao.github.io/pinshot-legal/mac-camera-gps/) | [在 Mac 上另存带定位的 JPEG，不必整卡导入图库](https://robincoderzhao.github.io/pinshot-legal/zh/mac-camera-gps/) |
 | [Why GPS can disappear after export from Photos](https://robincoderzhao.github.io/pinshot-legal/apple-photos-export-gps/) | [相册有位置，导出后为什么没 GPS？](https://robincoderzhao.github.io/pinshot-legal/zh/apple-photos-export-gps/) |
 | [Add a place to a video without a duplicate](https://robincoderzhao.github.io/pinshot-legal/video-gps-iphone/) | [给相机视频补位置，怎么避免多存一份？](https://robincoderzhao.github.io/pinshot-legal/zh/video-gps-iphone/) |
 | [Fix a camera clock offset when matching a GPX track](https://robincoderzhao.github.io/pinshot-legal/gpx-time-offset/) | [GPX 轨迹对不上照片，怎么校准相机时间？](https://robincoderzhao.github.io/pinshot-legal/zh/gpx-time-offset/) |
@@ -94,7 +95,7 @@ Run the reader tests with recent Node.js (22.7+). The site generator uses the Py
 
 Keep the Google site verification HTML file and the public IndexNow text file at the project root. Both are public proof of control for the PinShot directory. Neither belongs in the sitemap. Do not put private provider credentials here.
 
-The stable [sitemap](https://robincoderzhao.github.io/pinshot-legal/sitemap.xml) contains canonical page URLs and local videos. Update the relevant content dates in scripts/build_site.py only after substantive edits. Video paths, original release dates, lengths and captions are maintained in scripts/search_assets.py and the local WebVTT files. The validator checks the sitemap against the rendered pages.
+The stable [sitemap](https://robincoderzhao.github.io/pinshot-legal/sitemap.xml) contains canonical page URLs and local videos. Update the relevant content dates in scripts/build_site.py only after substantive edits. Video paths, original release dates, lengths and captions are maintained in scripts/search_assets.py and the local WebVTT files. The same build emits [a plain text sitemap](https://robincoderzhao.github.io/pinshot-legal/sitemap.txt) with one absolute URL per line. The validator checks both against the rendered pages. Keep the XML version for video metadata.
 
 After a deployment, use the last published revision to preview changed public URLs. Send the batch once when ready.
 

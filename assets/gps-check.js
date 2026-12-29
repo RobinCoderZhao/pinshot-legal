@@ -52,9 +52,13 @@ function show(items, demo = false) {
   rows.removeAttribute('aria-busy');
   status.textContent = (demo ? labels.sample + ' · ' : '') +
     labels.summary.replace('{found}', count).replace('{total}', items.length);
-  get('.gps-result-links').hidden = false;
   const missing = items.some(x => x.result === 'absent');
   const unknown = items.some(x => x.result === 'unknown');
+  get('[data-missing]').hidden = !missing;
+  get('[data-found]').hidden = !count || missing;
+  get('[data-unknown]').hidden = !unknown;
+  get('[data-install]').hidden = !missing;
+  get('.gps-result-links').hidden = false;
   guidance.textContent = [
     missing ? labels.ifMissing : count ? labels.ifFound : '',
     unknown ? labels.ifUnknown : ''

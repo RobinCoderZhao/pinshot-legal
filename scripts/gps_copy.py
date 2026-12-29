@@ -133,3 +133,21 @@ add('summary','GPS found in {found} of {total}','{total} 个文件中，{found} 
 add('limit','Please choose 12 files or fewer.','请一次选择不超过 12 个文件。','一次請選擇最多 12 個檔案。','選択できるのは一度に 12 件までです。','Selecciona un máximo de 12 archivos.','Choisissez 12 fichiers maximum.')
 
 add('mobile','Check photos or videos','检查照片和视频','檢查照片和影片','写真・動画を確認','Comprueba tus fotos y vídeos','Vérifier des photos ou vidéos')
+
+# Next steps are ordinary links. No part of a selected file is encoded in them.
+add('addLocation',
+    'Use a phone photo to add the missing location', '用手机照片匹配拍摄地点', '用手機照片比對拍攝地點',
+    'スマホの写真から位置を追加する', 'Añadir el lugar con una foto del móvil', 'Ajouter le lieu avec une photo du téléphone')
+add('checkExport',
+    'Compare the original and the export', '核对导出前后的 GPS', '核對匯出前後的 GPS',
+    '書き出す前後の位置を確認する', 'Comparar el GPS antes y después de exportar', 'Comparer le GPS avant et après exportation')
+add('checkAgain',
+    'How to check the original', '如何取出原件再检查', '如何取出原檔再檢查',
+    '元ファイルを確認する方法', 'Cómo comprobar el original', 'Comment vérifier le fichier d’origine')
+add('checkOriginal',
+    'Try a JPEG straight from the camera card. On Mac, export the unmodified original from Photos and check that file. For an unsupported format, use the camera manufacturer’s viewer.',
+    '可以从相机存储卡取一张 JPEG。在 Mac「照片」里，也可导出未修改的原片，再检查导出的那份文件。格式不支持时，请用相机厂商的查看工具核对。',
+    '可從相機記憶卡取一張 JPEG。在 Mac「照片」中，也可選擇輸出未修改的原始檔，再檢查輸出的檔案。若格式不受支援，請用相機廠商的工具核對。',
+    'カメラのカードにある JPEG をお試しください。Mac の「写真」では未編集のオリジナルを書き出して確認できます。未対応の形式はカメラメーカーのソフトで確認してください。',
+    'Prueba con un JPEG de la tarjeta de la cámara. En Fotos para Mac, exporta el original sin modificar y comprueba ese archivo. Para otros formatos, usa el visor del fabricante de la cámara.',
+    'Essayez un JPEG de la carte de l’appareil photo. Dans Photos sur Mac, exportez l’original non modifié et vérifiez ce fichier. Si le format est incompatible, utilisez la visionneuse du fabricant.')

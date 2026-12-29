@@ -27,12 +27,19 @@ add('guide_title',
  'Cómo añadir ubicaciones a fotos y vídeos con PinShot',
  'Comment géolocaliser des photos et vidéos avec PinShot')
 add('description',
- 'No GPS track? Use a geotagged phone photo taken around the same time to locate camera photos and videos. If you remember the spot, pick it on the map in PinShot 1.6.0 or later.',
- '旅行时没录轨迹？用拍摄时间相近的手机定位照片，给相机照片和视频补上地点。还记得拍摄地的话，从 1.6.0 起也可以直接在地图上选点。',
- '旅行時沒記錄軌跡？用拍攝時間相近、帶有位置的手機照片，幫相機照片和影片補上地點。若還記得拍攝地，從 1.6.0 起也能直接在地圖上選點。',
- '軌跡を記録し忘れても、近い時刻にスマートフォンで撮った位置情報付きの写真から、カメラの写真や動画に場所を追加できます。撮影場所を覚えているなら、1.6.0 以降では地図で直接指定できます。',
- '¿No grabaste la ruta? Usa una foto del móvil con ubicación tomada a una hora cercana para situar fotos y vídeos de la cámara. Si recuerdas el lugar, puedes marcarlo en el mapa a partir de la versión 1.6.0.',
- 'Pas de trace GPS ? Retrouvez le lieu de vos photos et vidéos grâce à une photo géolocalisée prise à peu près au même moment. Vous vous souvenez du lieu ? Dès la version 1.6.0, indiquez-le sur la carte.')
+ 'No GPS track? Use a phone photo taken at the same stop to place camera photos and videos on the map. Review each suggestion before saving.',
+ '没录轨迹？用同一地点、相近时间拍的手机定位照，给相机照片和视频补上地点。先在地图上核对，再保存。',
+ '沒記錄軌跡？用在同一地點、相近時間拍攝的手機定位照，替相機照片與影片補上位置。先在地圖上核對，再儲存。',
+ 'GPSの記録がなくても、同じ場所で近い時刻にスマホで撮った位置情報付きの写真を使えます。カメラの写真や動画の撮影場所を地図で確認してから保存できます。',
+ '¿No grabaste la ruta? Usa una foto del móvil con ubicación tomada en el mismo lugar y a una hora cercana. Revisa en el mapa las ubicaciones sugeridas para tus fotos y vídeos antes de guardar.',
+ 'Pas de trace GPS ? Utilisez une photo géolocalisée prise au même endroit et à une heure proche avec votre téléphone. Vérifiez les lieux proposés pour vos photos et vidéos avant de les enregistrer.')
+add('allowance_note',
+ '20 free geotags each month in Photos. When do I need Pro?',
+ '存到「照片」每月免费 20 项，什么时候需要 Pro？',
+ '儲存到「照片」每月免費 20 項，何時需要 Pro？',
+ '「写真」への位置情報追加は月20件まで無料。Pro でできること',
+ '20 ubicaciones gratis al mes en Fotos. ¿Cuándo hace falta Pro?',
+ '20 ajouts gratuits par mois dans Photos. Quand faut-il Pro ?')
 add('skip','Skip to content','跳到正文','跳至正文','本文へ移動','Ir al contenido','Aller au contenu')
 add('nav',['How it works','The app','Free & Pro','Questions'],['怎么使用','功能展示','免费与 Pro','常见问题'],['如何使用','功能展示','免費與 Pro','常見問題'],['使い方','機能','無料版とPro','よくある質問'],['Cómo funciona','La app','Gratis y Pro','Preguntas'],['Comment ça marche','L’app','Gratuit et Pro','Questions'])
 add('nav_label','Main navigation','主导航','主要導覽','メインナビゲーション','Navegación principal','Navigation principale')

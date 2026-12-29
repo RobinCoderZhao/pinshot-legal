@@ -9,7 +9,8 @@ const templ = p=>fs.readFileSync(new URL('../assets/'+p,import.meta.url),'utf8')
 function campaign(query) {
   const refs=['../gps-check/', '../zh/guide/#files', '#details','../privacy/', '../samples/lake-A.mp4',
               'https://example.com/', 'https://apps.apple.com/app/apple-store/id6784540498?pt=129079916&ct=website&mt=8',
-              'https://apps.apple.com/app/apple-store/id123?pt=129079916&ct=untouched','https://robincoderzhao.github.io/other/'];
+              'https://apps.apple.com/app/apple-store/id123?pt=129079916&ct=untouched','https://robincoderzhao.github.io/other/',
+              '../missing-location/', '../mac-camera-gps/', '../#pro', '#check-original'];
   const location=new URL(base+'guide/'+query);
   const nodes=refs.map((href,i)=>({
     tagName:i===1?'OPTION':'A',getAttribute:()=>href,hasAttribute:()=>false,
@@ -18,13 +19,16 @@ function campaign(query) {
   const document={currentScript:{src:base+'assets/lesson-source.js?v=1'},querySelectorAll:()=>nodes};
   vm.runInNewContext(templ('lesson-source.js'),{document,location,URL});
   const after=nodes.map(x=>x.href||x.value);
-  for(const i of [2,3,4,5,7,8])assert.equal(after[i],refs[i]);
+  for(const i of [2,3,4,5,7,8,12])assert.equal(after[i],refs[i]);
   return after.map(x=>new URL(x,location));
 }
 test('Only explicit, approved campaign labels survive page and locale changes',()=>{
   for(const [src,tag] of [['utm_source=chatgpt.com','chatgptweb'],['from=youtube','pinshot-youtube-202611'],['from=bilibili','pinshot-bili-202611']]){
     const paths=campaign('?'+src+'&q=private&filename=personal.jpg');
     assert.equal(paths[0].href,base+'gps-check/?'+src);
+    assert.equal(paths[9].href,base+'missing-location/?'+src);
+    assert.equal(paths[10].href,base+'mac-camera-gps/?'+src);
+    assert.equal(paths[11].href,base+'?'+src+'#pro');
     assert.equal(paths[1].href,base+'zh/guide/?'+src+'#files');
     assert.deepEqual(Object.fromEntries(paths[6].searchParams),{pt:'129079916',ct:tag,mt:'8'});
   }
@@ -46,15 +50,45 @@ test('The public MP4s reproduce both detector outcomes',async()=>{
 test('Allowance preview covers 0 remaining, exact capacity, invalid inputs and Mac folders',()=>{
   const amount={valueAsNumber:6,validity:{valid:true}},free={valueAsNumber:20,validity:{valid:true}};
   const folder={checked:false},result={},progress={},demo={};
-  const panel={dataset:{allowance:JSON.stringify({enough:'left {remain}',limited:'available {free}, wait {remain}',folder:'pro',invalid:'invalid'})},
+  const links={'[data-next]':{},'[data-enough]':{},'[data-limited]':{},'[data-folder]':{}};
+  const panel={dataset:{allowance:JSON.stringify({enough:'left {remain}',limited:'available {free}, wait {remain}',empty:'new month',folder:'pro',invalid:'invalid'})},
     parentElement:{querySelector:()=>demo},addEventListener(){},
-    querySelector(key){return {'[data-selected]':amount,'[data-left]':free,'[value="folder"]':folder,progress,output:result}[key]}};
+    querySelector(key){return {...links,'[data-selected]':amount,'[data-left]':free,'[value="folder"]':folder,progress,output:result}[key]}};
   const ctx={document:{querySelector:()=>panel},window:{addEventListener(){}}};
   vm.runInNewContext(templ('allowance.js'),ctx);
   assert.equal(result.textContent,'left 14');
-  for(const [balance,expected] of [[4,'available 4, wait 2'],[6,'left 0'],[0,'available 0, wait 6']]){
+  const visible=()=>Object.keys(links).filter(k=>k!=='[data-next]'&&!links[k].hidden);
+  for(const [balance,expected] of [[4,'available 4, wait 2'],[6,'left 0'],[0,'new month']]){
     free.valueAsNumber=balance;ctx.refreshAllowance();assert.equal(result.textContent,expected);
+    assert.deepEqual(visible(), [balance===6?'[data-enough]':'[data-limited]']);
   }
   folder.checked=true;ctx.refreshAllowance();assert.equal(result.textContent,'pro');
+  assert.deepEqual(visible(),['[data-folder]']);
+  assert.ok(progress.hidden);
   free.validity.valid=false;ctx.refreshAllowance();assert.equal(result.textContent,'invalid');
+  assert.ok(links['[data-next]'].hidden);
+  assert.deepEqual(visible(),[]);
+});
+
+test('GPS advice distinguishes missing tags from unreadable files and resets between batches',()=>{
+  const element=()=>({append(){},replaceChildren(){},removeAttribute(){},addEventListener(){},classList:{remove(){}}});
+  const controls={};
+  const panel={dataset:{gpsCheck:JSON.stringify({summary:'{found}/{total}'})},
+    querySelector:key=>controls[key]??=element()};
+  const ctx={document:{createElement:element,querySelector:()=>panel,addEventListener(){}},window:{addEventListener(){}}};
+  vm.runInNewContext(templ('gps-check.js').replace(/^import .*?;\n/,''),ctx);
+  const decisions=['found','missing','unknown','install'];
+  for(const [results,expected] of [
+    [['absent'],['missing','install']],
+    [['present'],['found']],
+    [['unknown'],['unknown']],
+    [['present','unknown'],['found','unknown']],
+    [['present','absent','unknown'],['missing','unknown','install']]
+  ]){
+    ctx.show(results.map(result=>({kind:'jpeg',result})));
+    assert.deepEqual(decisions.filter(key=>!controls['[data-'+key+']'].hidden),expected);
+    assert.equal(controls['.gps-result-links'].hidden,false);
+    ctx.reset();
+    assert.equal(controls['.gps-result-links'].hidden,true);
+  }
 });
