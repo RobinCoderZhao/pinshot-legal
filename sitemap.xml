@@ -2,11 +2,11 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:video="http://www.google.com/schemas/sitemap-video/1.1">
   <url>
     <loc>https://robincoderzhao.github.io/pinshot-legal/</loc>
-    <lastmod>2026-12-29</lastmod>
+    <lastmod>2026-12-30</lastmod>
   </url>
   <url>
     <loc>https://robincoderzhao.github.io/pinshot-legal/guide/</loc>
-    <lastmod>2026-12-29</lastmod>
+    <lastmod>2026-12-30</lastmod>
   </url>
   <url>
     <loc>https://robincoderzhao.github.io/pinshot-legal/missing-location/</loc>
@@ -22,6 +22,10 @@
   <url>
     <loc>https://robincoderzhao.github.io/pinshot-legal/gps-check/</loc>
     <lastmod>2026-12-29</lastmod>
+  </url>
+  <url>
+    <loc>https://robincoderzhao.github.io/pinshot-legal/photomap/</loc>
+    <lastmod>2026-12-30</lastmod>
   </url>
   <url>
     <loc>https://robincoderzhao.github.io/pinshot-legal/check-video-gps/</loc>
@@ -86,11 +90,11 @@
   </url>
   <url>
     <loc>https://robincoderzhao.github.io/pinshot-legal/zh/</loc>
-    <lastmod>2026-12-29</lastmod>
+    <lastmod>2026-12-30</lastmod>
   </url>
   <url>
     <loc>https://robincoderzhao.github.io/pinshot-legal/zh/guide/</loc>
-    <lastmod>2026-12-29</lastmod>
+    <lastmod>2026-12-30</lastmod>
   </url>
   <url>
     <loc>https://robincoderzhao.github.io/pinshot-legal/zh/missing-location/</loc>
@@ -106,6 +110,10 @@
   <url>
     <loc>https://robincoderzhao.github.io/pinshot-legal/zh/gps-check/</loc>
     <lastmod>2026-12-29</lastmod>
+  </url>
+  <url>
+    <loc>https://robincoderzhao.github.io/pinshot-legal/zh/photomap/</loc>
+    <lastmod>2026-12-30</lastmod>
   </url>
   <url>
     <loc>https://robincoderzhao.github.io/pinshot-legal/zh/check-video-gps/</loc>
@@ -170,11 +178,11 @@
   </url>
   <url>
     <loc>https://robincoderzhao.github.io/pinshot-legal/zh-hant/</loc>
-    <lastmod>2026-12-29</lastmod>
+    <lastmod>2026-12-30</lastmod>
   </url>
   <url>
     <loc>https://robincoderzhao.github.io/pinshot-legal/zh-hant/guide/</loc>
-    <lastmod>2026-12-23</lastmod>
+    <lastmod>2026-12-30</lastmod>
   </url>
   <url>
     <loc>https://robincoderzhao.github.io/pinshot-legal/zh-hant/missing-location/</loc>
@@ -192,12 +200,16 @@
     <lastmod>2026-12-29</lastmod>
   </url>
   <url>
+    <loc>https://robincoderzhao.github.io/pinshot-legal/zh-hant/photomap/</loc>
+    <lastmod>2026-12-30</lastmod>
+  </url>
+  <url>
     <loc>https://robincoderzhao.github.io/pinshot-legal/ja/</loc>
-    <lastmod>2026-12-29</lastmod>
+    <lastmod>2026-12-30</lastmod>
   </url>
   <url>
     <loc>https://robincoderzhao.github.io/pinshot-legal/ja/guide/</loc>
-    <lastmod>2026-12-23</lastmod>
+    <lastmod>2026-12-30</lastmod>
   </url>
   <url>
     <loc>https://robincoderzhao.github.io/pinshot-legal/ja/missing-location/</loc>
@@ -215,12 +227,16 @@
     <lastmod>2026-12-29</lastmod>
   </url>
   <url>
+    <loc>https://robincoderzhao.github.io/pinshot-legal/ja/photomap/</loc>
+    <lastmod>2026-12-30</lastmod>
+  </url>
+  <url>
     <loc>https://robincoderzhao.github.io/pinshot-legal/es/</loc>
-    <lastmod>2026-12-29</lastmod>
+    <lastmod>2026-12-30</lastmod>
   </url>
   <url>
     <loc>https://robincoderzhao.github.io/pinshot-legal/es/guide/</loc>
-    <lastmod>2026-12-23</lastmod>
+    <lastmod>2026-12-30</lastmod>
   </url>
   <url>
     <loc>https://robincoderzhao.github.io/pinshot-legal/es/missing-location/</loc>
@@ -238,12 +254,16 @@
     <lastmod>2026-12-29</lastmod>
   </url>
   <url>
+    <loc>https://robincoderzhao.github.io/pinshot-legal/es/photomap/</loc>
+    <lastmod>2026-12-30</lastmod>
+  </url>
+  <url>
     <loc>https://robincoderzhao.github.io/pinshot-legal/fr/</loc>
-    <lastmod>2026-12-29</lastmod>
+    <lastmod>2026-12-30</lastmod>
   </url>
   <url>
     <loc>https://robincoderzhao.github.io/pinshot-legal/fr/guide/</loc>
-    <lastmod>2026-12-23</lastmod>
+    <lastmod>2026-12-30</lastmod>
   </url>
   <url>
     <loc>https://robincoderzhao.github.io/pinshot-legal/fr/missing-location/</loc>
@@ -261,11 +281,15 @@
     <lastmod>2026-12-29</lastmod>
   </url>
   <url>
+    <loc>https://robincoderzhao.github.io/pinshot-legal/fr/photomap/</loc>
+    <lastmod>2026-12-30</lastmod>
+  </url>
+  <url>
     <loc>https://robincoderzhao.github.io/pinshot-legal/privacy/</loc>
-    <lastmod>2026-12-23</lastmod>
+    <lastmod>2026-12-30</lastmod>
   </url>
   <url>
     <loc>https://robincoderzhao.github.io/pinshot-legal/privacy/terms.html</loc>
-    <lastmod>2026-12-23</lastmod>
+    <lastmod>2026-12-30</lastmod>
   </url>
 </urlset>

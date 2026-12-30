@@ -10,6 +10,7 @@ import xml.etree.ElementTree as ET
 from site_copy import COPY, LOCALES
 from field_guides import LANGUAGES, ROUTES
 import sd_import
+import photomap
 import rescue
 import gps_pages as gps
 
@@ -162,7 +163,7 @@ def validate_search(pages, sitemap):
 def main():
     expected = set()
     for language, config in LOCALES.items():
-        for section in ["", "guide/", rescue.ROUTE, gps.CHECK]:
+        for section in ["", "guide/", rescue.ROUTE, gps.CHECK, photomap.ROUTE]:
             expected.add(config["path"] + section + "index.html")
     expected |= {"gpx-migration/index.html", "zh/gpx-migration/index.html", "privacy/index.html", "privacy/terms.html"}
     practice = {LOCALES[lang]["path"] + route + "index.html" for lang in LANGUAGES for route in (*ROUTES, sd_import.ROUTE)}
@@ -192,6 +193,10 @@ def main():
         assert campaigns == {'rescue22-photo', 'rescue22-track', 'rescue22-main'}, lang
         guide = pages[prefix + "guide/index.html"]
         assert home.language == guide.language == lang, lang
+        assert photomap.ROUTE in home.links and '../'+photomap.ROUTE in guide.links
+        postcard=(ROOT/prefix/photomap.ROUTE/'index.html').read_text()
+        assert 'data-template' in postcard and "connect-src 'none'" in postcard and 'data-copy' in postcard and 'data-name' in postcard
+        assert all(f'data-style="{key}"' in postcard for key in ['paper','night','road','relief'])
         assert {"release-1-6", "release-1-5"}.issubset(home.ids), lang
         assert {"guide/#files", "guide/#journeys", "guide/#place", "guide/#pair",
                 "guide/#save", "guide/#verify"}.issubset(home.links), lang
@@ -211,9 +216,10 @@ def main():
             source = (ROOT / "privacy" / page).read_text()
             section = source.split(f'id="content-{lang}"', 1)[1].split('<div id="content-', 1)[0]
             assert app[lang]["workspace_start_save_detail"] in unescape(section), (lang, page)
-            for key in ("release-1.5.0", "release-1.6.0", *disclosures):
+            for key in ("release-1.5.0", "release-1.6.0", "photomap", *disclosures):
                 assert section.count(f'data-disclosure="{key}"') == 1, (lang, page, key)
             if page == "index.html":
+                assert section.count('data-disclosure="photomap-link"') == 1, lang
                 assert app[lang]["journey_preview_note"] in unescape(section), lang
     validate_discovery(pages)
     checked = 0

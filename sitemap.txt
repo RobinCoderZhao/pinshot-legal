@@ -2,6 +2,7 @@ https://robincoderzhao.github.io/pinshot-legal/
 https://robincoderzhao.github.io/pinshot-legal/guide/
 https://robincoderzhao.github.io/pinshot-legal/missing-location/
 https://robincoderzhao.github.io/pinshot-legal/gps-check/
+https://robincoderzhao.github.io/pinshot-legal/photomap/
 https://robincoderzhao.github.io/pinshot-legal/check-video-gps/
 https://robincoderzhao.github.io/pinshot-legal/apple-photos-export-gps/
 https://robincoderzhao.github.io/pinshot-legal/video-gps-iphone/
@@ -16,6 +17,7 @@ https://robincoderzhao.github.io/pinshot-legal/zh/
 https://robincoderzhao.github.io/pinshot-legal/zh/guide/
 https://robincoderzhao.github.io/pinshot-legal/zh/missing-location/
 https://robincoderzhao.github.io/pinshot-legal/zh/gps-check/
+https://robincoderzhao.github.io/pinshot-legal/zh/photomap/
 https://robincoderzhao.github.io/pinshot-legal/zh/check-video-gps/
 https://robincoderzhao.github.io/pinshot-legal/zh/apple-photos-export-gps/
 https://robincoderzhao.github.io/pinshot-legal/zh/video-gps-iphone/
@@ -30,17 +32,21 @@ https://robincoderzhao.github.io/pinshot-legal/zh-hant/
 https://robincoderzhao.github.io/pinshot-legal/zh-hant/guide/
 https://robincoderzhao.github.io/pinshot-legal/zh-hant/missing-location/
 https://robincoderzhao.github.io/pinshot-legal/zh-hant/gps-check/
+https://robincoderzhao.github.io/pinshot-legal/zh-hant/photomap/
 https://robincoderzhao.github.io/pinshot-legal/ja/
 https://robincoderzhao.github.io/pinshot-legal/ja/guide/
 https://robincoderzhao.github.io/pinshot-legal/ja/missing-location/
 https://robincoderzhao.github.io/pinshot-legal/ja/gps-check/
+https://robincoderzhao.github.io/pinshot-legal/ja/photomap/
 https://robincoderzhao.github.io/pinshot-legal/es/
 https://robincoderzhao.github.io/pinshot-legal/es/guide/
 https://robincoderzhao.github.io/pinshot-legal/es/missing-location/
 https://robincoderzhao.github.io/pinshot-legal/es/gps-check/
+https://robincoderzhao.github.io/pinshot-legal/es/photomap/
 https://robincoderzhao.github.io/pinshot-legal/fr/
 https://robincoderzhao.github.io/pinshot-legal/fr/guide/
 https://robincoderzhao.github.io/pinshot-legal/fr/missing-location/
 https://robincoderzhao.github.io/pinshot-legal/fr/gps-check/
+https://robincoderzhao.github.io/pinshot-legal/fr/photomap/
 https://robincoderzhao.github.io/pinshot-legal/privacy/
 https://robincoderzhao.github.io/pinshot-legal/privacy/terms.html

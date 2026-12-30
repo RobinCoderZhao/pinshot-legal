@@ -6,6 +6,7 @@ from html import escape
 import json
 import hashlib
 import migration_content
+import photomap
 import field_guides
 import sd_import
 import rescue
@@ -18,7 +19,7 @@ ROOT = Path(__file__).resolve().parents[1]
 STORE = 'https://apps.apple.com/app/id6784540498'
 WEBSITE_STORE = json.loads((ROOT/'scripts/campaign_links.json').read_text())['website']
 APP = json.loads((ROOT/'scripts/app_guide_copy.json').read_text())['languages']
-ASSET_VERSIONS = {name: hashlib.sha256((ROOT/'assets'/name).read_bytes()).hexdigest()[:12] for name in ['site.css','site.js','gps-check.js','gps.css','lesson-source.js','allowance.js','example-gps.js']}
+ASSET_VERSIONS = {name: hashlib.sha256((ROOT/'assets'/name).read_bytes()).hexdigest()[:12] for name in ['site.css','site.js','gps-check.js','gps.css','lesson-source.js','allowance.js','example-gps.js','photomap.js','photomap.css']}
 PATHS = {
  'image':'<rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="8" cy="8" r="1.5"/><path d="m3 17 6-6 5 5 3-3 4 4"/>',
  'pin':'<path d="M20 10c0 6-8 11-8 11S4 16 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.5"/>',
@@ -60,17 +61,15 @@ def relative(locale,section='',root='./'):
 # Last substantive content edits. Rebuilds, shared CSS and the current date do not advance these.
 CONTENT_DATES = {
  gps.MAC: '2026-12-29', gps.LIMIT: '2026-12-29', gps.PAIR: '2026-12-28',
- '': '2026-12-29', 'guide/': '2026-12-23',
+ '': '2026-12-30', 'guide/': '2026-12-30',
  'missing-location/': '2026-12-24', 'sd-card-import/': '2026-12-24',
  'gpx-migration/': '2026-12-24', 'photo-to-video/': '2026-12-24', 'camera-gpx/': '2026-12-24',
  'gps-check/': '2026-12-29', 'video-gps-iphone/': '2026-12-24',
  'gpx-time-offset/': '2026-12-24', 'apple-photos-export-gps/': '2026-12-24',
- 'privacy/': '2026-12-23', 'privacy/terms.html': '2026-12-23',
+ 'privacy/': '2026-12-30', 'privacy/terms.html': '2026-12-30', photomap.ROUTE:'2026-12-30',
 }
 
 def modified(locale, section):
- if section == 'guide/' and locale in gps.LANGUAGES:
-  return '2026-12-29'
  return CONTENT_DATES[section]
 
 @lru_cache(maxsize=None)
@@ -106,6 +105,10 @@ def document_head(locale,section='',title=None,description=None,share_image='ima
  policy = ''
  if section in gps.ROUTES or section == gps.CHECK:
   extra = f'<link rel="stylesheet" href="{root}assets/gps.css?v={ASSET_VERSIONS["gps.css"]}">'
+ if section == photomap.ROUTE:
+  extra += f'<link rel="stylesheet" href="{root}assets/photomap.css?v={ASSET_VERSIONS["photomap.css"]}"><script defer src="{root}assets/photomap.js?v={ASSET_VERSIONS["photomap.js"]}"></script>'
+ if section in (gps.CHECK, photomap.ROUTE):
+  policy = """<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; connect-src 'none'; form-action 'none'; base-uri 'none'; object-src 'none'"><meta name="referrer" content="no-referrer">"""
  if section in (gps.LIMIT, gps.PAIR):
   script = 'allowance.js' if section == gps.LIMIT else 'example-gps.js'
   extra += f'<script type="module" src="{root}assets/{script}?v={ASSET_VERSIONS[script]}"></script>'
@@ -118,7 +121,6 @@ def document_head(locale,section='',title=None,description=None,share_image='ima
   if video := film(locale, section):
    schema['video'] = video
  if section == gps.CHECK:
-  policy = """<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; connect-src 'none'; form-action 'none'; base-uri 'none'; object-src 'none'"><meta name="referrer" content="no-referrer">"""
   extra += f'<script type="module" src="{root}assets/gps-check.js?v={ASSET_VERSIONS["gps-check.js"]}"></script>'
   schema = {'@context':'https://schema.org','@type':'WebApplication','name':title,'url':PUBLIC+path,
             'inLanguage':locale,'description':description,'applicationCategory':'UtilitiesApplication',
@@ -199,6 +201,7 @@ def home_page(locale):
  return document_head(locale)+header(locale)+f'''<main id="main" class="product-page">
 <section class="hero wrap"><div class="hero-grid"><div class="hero-copy"><p class="eyebrow">{escape(app_name(locale))}</p><h1>{c['hero_title']}</h1><p class="hero-description">{escape(c['description'])}</p><div class="hero-actions">{button(c['store'])}<a class="text-link" href="{rescue.ROUTE}">{escape(rescue.COPY[locale]['link'])} →</a></div><p class="device-note">{escape(c['devices'])}</p><p class="prerequisite"><a class="text-link" href="{relative(locale,gps.LIMIT,root)}">{escape(c['allowance_note'])} →</a></p></div><div class="hero-art"><div class="travel-photo"><img src="{root}assets/images/travel-lake.jpg" width="1536" height="1024" fetchpriority="high" alt="{escape(c['photo_alt'],quote=True)}"></div><span class="photo-note">{escape(c['photo_note'])}</span></div></div></section>
 {release_highlights(locale)}
+<p class="workflow-bottom wrap"><a class="text-link" href="photomap/">{escape(photomap.texts[locale]['nav'])} →</a></p>
 {gps.related(locale, home=True)}
 <section class="section workflow wrap" id="how-it-works"><div class="section-heading"><h2>{escape(c['workflow_title'])}</h2><p>{escape(c['workflow_lead'])}</p></div><div class="steps">{steps}</div><div class="workflow-bottom guide-shortcuts"><a class="text-link" href="guide/#pair">{escape(a['help_pair_title'])} · 1.6.0+</a><a class="text-link" href="guide/#verify">{escape(a['gps_verify'])} · 1.6.0+</a><a class="text-link" href="guide/">{escape(c['guide'])}</a></div><h2 class="sources-heading">{escape(c['sources_title'])}</h2>{source_cards(locale)}{practice}</section>
 <section class="app-section" id="the-app"><div class="wrap"><div class="section-heading"><h2>{escape(c['app_title'])}</h2><div class="tab-list" role="tablist" aria-label="{escape(c['nav'][1],quote=True)}" data-tabs>{tabs}</div></div>{panels}</div></section>
@@ -249,7 +252,10 @@ def guide_page(locale):
   files = f'<p><a class="text-link" href="../{sd_import.ROUTE}">{escape(sd_import.COPY[locale]["title"])} →</a></p>' + files
  sections.append(('files',c['import_label'],files))
  journeys=paragraphs(c['journeys_intro'])+paragraphs(a['help_journeys_description'])
- journeys+=topic('journey_share_map','journey_preview_note')+topic('next_trip_clear','next_trip_clear_note')
+ postcard=photomap.texts[locale]
+ journeys+=f'<h3>{escape(a["journey_share_map"])} · {escape(postcard["diagram"])}</h3>'+paragraphs(a['journey_preview_note'])
+ journeys+=f'<h3><a class="text-link" href="../photomap/">{escape(postcard["nav"])} →</a></h3>'+paragraphs(postcard['desc'])
+ journeys+=topic('next_trip_clear','next_trip_clear_note')
  sections.append(('journeys',c['journeys_label'],journeys))
  sections.append(('source',c['sources_title'],source_cards(locale)))
  sections.append(('scan',a['help_workspace_scan_title'],paragraphs(a['help_workspace_scan_description'])+paragraphs(a['help_scanner_screenshot_skip_description'])))
@@ -314,12 +320,16 @@ def main():
  assert all(set(value)==set(COPY['en']) for value in COPY.values())
  pages=[]
  for locale,config in LOCALES.items():
-  sections = ['', 'guide/', rescue.ROUTE, gps.CHECK]
+  sections = ['', 'guide/', rescue.ROUTE, gps.CHECK, photomap.ROUTE]
   if locale in gps.LANGUAGES:
    sections.extend([*gps.ROUTES, *field_guides.ROUTES, sd_import.ROUTE, 'gpx-migration/'])
   for section in sections:
    path = config['path'] + section
-   if section in (gps.CHECK, *gps.ROUTES):
+   if section == photomap.ROUTE:
+    t=photomap.texts[locale]
+    source=photomap.page(locale, document_head(locale,section,t['title']+' · PinShot',t['desc']),
+                         header(locale,section),footer(locale,section),root_for(locale,section),STORE,WEBSITE_STORE,app_name(locale))
+   elif section in (gps.CHECK, *gps.ROUTES):
     source = discovery_page(locale, section)
    elif section in field_guides.ROUTES or section == sd_import.ROUTE:
     source = practice_page(locale, section)

@@ -31,6 +31,7 @@ Static product pages and guides in English, Simplified Chinese, Traditional Chin
 | `/zh/guide/` | Simplified Chinese getting-started guide |
 | `/zh-hant/`, `/ja/`, `/es/`, `/fr/` | Additional localized homepages |
 | Each language path + `guide/` | Localized usage guide |
+| Each language path + `photomap/` | Public postcard templates with simulated stops. See the [Universal Links deployment guide](deploy/photomap/README.md). |
 | `/gpx-migration/`, `/zh/gpx-migration/` | Preserved English/Chinese GPX demos, videos and samples |
 | `/gps-check/` + all five translated paths | Free file GPS check in the browser |
 | `/apple-photos-export-gps/` and `/zh/apple-photos-export-gps/` | Why location in Photos can differ from exported GPS |
